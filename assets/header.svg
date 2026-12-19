@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-labelledby="t d">
+  <title id="t">UtakataKyosui</title>
+  <desc id="d">Blue bubbles rising on a dark background, with the name UtakataKyosui</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#0b2545"/>
+    </linearGradient>
+    <radialGradient id="bubble" cx="35%" cy="30%" r="70%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="0.25" stop-color="#9fd3ff" stop-opacity="0.45"/>
+      <stop offset="0.8" stop-color="#58a6ff" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#58a6ff" stop-opacity="0.55"/>
+    </radialGradient>
+    <linearGradient id="text" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9fd3ff"/>
+      <stop offset="1" stop-color="#58a6ff"/>
+    </linearGradient>
+    <style>
+      .b { fill: url(#bubble); stroke: #9fd3ff; stroke-opacity: 0.35; stroke-width: 1; animation: rise linear infinite; }
+      @keyframes rise {
+        0% { transform: translateY(0); opacity: 0; }
+        15% { opacity: 1; }
+        85% { opacity: 1; }
+        100% { transform: translateY(-300px); opacity: 0; }
+      }
+      .name { font: 700 64px "Segoe UI", "Helvetica Neue", Arial, sans-serif; letter-spacing: 2px; }
+      .sub { font: 400 22px "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #c9d1d9; letter-spacing: 4px; }
+      @media (prefers-reduced-motion: reduce) { .b { animation: none; } }
+    </style>
+  </defs>
+  <rect width="1200" height="260" fill="url(#bg)"/>
+  <g>
+    <circle class="b" cx="80" cy="300" r="18" style="animation-duration:9s;animation-delay:0s"/>
+    <circle class="b" cx="190" cy="290" r="9" style="animation-duration:7s;animation-delay:2s"/>
+    <circle class="b" cx="300" cy="310" r="26" style="animation-duration:12s;animation-delay:1s"/>
+    <circle class="b" cx="420" cy="295" r="12" style="animation-duration:8s;animation-delay:4s"/>
+    <circle class="b" cx="760" cy="305" r="22" style="animation-duration:11s;animation-delay:3s"/>
+    <circle class="b" cx="880" cy="290" r="8" style="animation-duration:6s;animation-delay:1.5s"/>
+    <circle class="b" cx="990" cy="300" r="16" style="animation-duration:9.5s;animation-delay:5s"/>
+    <circle class="b" cx="1110" cy="310" r="28" style="animation-duration:13s;animation-delay:0.5s"/>
+    <circle class="b" cx="1160" cy="290" r="10" style="animation-duration:7.5s;animation-delay:6s"/>
+    <circle class="b" cx="560" cy="300" r="7" style="animation-duration:6.5s;animation-delay:3.5s"/>
+    <circle class="b" cx="650" cy="295" r="14" style="animation-duration:10s;animation-delay:7s"/>
+  </g>
+  <circle cx="140" cy="70" r="30" fill="url(#bubble)" stroke="#9fd3ff" stroke-opacity="0.3"/>
+  <circle cx="1060" cy="190" r="40" fill="url(#bubble)" stroke="#9fd3ff" stroke-opacity="0.3"/>
+  <circle cx="1000" cy="60" r="12" fill="url(#bubble)" stroke="#9fd3ff" stroke-opacity="0.3"/>
+  <text class="name" x="600" y="135" text-anchor="middle" fill="url(#text)">UtakataKyosui</text>
+  <text class="sub" x="600" y="180" text-anchor="middle">WEB FRONTEND ENGINEER</text>
+</svg>

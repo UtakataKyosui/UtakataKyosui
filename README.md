@@ -1,8 +1,8 @@
+<p align="center">
+  <img src="./assets/header.svg" width="100%" alt="UtakataKyosui" />
+</p>
+
 <div align="center">
-
-  <img src="https://avatars.githubusercontent.com/UtakataKyosui" width="120" alt="UtakataKyosui's avatar" />
-
-  <h1>Hello, I'm UtakataKyosui</h1>
 
   <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=22&duration=3000&pause=1000&color=58A6FF&background=0D111700&center=true&vCenter=true&width=600&lines=Web+Frontend+Engineer;TypeScript+%7C+Rust+%7C+WebAssembly" alt="Web Frontend Engineer / TypeScript | Rust | WebAssembly" />
 
@@ -14,6 +14,8 @@
   </p>
 
 </div>
+
+<p align="center"><img src="./assets/wave.svg" width="100%" alt="" /></p>
 
 ## 🛠️ Projects
 
@@ -74,11 +76,15 @@ More of what I build is on my [portfolio](https://portfolio.utakata.workers.dev/
 </tr>
 </table>
 
+<p align="center"><img src="./assets/wave.svg" width="100%" alt="" /></p>
+
 ## 🚀 Tech Stack
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=ts,rust,wasm,js,react,nextjs,solidjs,tauri,cloudflare,firebase,unity&theme=dark" alt="TypeScript, Rust, WebAssembly, JavaScript, React, Next.js, Solid, Tauri, Cloudflare, Firebase, Unity" />
 </p>
+
+<p align="center"><img src="./assets/wave.svg" width="100%" alt="" /></p>
 
 ## 📊 GitHub Stats
 
@@ -87,7 +93,19 @@ More of what I build is on my [portfolio](https://portfolio.utakata.workers.dev/
   <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=UtakataKyosui&layout=compact&langs_count=8&theme=tokyonight&hide_border=true&bg_color=0d1117&title_color=58a6ff&text_color=c9d1d9" alt="Top languages" />
 </div>
 
----
+<div align="center">
+  <img src="./profile-3d-contrib/profile-utakata-blue.svg" width="100%" alt="3D contribution graph" />
+</div>
+
+<div align="center">
+  <img src="https://streak-stats.demolab.com?user=UtakataKyosui&theme=tokyonight&hide_border=true&background=0d1117&stroke=58a6ff&ring=58a6ff&fire=f85149&currStreakLabel=58a6ff" alt="GitHub streak" />
+</div>
+
+<div align="center">
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=UtakataKyosui&theme=tokyo-night&hide_border=true&bg_color=0d1117&color=58a6ff&line=58a6ff&point=f85149" alt="GitHub activity graph" />
+</div>
+
+<p align="center"><img src="./assets/wave.svg" width="100%" alt="" /></p>
 
 <div align="center">
   <strong>Let's code together with coffee ☕</strong>
