@@ -152,7 +152,7 @@ export default function EditorApp({
         setServerErrors(null);
         setNotice({
           kind: "ok",
-          text: "保存しました。README のカードへの反映は最大 30 分ほどかかります。",
+          text: "保存しました。/cards のカードにはすぐ反映されます。README の表示は GitHub の画像キャッシュのため最大 30 分ほど遅れます。",
         });
       } else {
         setServerErrors(body.errors ?? [`HTTP ${res.status}`]);
@@ -366,8 +366,11 @@ export default function EditorApp({
               <Alert.Root>
                 <Alert.Title>README への反映について</Alert.Title>
                 <Alert.Description>
-                  保存した設定は配信中のカードにすぐ使われますが、GitHub の画像キャッシュ (camo) と
-                  Cache-Control (30 分) のため、README の表示が変わるまで最大 30 分ほどかかります。
+                  保存した設定は /cards のカードにすぐ使われます。README の画像は GitHub
+                  の画像プロキシ (camo) やブラウザが Cache-Control (30 分)
+                  に従って保持するため、表示が変わるまで最大 30
+                  分ほどかかります。すぐ反映したいときは README の画像 URL に ?v=2
+                  のような値を付けて変えてください。
                 </Alert.Description>
               </Alert.Root>
             </Card.Footer>
