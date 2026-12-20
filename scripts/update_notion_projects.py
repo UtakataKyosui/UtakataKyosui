@@ -48,7 +48,7 @@ def plain_text(property_value):
 
 
 def clean(value, max_length=130):
-    value = re.sub(r"\\s+", " ", value or "").strip()
+    value = re.sub(r"\s+", " ", value or "").strip()
     if len(value) > max_length:
         value = value[: max_length - 1] + "…"
     # HTML escaping also prevents Markdown raw HTML injection.
