@@ -1,6 +1,10 @@
 {
   "version": 1,
-  "source": {},
+  "source": {
+    "routes": [],
+    "workers_dev": true,
+    "preview_urls": true
+  },
   "resolved": {
     "account_id": "a5fe722b1d3ed1cb2dd9665abafcd39e",
     "kv_namespaces": [
@@ -9,7 +13,10 @@
         "id": "30f9c3007a6b471cb3807f19f7e314b4"
       }
     ],
-    "name": "card-app"
+    "name": "card-app",
+    "routes": [],
+    "workers_dev": true,
+    "preview_urls": true
   },
-  "text": "{\n  \"account_id\": \"a5fe722b1d3ed1cb2dd9665abafcd39e\",\n  \"kv_namespaces\": [\n    {\n      \"binding\": \"KV\",\n      \"id\": \"30f9c3007a6b471cb3807f19f7e314b4\"\n    }\n  ],\n  \"name\": \"card-app\"\n}\n"
+  "text": "{\n  \"account_id\": \"a5fe722b1d3ed1cb2dd9665abafcd39e\",\n  \"kv_namespaces\": [\n    {\n      \"binding\": \"KV\",\n      \"id\": \"30f9c3007a6b471cb3807f19f7e314b4\"\n    }\n  ],\n  \"name\": \"card-app\",\n  \"routes\": [],\n  \"workers_dev\": true,\n  \"preview_urls\": true\n}\n"
 }
