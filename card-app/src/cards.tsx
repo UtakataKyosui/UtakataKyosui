@@ -1,4 +1,5 @@
 import { renderSampleSvg } from "./designs/sample";
+import type { CardData } from "./data/types";
 
 export const CARD_NAMES = ["card", "stats", "languages", "streak"] as const;
 export type CardName = (typeof CARD_NAMES)[number];
@@ -17,7 +18,10 @@ export function parseCardName(file: string): CardName | null {
   return CARD_NAMES.find((n) => n === match[1]) ?? null;
 }
 
-/** 名前に対応する SVG を描画する。各カードの実装 (#11〜#14) ができるまではサンプルを返す。 */
-export function renderCardSvg(name: CardName): string {
+/**
+ * 名前に対応する SVG を描画する。`data` が null のときはプレースホルダー。
+ * 各カードの実装 (#11〜#14) ができるまではサンプルを返す。
+ */
+export function renderCardSvg(name: CardName, _data: CardData | null = null): string {
   return renderSampleSvg(name);
 }

@@ -11,7 +11,7 @@
 | `GET /cards/languages.svg` | 言語       |
 | `GET /cards/streak.svg`    | ストリーク |
 
-それ以外の名前は 404。レスポンスヘッダは `Content-Type: image/svg+xml; charset=utf-8` と `Cache-Control: public, max-age=1800, s-maxage=1800`。KV の `svg:<name>` に SVG があればそれを返し、無ければプレースホルダーを返す。
+それ以外の名前は 404。レスポンスヘッダは `Content-Type: image/svg+xml; charset=utf-8` と `Cache-Control: public, max-age=1800, s-maxage=1800`。SVG は KV の `data:v1`（`CardData`）からリクエストごとに描画する。KV が空（初回デプロイ直後）ならその場で GitHub から取得して保存してから返す。取得できなければプレースホルダー。
 
 ## 構成
 
@@ -19,7 +19,30 @@
 - `src/cards.tsx` — カード名の判定、共通ヘッダ、SVG 描画
 - `env.ts` — 環境変数スキーマ（`GITHUB_TOKEN`）
 - KV — `void/kv` を import すると Void が `KV` バインディングを推論し、デプロイ時に namespace を作る
-- cron — `crons/*.ts` に `export const cron = "0 */6 * * *"` と `defineScheduled` で置く（#10 で追加）
+- `crons/refresh-card-data.ts` — 6 時間ごと（`0 */6 * * *`, UTC）に GitHub から取得して KV `data:v1` を更新
+- `src/data/` — `github.ts`（GraphQL 取得）、`compute.ts`（ストリーク・言語割合の純関数）、`store.ts`（`getCardData()` / `refreshCardData()` / `getOrFetchCardData()`）、`types.ts`（`CardData`）、`fixture.ts`（テスト・ローカル用データ）
+
+## データ取得
+
+- 対象ユーザーは `src/data/github.ts` の `GITHUB_LOGIN`（`UtakataKyosui`）
+- Star 合計・言語サイズ: 自分が所有する公開・fork 以外のリポジトリ（100 件ずつページング）
+- Commits: アカウント作成年から 1 年ずつ `contributionsCollection` を取り、`totalCommitContributions + restrictedContributionsCount` を合計
+- PRs / Issues: 全期間の `totalCount`。Contributed to: `repositoriesContributedTo`（GitHub の仕様で直近 1 年）
+- ストリーク: 全期間の日別カレンダーから Asia/Tokyo 基準で計算。今日が 0 件でも昨日まで続いていれば現在ストリークは継続
+- 言語: 上位 8 件 + `Other`
+- 取得に失敗したら KV の前回値（`updatedAt` も含む）を残し、エラーをログに出す
+- 描画はリクエスト時に `CardData` から行う（SVG の事前生成はしない）。同一 isolate 内の同時リクエストは取得を 1 回にまとめる
+
+### cron をローカルで動かす
+
+`pnpm dev` を起動すると表示される `curl` をそのまま使う:
+
+```sh
+curl -X POST http://localhost:5173/__void/scheduled \
+  -H "Content-Type: application/json" \
+  -H "x-void-dev-trigger: <表示されたトークン>" \
+  -d '{"cron":"0 */6 * * *","scheduledTime":'"$(date +%s000)"'}'
+```
 
 ## セットアップ
 
@@ -53,7 +76,7 @@ pnpm void deploy                         # 2 回目以降は保存済みの宛�
 
 ## Secret の設定
 
-`GITHUB_TOKEN` は Fine-grained PAT（公開リポジトリの読み取りのみ）を使い、リポジトリには置かない。
+`GITHUB_TOKEN` は Fine-grained PAT（Public Repositories の読み取りのみで可。classic PAT なら `read:user`。公開リポジトリの読み取りに追加スコープは不要）を使い、リポジトリには置かない。未設定だと取得はスキップされ、カードはプレースホルダーになる。
 
 ```sh
 pnpm void secret put GITHUB_TOKEN
