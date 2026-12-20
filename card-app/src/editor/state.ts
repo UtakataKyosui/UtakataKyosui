@@ -58,3 +58,32 @@ export function canonicalJson(value: unknown): string {
 export function isDirty(saved: unknown, draft: unknown): boolean {
   return canonicalJson(saved) !== canonicalJson(draft);
 }
+
+// ---- 一覧 (スタック・リンクなど) を編集するための純粋関数 ----
+
+/** 文字数 (サロゲートペアを 1 文字と数える。検証の数え方と同じ)。 */
+export function charCount(text: string): number {
+  return Array.from(text).length;
+}
+
+/** i 番目を delta (-1 = 上へ / +1 = 下へ) だけ動かした新しい配列。範囲外なら元の配列を返す。 */
+export function moveItem<T>(list: ReadonlyArray<T>, index: number, delta: number): Array<T> {
+  const to = index + delta;
+  if (index < 0 || index >= list.length || to < 0 || to >= list.length) {
+    return [...list];
+  }
+  const next = [...list];
+  const [item] = next.splice(index, 1);
+  next.splice(to, 0, item);
+  return next;
+}
+
+/** i 番目を置き換えた新しい配列。 */
+export function replaceAt<T>(list: ReadonlyArray<T>, index: number, item: T): Array<T> {
+  return list.map((x, i) => (i === index ? item : x));
+}
+
+/** i 番目を除いた新しい配列。 */
+export function removeAt<T>(list: ReadonlyArray<T>, index: number): Array<T> {
+  return list.filter((_, i) => i !== index);
+}

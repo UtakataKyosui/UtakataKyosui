@@ -109,3 +109,134 @@ body {
   color: #8b949e;
   font-size: 0.875rem;
 }
+
+/* ---- フォーム部品 (src/editor/fields.tsx) ---- */
+.editor-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.editor-field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.editor-field-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.editor-field-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.editor-field-inline > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+.editor-field-inline > .editor-counter {
+  min-width: 3.2em;
+  text-align: right;
+}
+.editor-counter {
+  color: var(--ui-color-muted, #8b949e);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: normal;
+}
+.editor-counter-over {
+  color: var(--ui-color-danger, #c62828);
+  font-weight: 600;
+}
+.editor-group {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--ui-color-border, #d0d7de);
+  border-radius: 8px;
+  min-width: 0;
+}
+.editor-group legend {
+  padding: 0 6px;
+  font-weight: 600;
+}
+.editor-hint {
+  margin: 0;
+  color: var(--ui-color-muted, #8b949e);
+  font-size: 0.8125rem;
+}
+.editor-switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.editor-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.editor-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.editor-row-index {
+  margin-top: 10px;
+  min-width: 2em;
+  justify-content: center;
+}
+.editor-row-main {
+  flex: 1;
+}
+.editor-row-actions {
+  display: flex;
+  gap: 2px;
+  flex: none;
+}
+.editor-row > .editor-row-actions {
+  margin-top: 4px;
+}
+.editor-add {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.editor-add > button {
+  margin-top: 30px;
+}
+.editor-link {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  border-radius: 6px;
+  background: var(--ui-color-surface-muted, rgba(127, 127, 127, 0.08));
+}
+.editor-link-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.editor-link-title {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.editor-link-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 8px 12px;
+}
+.editor-link-url {
+  grid-column: 1 / -1;
+}
