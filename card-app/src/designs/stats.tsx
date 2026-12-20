@@ -135,6 +135,16 @@ ${SKY_KEYFRAMES}
 @keyframes biz-spin{to{transform:rotate(360deg)}}
 `;
 
+// 項目数で変わる CSS (#25)。既定 (5 項目) の出力を変えないよう、必要なときだけ足す。
+// 4 項目は行間を少し広げ、1〜3 項目は文字も大きくして、空いた縦の余白を埋める。
+const ROWS_CSS: Record<number, string> = {
+  4: `.rows{gap:4px}`,
+  3: `.rows{gap:6px}.row{font-size:14px;line-height:26px;grid-template-columns:20px 1fr auto}.row svg{width:18px;height:18px}.num{font-size:15.5px}`,
+  2: `.rows{gap:10px}.row{font-size:15px;line-height:30px;grid-template-columns:20px 1fr auto}.row svg{width:18px;height:18px}.num{font-size:18px}`,
+  1: `.row{font-size:15px;line-height:30px;grid-template-columns:20px 1fr auto}.row svg{width:18px;height:18px}.num{font-size:22px}`,
+  0: `.body{justify-content:center}`,
+};
+
 /**
  * 数値をオドメーター風に描画する。数字 1 桁ごとに 0..d の縦列を作り、
  * 静止状態は最終桁 (translateY(-d)) 、アニメーションは 0 から回り込む。
@@ -205,22 +215,24 @@ export function renderStatsSvg(
       </Card.Header>
       <Separator className={anim.grow} style={delay(1)} />
       <div className="body">
-        <ul className="rows">
-          {items.map((it, i) => (
-            <li key={it.key} className={`row ${anim.fadeUp}`} style={delay(i + 2)}>
-              {it.icon}
-              <span className="label">
-                {it.label}
-                {it.note ? <Badge variant="outline">{it.note}</Badge> : null}
-              </span>
-              {stats ? (
-                <Odometer value={values[i] ?? "—"} start={(i + 2) * 120} />
-              ) : (
-                <span className="num">—</span>
-              )}
-            </li>
-          ))}
-        </ul>
+        {items.length > 0 ? (
+          <ul className="rows">
+            {items.map((it, i) => (
+              <li key={it.key} className={`row ${anim.fadeUp}`} style={delay(i + 2)}>
+                {it.icon}
+                <span className="label">
+                  {it.label}
+                  {it.note ? <Badge variant="outline">{it.note}</Badge> : null}
+                </span>
+                {stats ? (
+                  <Odometer value={values[i] ?? "—"} start={(i + 2) * 120} />
+                ) : (
+                  <span className="num">—</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        ) : null}
         <div className={`scope ${anim.fadeIn}`} style={delay(3)}>
           <span className="big">{data ? <Odometer value={total} start={500} /> : "—"}</span>
           <span className="cap">
@@ -235,6 +247,14 @@ export function renderStatsSvg(
         <span>{updated ? `Updated ${updated} JST` : "Awaiting first sync"}</span>
       </div>
     </Card.Root>,
-    { ...STATS_SIZE, title, ...withAppearance(css, "st", resolveAppearance(config, "stats")) },
+    {
+      ...STATS_SIZE,
+      title,
+      ...withAppearance(
+        css + (ROWS_CSS[items.length] ?? ""),
+        "st",
+        resolveAppearance(config, "stats"),
+      ),
+    },
   );
 }
