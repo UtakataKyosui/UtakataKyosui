@@ -3,6 +3,9 @@
 // 星のまたたき・表面を横切る光沢・ゆっくり動く星雲を CSS アニメーションだけで付ける。
 // prefers-reduced-motion では全アニメーションが止まり、最終状態 (全要素表示) の静止画になる。
 import { Badge, Card, Separator } from "@utakata-ui/react";
+import { appearanceCss } from "../config/appearance";
+import type { CardConfig } from "../config/schema";
+import { DEFAULT_CARD_CONFIG, resolveAppearance } from "../config/schema";
 import type { CardData } from "../data/types";
 import { anim, delay } from "../render/motion";
 import { renderSvgCard } from "../render/svg";
@@ -18,16 +21,8 @@ import {
 
 export const PROFILE_SIZE = { width: 495, height: 240 } as const;
 
-export const PROFILE = {
-  login: "UtakataKyosui",
-  title: "Web Frontend Engineer",
-  stack: ["TypeScript", "Rust", "WebAssembly"],
-  links: [
-    { label: "Portfolio", value: "portfolio.utakata.workers.dev" },
-    { label: "Zenn", value: "zenn.dev/ayaextech_fill" },
-    { label: "Misskey", value: "@UtakataKyosui@misskey.systems" },
-  ],
-} as const;
+/** データ未取得時に表示するログイン名。名刺の文言は CardConfig.profile (#20)。 */
+export const PROFILE = { login: "UtakataKyosui" } as const;
 
 // 文字の上には星を置かない (名前・肩書き・スタック / リンク欄)
 const STARS = makeStars(
@@ -71,8 +66,12 @@ function initials(name: string): string {
   return caps && caps.length > 0 ? caps : name.slice(0, 2).toUpperCase();
 }
 
-export function renderProfileSvg(data: CardData | null): string {
-  const login = data?.user.login ?? PROFILE.login;
+export function renderProfileSvg(
+  data: CardData | null,
+  config: CardConfig = DEFAULT_CARD_CONFIG,
+): string {
+  const login = config.profile.name ?? data?.user.login ?? PROFILE.login;
+  const { title: jobTitle, stack, links } = config.profile;
   const avatar = data?.user.avatarDataUri ?? null;
   return renderSvgCard(
     <Card.Root className="biz">
@@ -100,10 +99,10 @@ export function renderProfileSvg(data: CardData | null): string {
             {login}
           </Card.Title>
           <Card.Description className={anim.fadeUp} style={delay(3)}>
-            {PROFILE.title}
+            {jobTitle}
           </Card.Description>
           <div className="stack">
-            {PROFILE.stack.map((t, i) => (
+            {stack.map((t, i) => (
               <Badge key={t} variant="outline" className={anim.fadeUp} style={delay(i + 4)}>
                 {t}
               </Badge>
@@ -113,16 +112,16 @@ export function renderProfileSvg(data: CardData | null): string {
       </div>
       <Separator className={anim.fadeIn} style={delay(6)} />
       <dl className={`links ${anim.fadeUp}`} style={delay(7)}>
-        {PROFILE.links.map((l) => [
+        {links.map((l) => [
           <dt key={`t-${l.label}`}>{l.label}</dt>,
-          <dd key={`d-${l.label}`}>{l.value}</dd>,
+          <dd key={`d-${l.label}`}>{l.text}</dd>,
         ])}
       </dl>
     </Card.Root>,
     {
       ...PROFILE_SIZE,
-      title: `${login} — ${PROFILE.title}. Stack: ${PROFILE.stack.join(", ")}. ${PROFILE.links.map((l) => `${l.label}: ${l.value}`).join(". ")}`,
-      css,
+      title: `${login} — ${jobTitle}. Stack: ${stack.join(", ")}. ${links.map((l) => `${l.label}: ${l.text}`).join(". ")}`,
+      css: css + appearanceCss("biz", resolveAppearance(config, "card")),
     },
   );
 }

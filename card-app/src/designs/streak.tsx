@@ -5,6 +5,9 @@
 // 静止状態はすべて完成形なので reduced-motion でも崩れない。
 import { Badge, Card, Separator } from "@utakata-ui/react";
 import type { CardData } from "../data/types";
+import { appearanceCss } from "../config/appearance";
+import type { CardConfig } from "../config/schema";
+import { DEFAULT_CARD_CONFIG, resolveAppearance } from "../config/schema";
 import { anim, delay } from "../render/motion";
 import { renderSvgCard } from "../render/svg";
 import { PROFILE } from "./profile";
@@ -129,7 +132,10 @@ function Flame({ off }: { off: boolean }) {
   );
 }
 
-export function renderStreakSvg(data: CardData | null): string {
+export function renderStreakSvg(
+  data: CardData | null,
+  config: CardConfig = DEFAULT_CARD_CONFIG,
+): string {
   const login = data?.user.login ?? PROFILE.login;
   const s = data?.streak ?? null;
   const today = formatDateJst(data?.updatedAt);
@@ -218,6 +224,6 @@ export function renderStreakSvg(data: CardData | null): string {
         <span>{today ? `Updated ${today} JST` : "Awaiting first sync"}</span>
       </div>
     </Card.Root>,
-    { ...STREAK_SIZE, title, css },
+    { ...STREAK_SIZE, title, css: css + appearanceCss("sk", resolveAppearance(config, "streak")) },
   );
 }

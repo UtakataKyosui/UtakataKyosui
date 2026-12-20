@@ -3,6 +3,9 @@
 // 凡例 (色・言語名・割合) が 2 列でフェードインする。静止状態は完成形なので reduced-motion でも崩れない。
 import { Card, Separator } from "@utakata-ui/react";
 import type { CardData, LanguageShare } from "../data/types";
+import { appearanceCss } from "../config/appearance";
+import type { CardConfig } from "../config/schema";
+import { DEFAULT_CARD_CONFIG, resolveAppearance } from "../config/schema";
 import { anim, delay } from "../render/motion";
 import { renderSvgCard } from "../render/svg";
 import { PROFILE } from "./profile";
@@ -99,11 +102,15 @@ function cVar(color: string | null): Record<string, string> {
   return c ? { "--c": c } : {};
 }
 
-export function renderLanguagesSvg(data: CardData | null): string {
+export function renderLanguagesSvg(
+  data: CardData | null,
+  config: CardConfig = DEFAULT_CARD_CONFIG,
+): string {
   const login = data?.user.login ?? PROFILE.login;
+  const excluded = new Set(config.display.languages.exclude.map((n) => n.toLowerCase()));
   const langs: Array<LanguageShare> = (data?.languages ?? [])
-    .filter((l) => l.percent > 0)
-    .slice(0, MAX_ITEMS);
+    .filter((l) => l.percent > 0 && !excluded.has(l.name.toLowerCase()))
+    .slice(0, Math.min(MAX_ITEMS, config.display.languages.maxItems));
   const updated = formatDateJst(data?.updatedAt);
   const rows = Math.max(1, Math.ceil(langs.length / 2));
   const title =
@@ -159,6 +166,10 @@ export function renderLanguagesSvg(data: CardData | null): string {
         <span>{updated ? `Updated ${updated} JST` : "Awaiting first sync"}</span>
       </div>
     </Card.Root>,
-    { ...LANGUAGES_SIZE, title, css },
+    {
+      ...LANGUAGES_SIZE,
+      title,
+      css: css + appearanceCss("lg", resolveAppearance(config, "languages")),
+    },
   );
 }

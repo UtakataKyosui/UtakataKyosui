@@ -5,6 +5,9 @@
 import type { ReactNode } from "react";
 import { Badge, Card, Separator } from "@utakata-ui/react";
 import type { CardData } from "../data/types";
+import { appearanceCss } from "../config/appearance";
+import type { CardConfig } from "../config/schema";
+import { DEFAULT_CARD_CONFIG, resolveAppearance } from "../config/schema";
 import { anim, delay } from "../render/motion";
 import { renderSvgCard } from "../render/svg";
 import { PROFILE } from "./profile";
@@ -168,14 +171,20 @@ function Odometer({ value, start }: { value: string; start: number }) {
   );
 }
 
-export function renderStatsSvg(data: CardData | null): string {
+export function renderStatsSvg(
+  data: CardData | null,
+  config: CardConfig = DEFAULT_CARD_CONFIG,
+): string {
   const login = data?.user.login ?? PROFILE.login;
   const stats = data?.stats ?? null;
-  const values = ITEMS.map((it) => (stats ? formatCount(stats[it.key]) : "—"));
+  const items = config.display.stats.items
+    .map((k) => ITEMS.find((it) => it.key === k))
+    .filter((it): it is Item => it !== undefined);
+  const values = items.map((it) => (stats ? formatCount(stats[it.key]) : "—"));
   const total = data ? formatCount(data.streak.totalContributions) : "—";
   const updated = formatDateJst(data?.updatedAt);
   const title = stats
-    ? `${login}'s GitHub stats. ${ITEMS.map((it, i) => `${it.label}${it.note ? ` (${it.note})` : ""}: ${values[i]}`).join(", ")}. Total contributions (all time): ${total}.${updated ? ` Updated ${updated}.` : ""}`
+    ? `${login}'s GitHub stats. ${items.map((it, i) => `${it.label}${it.note ? ` (${it.note})` : ""}: ${values[i]}`).join(", ")}. Total contributions (all time): ${total}.${updated ? ` Updated ${updated}.` : ""}`
     : `${login}'s GitHub stats (data not available yet).`;
 
   return renderSvgCard(
@@ -197,7 +206,7 @@ export function renderStatsSvg(data: CardData | null): string {
       <Separator className={anim.grow} style={delay(1)} />
       <div className="body">
         <ul className="rows">
-          {ITEMS.map((it, i) => (
+          {items.map((it, i) => (
             <li key={it.key} className={`row ${anim.fadeUp}`} style={delay(i + 2)}>
               {it.icon}
               <span className="label">
@@ -226,6 +235,6 @@ export function renderStatsSvg(data: CardData | null): string {
         <span>{updated ? `Updated ${updated} JST` : "Awaiting first sync"}</span>
       </div>
     </Card.Root>,
-    { ...STATS_SIZE, title, css },
+    { ...STATS_SIZE, title, css: css + appearanceCss("st", resolveAppearance(config, "stats")) },
   );
 }
