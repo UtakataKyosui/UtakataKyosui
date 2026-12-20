@@ -13,7 +13,7 @@
     <a href="https://ofuse.me/o?uid=89996"><img src="https://img.shields.io/badge/OFUSE%E3%81%A7%E5%BF%9C%E6%8F%B4%E3%81%99%E3%82%8B-0d1117?style=for-the-badge&logoColor=f85149" alt="OFUSEで応援する" /></a>
   </p>
 
-  <a href="https://portfolio.utakata.workers.dev/"><img src="./assets/cards/card.svg" width="495" alt="UtakataKyosui business card" /></a>
+  <a href="https://portfolio.utakata.workers.dev/"><img src="https://card-app.utakata.workers.dev/cards/card.svg" width="495" alt="UtakataKyosui business card" /></a>
 
 </div>
 
@@ -91,8 +91,8 @@ More of what I build is on my [portfolio](https://portfolio.utakata.workers.dev/
 ## 📊 GitHub Stats
 
 <div align="center">
-  <img height="170" src="./assets/cards/stats.svg" alt="GitHub stats" />
-  <img height="170" src="./assets/cards/languages.svg" alt="Top languages" />
+  <img height="170" src="https://card-app.utakata.workers.dev/cards/stats.svg" alt="GitHub stats" />
+  <img height="170" src="https://card-app.utakata.workers.dev/cards/languages.svg" alt="Top languages" />
 </div>
 
 <div align="center">
@@ -100,7 +100,7 @@ More of what I build is on my [portfolio](https://portfolio.utakata.workers.dev/
 </div>
 
 <div align="center">
-  <img height="170" src="./assets/cards/streak.svg" alt="GitHub streak" />
+  <img height="170" src="https://card-app.utakata.workers.dev/cards/streak.svg" alt="GitHub streak" />
 </div>
 
 <div align="center">
