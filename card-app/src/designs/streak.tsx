@@ -5,6 +5,9 @@
 // 静止状態はすべて完成形なので reduced-motion でも崩れない。
 import { Badge, Card, Separator } from "@utakata-ui/react";
 import type { CardData } from "../data/types";
+import { withAppearance } from "../config/appearance";
+import type { CardConfig } from "../config/schema";
+import { DEFAULT_CARD_CONFIG, resolveAppearance } from "../config/schema";
 import { anim, delay } from "../render/motion";
 import { renderSvgCard } from "../render/svg";
 import { PROFILE } from "./profile";
@@ -108,6 +111,15 @@ ${SKY_LAYER_CSS}
 ${SKY_KEYFRAMES}
 `;
 
+// showTotal=false (#25) のときだけ足す。2 列 (現在 | 最長) にして、仕切りは間の 1 本だけにする。
+// 既定 (3 列) の出力を変えないよう、css 本体には入れない。
+const TWO_COL_CSS = `
+.body{grid-template-columns:1fr 1fr;padding:0 28px}
+.mid::before{display:none}
+.mid::after{right:0}
+.side .val{font-size:30px}
+`;
+
 function Flame({ off }: { off: boolean }) {
   // 炎 (外側) + 小さな芯。foreignObject 内なので xmlns を明示する。
   return (
@@ -129,7 +141,10 @@ function Flame({ off }: { off: boolean }) {
   );
 }
 
-export function renderStreakSvg(data: CardData | null): string {
+export function renderStreakSvg(
+  data: CardData | null,
+  config: CardConfig = DEFAULT_CARD_CONFIG,
+): string {
   const login = data?.user.login ?? PROFILE.login;
   const s = data?.streak ?? null;
   const today = formatDateJst(data?.updatedAt);
@@ -143,9 +158,10 @@ export function renderStreakSvg(data: CardData | null): string {
     longest > 0 ? formatRange(s?.longestStart ?? null, s?.longestEnd ?? null) : null;
   const pct = ringPercent(current, longest);
   const zero = !s || current === 0;
+  const showTotal = config.display.streak.showTotal;
 
   const title = s
-    ? `${login}'s contribution streak. Total contributions (all time): ${total}${totalRange ? `, ${totalRange}` : ""}. Current streak: ${current} ${current === 1 ? "day" : "days"}${currentRange ? `, ${currentRange}` : ""}. Longest streak: ${longest} ${longest === 1 ? "day" : "days"}${longestRange ? `, ${longestRange}` : ""}.${today ? ` Updated ${today}.` : ""}`
+    ? `${login}'s contribution streak.${showTotal ? ` Total contributions (all time): ${total}${totalRange ? `, ${totalRange}` : ""}.` : ""} Current streak: ${current} ${current === 1 ? "day" : "days"}${currentRange ? `, ${currentRange}` : ""}. Longest streak: ${longest} ${longest === 1 ? "day" : "days"}${longestRange ? `, ${longestRange}` : ""}.${today ? ` Updated ${today}.` : ""}`
     : `${login}'s contribution streak (data not available yet).`;
 
   return renderSvgCard(
@@ -166,14 +182,16 @@ export function renderStreakSvg(data: CardData | null): string {
       </Card.Header>
       <Separator className={anim.grow} style={delay(1)} />
       <div className="body">
-        <div className={`col side ${anim.fadeUp}`} style={delay(2)}>
-          <span className="val">{total}</span>
-          <span className="lbl">
-            Total Contributions
-            <Badge variant="outline">all time</Badge>
-          </span>
-          <span className="range">{totalRange ?? "—"}</span>
-        </div>
+        {showTotal ? (
+          <div className={`col side ${anim.fadeUp}`} style={delay(2)}>
+            <span className="val">{total}</span>
+            <span className="lbl">
+              Total Contributions
+              <Badge variant="outline">all time</Badge>
+            </span>
+            <span className="range">{totalRange ?? "—"}</span>
+          </div>
+        ) : null}
         <div className={`col mid${zero ? " zero" : ""} ${anim.fadeIn}`} style={delay(2)}>
           <div className="ring">
             <svg xmlns={svgNs} className="dial" viewBox="0 0 76 76" aria-hidden="true">
@@ -218,6 +236,14 @@ export function renderStreakSvg(data: CardData | null): string {
         <span>{today ? `Updated ${today} JST` : "Awaiting first sync"}</span>
       </div>
     </Card.Root>,
-    { ...STREAK_SIZE, title, css },
+    {
+      ...STREAK_SIZE,
+      title,
+      ...withAppearance(
+        showTotal ? css : css + TWO_COL_CSS,
+        "sk",
+        resolveAppearance(config, "streak"),
+      ),
+    },
   );
 }

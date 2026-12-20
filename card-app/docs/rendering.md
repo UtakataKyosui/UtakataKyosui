@@ -27,7 +27,8 @@ README の `<img>`（GitHub の camo 経由）で表示する SVG を、Utakata-
 1. トークン (`src/render/tokens.ts`): `--ui-color-*` などをライト / ダークで宣言。値は配布 CSS と一致することをテストで確認。
 2. コンポーネント CSS (`src/render/utakata-css.generated.ts`): `styles.css`（Lism 込み 100KB 超）から `EMBEDDED_COMPONENTS` のルールだけを抜き出した約 2KB。`pnpm gen:css` で生成し、最新かどうかをテストで確認。
 3. モーション (`src/render/motion.ts`): 共通の `@keyframes` とクラス、`prefers-reduced-motion: reduce` で全アニメーションを止める共通ルール（`fill-mode: both` なので最終状態で表示される）。
-4. カード固有の CSS（`renderSvgCard` の `css` オプション）。
+4. カード固有の CSS（`renderSvgCard` の `css` オプション）。見た目の設定 (`src/config/appearance.ts`) はここに足す: テーマのプリセット（`THEME_PRESETS`。`night` 以外はカードの scope にダーク / ライトの配色変数を上書き）、アクセント色、アニメーション停止。既定値なら何も足さない。
+5. 速さ（`renderSvgCard` の `speed` オプション）: 上の 1〜4 を連結した CSS 全体に `scaleAnimationTimes` をかけ、`animation` / `animation-duration` / `animation-delay` の時間リテラルに倍率を掛け、`var(--delay)` などは `calc(var(...)*倍率)` で包む（遅い 1.6 / 標準 1 / 速い 0.6）。長さと遅延を同じ倍率で伸縮するので出る順番は変わらない。`prefers-reduced-motion` のルールは時間を含まないので影響を受けない。組み込み・カスタムカードとも `withAppearance(css, scope, appearance)` で `css` と `speed` をまとめて作る。
 
 ## フォント
 

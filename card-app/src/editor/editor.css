@@ -1,0 +1,418 @@
+/* /edit の画面レイアウト。部品の見た目は @utakata-ui/react/styles.css に任せる。 */
+body {
+  margin: 0;
+  background: var(--ui-color-surface-muted, Canvas);
+  color: var(--ui-color-text, CanvasText);
+  font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", sans-serif;
+}
+.editor {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 24px 48px;
+}
+.editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.editor-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.editor-title h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+.editor-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.editor-header-actions form {
+  margin: 0;
+}
+.editor-login {
+  color: var(--ui-color-muted);
+  font-size: 0.875rem;
+}
+.editor-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .editor-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.editor-form,
+.editor-stack {
+  display: grid;
+  gap: 16px;
+}
+.editor-preview {
+  position: sticky;
+  top: 16px;
+}
+.editor-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.editor-card-sub {
+  margin-left: 6px;
+  opacity: 0.7;
+  font-size: 0.75em;
+}
+.editor-tab-badge {
+  margin-left: 6px;
+}
+.editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.editor-json {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.editor-errors {
+  margin: 0;
+  padding-left: 1.25em;
+  color: var(--ui-color-danger, #c62828);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8125rem;
+}
+.editor-preview-frame {
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  padding: 16px;
+  border-radius: 8px;
+  background: #0d1117;
+}
+.editor-preview-frame[data-scheme="light"] {
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px #d0d7de;
+}
+.editor-preview-scheme {
+  margin-bottom: 10px;
+}
+.editor-preview-frame img {
+  max-width: 100%;
+  height: auto;
+}
+.editor-muted {
+  color: #8b949e;
+  font-size: 0.875rem;
+}
+
+/* ---- フォーム部品 (src/editor/fields.tsx) ---- */
+.editor-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.editor-field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.editor-field-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.editor-field-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.editor-field-inline > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+.editor-field-inline > .editor-counter {
+  min-width: 3.2em;
+  text-align: right;
+}
+.editor-counter {
+  color: var(--ui-color-muted, #8b949e);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: normal;
+}
+.editor-counter-over {
+  color: var(--ui-color-danger, #c62828);
+  font-weight: 600;
+}
+.editor-group {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--ui-color-border, #d0d7de);
+  border-radius: 8px;
+  min-width: 0;
+}
+.editor-group legend {
+  padding: 0 6px;
+  font-weight: 600;
+}
+.editor-hint {
+  margin: 0;
+  color: var(--ui-color-muted, #8b949e);
+  font-size: 0.8125rem;
+}
+.editor-switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.editor-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.editor-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.editor-row-index {
+  margin-top: 10px;
+  min-width: 2em;
+  justify-content: center;
+}
+.editor-row-main {
+  flex: 1;
+}
+.editor-row-actions {
+  display: flex;
+  gap: 2px;
+  flex: none;
+}
+.editor-row > .editor-row-actions {
+  margin-top: 4px;
+}
+.editor-add {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.editor-add > button {
+  margin-top: 30px;
+}
+.editor-link {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  border-radius: 6px;
+  background: var(--ui-color-surface-muted, rgba(127, 127, 127, 0.08));
+}
+.editor-link-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.editor-link-title {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.editor-link-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 8px 12px;
+}
+.editor-link-url {
+  grid-column: 1 / -1;
+}
+
+/* ---- 見た目 (src/editor/sections/AppearanceSection.tsx) ---- */
+.editor-field-label {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.editor-themes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  width: 100%;
+}
+.editor-theme {
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--ui-color-border, #d0d7de);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.editor-theme:has([data-checked]) {
+  border-color: var(--ui-color-primary, #0969da);
+  box-shadow: 0 0 0 1px var(--ui-color-primary, #0969da);
+}
+.editor-theme-swatches {
+  display: inline-flex;
+  gap: 4px;
+  flex: none;
+}
+.editor-swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 34px;
+  height: 22px;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1px rgba(127, 127, 127, 0.35);
+}
+.editor-swatch > span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.editor-theme-text {
+  display: grid;
+  line-height: 1.35;
+}
+.editor-theme-text > span {
+  color: var(--ui-color-muted, #8b949e);
+  font-size: 0.8125rem;
+}
+.editor-accent-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.editor-color {
+  flex: none;
+  width: 40px;
+  height: 34px;
+  padding: 2px;
+  border: 1px solid var(--ui-color-border, #d0d7de);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+.editor-hex {
+  width: 9.5em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.editor-warning {
+  margin: 0;
+  color: var(--ui-color-warning, #9a6700);
+  font-size: 0.8125rem;
+}
+.editor-segmented {
+  display: inline-flex;
+  gap: 4px;
+}
+/* #25 表示項目 */
+.editor-check-row {
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--ui-color-surface-muted, rgba(127, 127, 127, 0.08));
+}
+.editor-check-off {
+  background: none;
+  color: var(--ui-color-muted, #8b949e);
+}
+.editor-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  cursor: pointer;
+}
+.editor-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.editor-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.editor-chip-x {
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 0 2px;
+  font: inherit;
+  line-height: 1;
+  opacity: 0.7;
+}
+.editor-chip-x:hover,
+.editor-chip-x:focus-visible {
+  opacity: 1;
+}
+.editor-suggest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.editor-exclude-add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.editor-exclude-add > input {
+  flex: 1;
+  min-width: 0;
+}
+.editor-exclude-add > button {
+  flex: none;
+}
+/* #26 カスタムカード */
+.editor-add-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+.editor-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+}
+.editor-code {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--ui-color-surface-muted, rgba(127, 127, 127, 0.08));
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  word-break: break-all;
+  user-select: all;
+}

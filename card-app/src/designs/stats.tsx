@@ -5,6 +5,9 @@
 import type { ReactNode } from "react";
 import { Badge, Card, Separator } from "@utakata-ui/react";
 import type { CardData } from "../data/types";
+import { withAppearance } from "../config/appearance";
+import type { CardConfig } from "../config/schema";
+import { DEFAULT_CARD_CONFIG, resolveAppearance } from "../config/schema";
 import { anim, delay } from "../render/motion";
 import { renderSvgCard } from "../render/svg";
 import { PROFILE } from "./profile";
@@ -132,6 +135,16 @@ ${SKY_KEYFRAMES}
 @keyframes biz-spin{to{transform:rotate(360deg)}}
 `;
 
+// 項目数で変わる CSS (#25)。既定 (5 項目) の出力を変えないよう、必要なときだけ足す。
+// 4 項目は行間を少し広げ、1〜3 項目は文字も大きくして、空いた縦の余白を埋める。
+const ROWS_CSS: Record<number, string> = {
+  4: `.rows{gap:4px}`,
+  3: `.rows{gap:6px}.row{font-size:14px;line-height:26px;grid-template-columns:20px 1fr auto}.row svg{width:18px;height:18px}.num{font-size:15.5px}`,
+  2: `.rows{gap:10px}.row{font-size:15px;line-height:30px;grid-template-columns:20px 1fr auto}.row svg{width:18px;height:18px}.num{font-size:18px}`,
+  1: `.row{font-size:15px;line-height:30px;grid-template-columns:20px 1fr auto}.row svg{width:18px;height:18px}.num{font-size:22px}`,
+  0: `.body{justify-content:center}`,
+};
+
 /**
  * 数値をオドメーター風に描画する。数字 1 桁ごとに 0..d の縦列を作り、
  * 静止状態は最終桁 (translateY(-d)) 、アニメーションは 0 から回り込む。
@@ -168,14 +181,20 @@ function Odometer({ value, start }: { value: string; start: number }) {
   );
 }
 
-export function renderStatsSvg(data: CardData | null): string {
+export function renderStatsSvg(
+  data: CardData | null,
+  config: CardConfig = DEFAULT_CARD_CONFIG,
+): string {
   const login = data?.user.login ?? PROFILE.login;
   const stats = data?.stats ?? null;
-  const values = ITEMS.map((it) => (stats ? formatCount(stats[it.key]) : "—"));
+  const items = config.display.stats.items
+    .map((k) => ITEMS.find((it) => it.key === k))
+    .filter((it): it is Item => it !== undefined);
+  const values = items.map((it) => (stats ? formatCount(stats[it.key]) : "—"));
   const total = data ? formatCount(data.streak.totalContributions) : "—";
   const updated = formatDateJst(data?.updatedAt);
   const title = stats
-    ? `${login}'s GitHub stats. ${ITEMS.map((it, i) => `${it.label}${it.note ? ` (${it.note})` : ""}: ${values[i]}`).join(", ")}. Total contributions (all time): ${total}.${updated ? ` Updated ${updated}.` : ""}`
+    ? `${login}'s GitHub stats. ${items.map((it, i) => `${it.label}${it.note ? ` (${it.note})` : ""}: ${values[i]}`).join(", ")}. Total contributions (all time): ${total}.${updated ? ` Updated ${updated}.` : ""}`
     : `${login}'s GitHub stats (data not available yet).`;
 
   return renderSvgCard(
@@ -196,22 +215,24 @@ export function renderStatsSvg(data: CardData | null): string {
       </Card.Header>
       <Separator className={anim.grow} style={delay(1)} />
       <div className="body">
-        <ul className="rows">
-          {ITEMS.map((it, i) => (
-            <li key={it.key} className={`row ${anim.fadeUp}`} style={delay(i + 2)}>
-              {it.icon}
-              <span className="label">
-                {it.label}
-                {it.note ? <Badge variant="outline">{it.note}</Badge> : null}
-              </span>
-              {stats ? (
-                <Odometer value={values[i] ?? "—"} start={(i + 2) * 120} />
-              ) : (
-                <span className="num">—</span>
-              )}
-            </li>
-          ))}
-        </ul>
+        {items.length > 0 ? (
+          <ul className="rows">
+            {items.map((it, i) => (
+              <li key={it.key} className={`row ${anim.fadeUp}`} style={delay(i + 2)}>
+                {it.icon}
+                <span className="label">
+                  {it.label}
+                  {it.note ? <Badge variant="outline">{it.note}</Badge> : null}
+                </span>
+                {stats ? (
+                  <Odometer value={values[i] ?? "—"} start={(i + 2) * 120} />
+                ) : (
+                  <span className="num">—</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        ) : null}
         <div className={`scope ${anim.fadeIn}`} style={delay(3)}>
           <span className="big">{data ? <Odometer value={total} start={500} /> : "—"}</span>
           <span className="cap">
@@ -226,6 +247,14 @@ export function renderStatsSvg(data: CardData | null): string {
         <span>{updated ? `Updated ${updated} JST` : "Awaiting first sync"}</span>
       </div>
     </Card.Root>,
-    { ...STATS_SIZE, title, css },
+    {
+      ...STATS_SIZE,
+      title,
+      ...withAppearance(
+        css + (ROWS_CSS[items.length] ?? ""),
+        "st",
+        resolveAppearance(config, "stats"),
+      ),
+    },
   );
 }
