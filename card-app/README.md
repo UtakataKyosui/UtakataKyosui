@@ -4,12 +4,19 @@
 
 ## エンドポイント
 
-| パス                       | 内容       |
-| -------------------------- | ---------- |
-| `GET /cards/card.svg`      | 名刺カード |
-| `GET /cards/stats.svg`     | 統計       |
-| `GET /cards/languages.svg` | 言語       |
-| `GET /cards/streak.svg`    | ストリーク |
+| パス                       | 内容                                                                       |
+| -------------------------- | -------------------------------------------------------------------------- |
+| `GET /cards/card.svg`      | 名刺カード                                                                 |
+| `GET /cards/stats.svg`     | 統計                                                                       |
+| `GET /cards/languages.svg` | 言語                                                                       |
+| `GET /cards/streak.svg`    | ストリーク                                                                 |
+| `GET /edit`                | 編集画面（所有者のみ。未ログインは `/auth/login` へ、許可外は 403）        |
+| `GET /api/config`          | 現在のカード設定 `{ config }`（所有者のみ）                                |
+| `PUT /api/config`          | カード設定を検証して保存（所有者のみ・CSRF 必須。不正は 400 `{ errors }`） |
+| `GET /api/session`         | `{ login, csrfToken }`（所有者のみ）                                       |
+| `GET /auth/login`          | GitHub ログイン開始（`?next=/edit`）                                       |
+| `GET /auth/callback`       | GitHub OAuth のコールバック                                                |
+| `POST /auth/logout`        | ログアウト（フォーム値 `csrf` かヘッダー `X-CSRF-Token`）                  |
 
 それ以外の名前は 404。レスポンスヘッダは `Content-Type: image/svg+xml; charset=utf-8` と `Cache-Control: public, max-age=1800, s-maxage=1800`。SVG は KV の `data:v1`（`CardData`）からリクエストごとに描画する。KV が空（初回デプロイ直後）ならその場で GitHub から取得して保存してから返す。取得できなければプレースホルダー。
 
@@ -95,6 +102,57 @@ pnpm exec wrangler secret put GITHUB_TOKEN --name card-app
 本番: https://card-app.utakata.workers.dev
 
 GitHub Actions からデプロイする場合は `pnpm void init --github` でワークフローを作り、リポジトリ Secret に `CLOUDFLARE_API_TOKEN` を登録する。
+
+## 編集画面のログイン（GitHub OAuth）
+
+`/edit` と `/api/*` は GitHub でログインした許可ユーザー（既定 `UtakataKyosui`）だけが使える。Void の認証機能（Better Auth）は D1 が必要なため使わず、GitHub OAuth App を直接扱う（`src/auth/`）。
+
+- セッションは HMAC-SHA256 で署名した Cookie `card_session`（HttpOnly・Secure・SameSite=Lax、7 日）。GitHub のアクセストークンは保存しない
+- OAuth の `state` は署名付きの短命 Cookie（10 分）で照合する
+- 状態を変える API は CSRF を二重に確かめる: `Origin`（無ければ `Sec-Fetch-Site: same-origin`）が同一オリジンで、かつ `X-CSRF-Token` ヘッダー（フォームなら `csrf`）がセッションのトークンと一致すること。トークンは `GET /api/session` で取れる
+- 新しいルートでは `requireOwner(request, "page" | "api", { csrf })`（`src/auth/guard.ts`）を先頭で呼ぶ
+
+### OAuth App の作成
+
+GitHub の Settings → Developer settings → OAuth Apps → New OAuth App で、本番用とローカル用を 1 つずつ作る（OAuth App はコールバック URL を 1 つしか持てないため）。
+
+| 項目                       | 本番                                                 | ローカル                              |
+| -------------------------- | ---------------------------------------------------- | ------------------------------------- |
+| Homepage URL               | `https://card-app.utakata.workers.dev`               | `http://localhost:5173`               |
+| Authorization callback URL | `https://card-app.utakata.workers.dev/auth/callback` | `http://localhost:5173/auth/callback` |
+
+ローカルのポートは `pnpm dev` が表示するものに合わせる。スコープは要求しない（公開プロフィールのログイン名だけを使う）。
+
+### Secret
+
+| 名前                         | 内容                                                         |
+| ---------------------------- | ------------------------------------------------------------ |
+| `GITHUB_OAUTH_CLIENT_ID`     | OAuth App の Client ID                                       |
+| `GITHUB_OAUTH_CLIENT_SECRET` | OAuth App の Client secret                                   |
+| `SESSION_SECRET`             | Cookie 署名鍵。`openssl rand -base64 32` などで作る          |
+| `EDIT_ALLOWED_LOGINS`        | 任意。許可するログイン（カンマ区切り）。既定 `UtakataKyosui` |
+
+```sh
+pnpm void secret put GITHUB_OAUTH_CLIENT_ID
+pnpm void secret put GITHUB_OAUTH_CLIENT_SECRET
+pnpm void secret put SESSION_SECRET
+# 「Deployment is disabled」で失敗するとき
+pnpm exec wrangler secret put GITHUB_OAUTH_CLIENT_ID --name card-app
+pnpm exec wrangler secret put GITHUB_OAUTH_CLIENT_SECRET --name card-app
+pnpm exec wrangler secret put SESSION_SECRET --name card-app
+```
+
+未設定でもカード配信は動き、ログインと編集だけが 503 になる。`SESSION_SECRET` を変えると全セッションが無効になる（ログアウトの代わりにも使える）。
+
+ローカルでは `card-app/.env`（Git 管理外）にローカル用 OAuth App の値を書く。
+
+```sh
+GITHUB_OAUTH_CLIENT_ID=...
+GITHUB_OAUTH_CLIENT_SECRET=...
+SESSION_SECRET=local-dev-only-random-string
+```
+
+Cookie は `Secure` 付きだが、ブラウザは `http://localhost` では受け付ける。
 
 ## バックアップ（GitHub Actions）
 
