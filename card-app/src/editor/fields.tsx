@@ -160,7 +160,8 @@ export type ReorderControlsProps = {
   /** 読み上げ用の行の名前 (例: "スタック「Rust」")。 */
   itemLabel: string;
   onMove: (delta: -1 | 1) => void;
-  onRemove: () => void;
+  /** 省略すると削除ボタンを出さない (並べ替えだけの一覧)。 */
+  onRemove?: () => void;
 };
 
 /** 移動・削除ボタン。移動後は同じ行の (押せる方の) 移動ボタンにフォーカスを残す。 */
@@ -211,9 +212,11 @@ export function ReorderControls({
       >
         ↓
       </Button>
-      <Button size="sm" variant="ghost" aria-label={`${itemLabel}を削除`} onClick={onRemove}>
-        ✕
-      </Button>
+      {onRemove ? (
+        <Button size="sm" variant="ghost" aria-label={`${itemLabel}を削除`} onClick={onRemove}>
+          ✕
+        </Button>
+      ) : null}
     </div>
   );
 }

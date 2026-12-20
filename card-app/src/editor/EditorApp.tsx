@@ -12,6 +12,8 @@ export type EditorProps = {
   login: string;
   csrfToken: string;
   initialConfig: CardConfig;
+  /** 今のデータにある言語名 (表示項目セクションの除外候補)。 */
+  languageNames?: ReadonlyArray<string>;
 };
 
 const CARD_LABELS: Record<BuiltinCard, string> = {
@@ -90,7 +92,12 @@ function usePreview(
   return { url, state };
 }
 
-export default function EditorApp({ login, csrfToken, initialConfig }: EditorProps) {
+export default function EditorApp({
+  login,
+  csrfToken,
+  initialConfig,
+  languageNames = [],
+}: EditorProps) {
   const [saved, setSaved] = useState<CardConfig>(initialConfig);
   const [draft, setDraft] = useState<CardConfig>(initialConfig);
   const [card, setCard] = useState<EditorCard>({ kind: "builtin", name: "card" });
@@ -254,7 +261,13 @@ export default function EditorApp({ login, csrfToken, initialConfig }: EditorPro
                 </Tabs.List>
                 {sections.map((s) => (
                   <Tabs.Panel key={s.id} value={s.id}>
-                    <s.Component config={draft} onChange={change} errors={errors} card={card} />
+                    <s.Component
+                      config={draft}
+                      onChange={change}
+                      errors={errors}
+                      card={card}
+                      languageNames={languageNames}
+                    />
                   </Tabs.Panel>
                 ))}
               </Tabs.Root>

@@ -3,6 +3,7 @@ import { defineHandler } from "void";
 import type { InferProps } from "void";
 import { requireOwner } from "../src/auth/guard";
 import { getCardConfig } from "../src/config/store";
+import { getCardData } from "../src/data/store";
 
 export type Props = InferProps<typeof loader>;
 
@@ -17,5 +18,7 @@ export const loader = defineHandler(async (c) => {
     login: auth.session.login,
     csrfToken: auth.session.csrf,
     initialConfig: await getCardConfig(),
+    // 除外する言語の候補 (#25)。保存済みのデータから名前だけ渡す
+    languageNames: ((await getCardData())?.languages ?? []).map((l) => l.name),
   };
 });

@@ -330,3 +330,67 @@ body {
   display: inline-flex;
   gap: 4px;
 }
+/* #25 表示項目 */
+.editor-check-row {
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--ui-color-surface-muted, rgba(127, 127, 127, 0.08));
+}
+.editor-check-off {
+  background: none;
+  color: var(--ui-color-muted, #8b949e);
+}
+.editor-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  cursor: pointer;
+}
+.editor-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.editor-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.editor-chip-x {
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 0 2px;
+  font: inherit;
+  line-height: 1;
+  opacity: 0.7;
+}
+.editor-chip-x:hover,
+.editor-chip-x:focus-visible {
+  opacity: 1;
+}
+.editor-suggest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.editor-exclude-add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.editor-exclude-add > input {
+  flex: 1;
+  min-width: 0;
+}
+.editor-exclude-add > button {
+  flex: none;
+}
