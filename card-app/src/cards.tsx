@@ -1,3 +1,4 @@
+import { renderLanguagesSvg } from "./designs/languages";
 import { renderProfileSvg } from "./designs/profile";
 import { renderSampleSvg } from "./designs/sample";
 import { renderStatsSvg } from "./designs/stats";
@@ -30,6 +31,9 @@ export function renderCardSvg(name: CardName, data: CardData | null = null): str
   }
   if (name === "stats") {
     return renderStatsSvg(data);
+  }
+  if (name === "languages") {
+    return renderLanguagesSvg(data);
   }
   return renderSampleSvg(name);
 }
