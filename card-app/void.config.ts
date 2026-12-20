@@ -5,10 +5,12 @@ export default defineConfig({
   routing: {
     typedRoutes: true,
   },
-  worker: {
-    compatibility_date: "2026-03-24",
+  cloudflare: {
     routes: [],
     workers_dev: true,
     preview_urls: true,
+  },
+  worker: {
+    compatibility_date: "2026-03-24",
   },
 });
