@@ -1,6 +1,6 @@
 // /edit の本体 (ブラウザで動く)。左に編集フォーム、右にプレビュー。
 // セクションの追加は ./sections.ts の EDITOR_SECTIONS へ。
-import { Alert, Badge, Button, Card, Tabs } from "@utakata-ui/react";
+import { Alert, Badge, Button, Card, Tabs, ToggleGroup } from "@utakata-ui/react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { BuiltinCard, CardConfig } from "../config/schema";
 import { BUILTIN_CARDS, defaultCardConfig, validateCardConfig } from "../config/schema";
@@ -31,7 +31,15 @@ function sameCard(a: EditorCard, b: EditorCard): boolean {
     : b.kind === "custom" && a.slug === b.slug;
 }
 
-function usePreview(card: EditorCard, draft: CardConfig, valid: boolean, csrfToken: string) {
+export type PreviewScheme = "dark" | "light";
+
+function usePreview(
+  card: EditorCard,
+  draft: CardConfig,
+  valid: boolean,
+  csrfToken: string,
+  scheme: PreviewScheme,
+) {
   const [url, setUrl] = useState<string | null>(null);
   const [state, setState] = useState<"idle" | "loading" | "error">("idle");
 
@@ -43,7 +51,7 @@ function usePreview(card: EditorCard, draft: CardConfig, valid: boolean, csrfTok
     const run = async () => {
       setState("loading");
       try {
-        const res = await fetch(`/api/preview/${card.name}`, {
+        const res = await fetch(`/api/preview/${card.name}?scheme=${scheme}`, {
           method: "POST",
           headers: { "content-type": "application/json", "x-csrf-token": csrfToken },
           body: JSON.stringify(draft),
@@ -77,7 +85,7 @@ function usePreview(card: EditorCard, draft: CardConfig, valid: boolean, csrfTok
       clearTimeout(timer);
       ctrl.abort();
     };
-  }, [card, draft, valid, csrfToken]);
+  }, [card, draft, valid, csrfToken, scheme]);
 
   return { url, state };
 }
@@ -96,7 +104,8 @@ export default function EditorApp({ login, csrfToken, initialConfig }: EditorPro
     [serverErrors, validation],
   );
   const dirty = isDirty(saved, draft);
-  const preview = usePreview(card, draft, validation.ok, csrfToken);
+  const [scheme, setScheme] = useState<PreviewScheme>("dark");
+  const preview = usePreview(card, draft, validation.ok, csrfToken, scheme);
   const sections = sectionsFor(card);
 
   const change = useCallback((next: CardConfig) => {
@@ -282,7 +291,28 @@ export default function EditorApp({ login, csrfToken, initialConfig }: EditorPro
               </Card.Description>
             </Card.Header>
             <Card.Content>
-              <div className="editor-preview-frame" aria-busy={preview.state === "loading"}>
+              <ToggleGroup.Root
+                aria-label="プレビューの配色"
+                className="editor-segmented editor-preview-scheme"
+                value={[scheme]}
+                onValueChange={(v: Array<string>) => {
+                  if (v[0] === "dark" || v[0] === "light") {
+                    setScheme(v[0]);
+                  }
+                }}
+              >
+                <ToggleGroup.Item value="dark" variant="outline" size="sm">
+                  ダーク
+                </ToggleGroup.Item>
+                <ToggleGroup.Item value="light" variant="outline" size="sm">
+                  ライト
+                </ToggleGroup.Item>
+              </ToggleGroup.Root>
+              <div
+                className="editor-preview-frame"
+                data-scheme={scheme}
+                aria-busy={preview.state === "loading"}
+              >
                 {card.kind === "custom" ? (
                   <p className="editor-muted">カスタムカードのプレビューは #26 で対応します。</p>
                 ) : !validation.ok ? (

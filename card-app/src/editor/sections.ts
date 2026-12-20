@@ -19,6 +19,7 @@
 import type { ComponentType } from "react";
 import type { BuiltinCard, CardConfig } from "../config/schema";
 import type { FieldErrors } from "./state";
+import { appearanceSection } from "./sections/AppearanceSection";
 import { profileSection } from "./sections/ProfileSection";
 import { rawJsonSection } from "./sections/RawJsonSection";
 
@@ -52,7 +53,11 @@ export type EditorSection = {
 };
 
 /** 表示順。#23〜#26 はここに足す。生 JSON は常に最後 (上級者向けの逃げ道)。 */
-export const EDITOR_SECTIONS: ReadonlyArray<EditorSection> = [profileSection, rawJsonSection];
+export const EDITOR_SECTIONS: ReadonlyArray<EditorSection> = [
+  profileSection,
+  appearanceSection,
+  rawJsonSection,
+];
 
 export function sectionsFor(
   card: EditorCard,

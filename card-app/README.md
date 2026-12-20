@@ -199,16 +199,17 @@ README の画像 URL を、アプリの URL からリポジトリ内のバック
 
 ## 編集画面 `/edit`
 
-`pages/edit.tsx`（Void の Pages + React。ローダー `pages/edit.server.ts` で所有者チェックと初期設定の読み込み）。本体は `src/editor/EditorApp.tsx` で、左が編集フォーム、右が `POST /api/preview/:name` によるプレビュー（`<img>` に blob URL で表示するので README と同じ描かれ方）。保存・変更の破棄・既定値に戻す・未保存表示・検証エラーの表示を受け持つ。
+`pages/edit.tsx`（Void の Pages + React。ローダー `pages/edit.server.ts` で所有者チェックと初期設定の読み込み）。本体は `src/editor/EditorApp.tsx` で、左が編集フォーム、右が `POST /api/preview/:name` によるプレビュー（`<img>` に blob URL で表示するので README と同じ描かれ方）。プレビューは「ダーク / ライト」を切り替えられる（`?scheme=light|dark` でサーバー側が `prefers-color-scheme` を固定する。配信用のカードには使わない）。保存・変更の破棄・既定値に戻す・未保存表示・検証エラーの表示を受け持つ。
 
 項目ごとのフォームは `src/editor/sections.ts` の `EditorSection` を作って `EDITOR_SECTIONS` に足す（`{ id, label, errorPaths?, appliesTo?, Component }`。`Component` は `{ config, onChange, errors, card }` を受け取る）。エラーは `errorsAt(errors, "$.profile.title")` で項目ごとに引ける。どの項目も編集できる逃げ道として「JSON (上級)」セクションがある。
 
 今あるセクション:
 
-| セクション  | ファイル                                 | 内容                                                                                                                                                                |
-| ----------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 名刺の文言  | `src/editor/sections/ProfileSection.tsx` | 名前（GitHub のログイン名を使う切り替え）・肩書き・主要スタック（追加 / 並べ替え / 削除 / その場で編集）・リンク（ラベル・表示文字列・URL、追加 / 並べ替え / 削除） |
-| JSON (上級) | `src/editor/sections/RawJsonSection.tsx` | 設定全体を JSON で直接編集                                                                                                                                          |
+| セクション  | ファイル                                    | 内容                                                                                                                                                                                                          |
+| ----------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 名刺の文言  | `src/editor/sections/ProfileSection.tsx`    | 名前（GitHub のログイン名を使う切り替え）・肩書き・主要スタック（追加 / 並べ替え / 削除 / その場で編集）・リンク（ラベル・表示文字列・URL、追加 / 並べ替え / 削除）                                           |
+| 見た目      | `src/editor/sections/AppearanceSection.tsx` | テーマ（夜空 / 夜明け / モノクロ。見本色つき）・アクセント色（カラーピッカーと #rrggbb 入力、テーマ既定に戻す、背景とのコントラスト注意）・アニメーションの有無・速さ。全カード共通と「このカードだけ上書き」 |
+| JSON (上級) | `src/editor/sections/RawJsonSection.tsx`    | 設定全体を JSON で直接編集                                                                                                                                                                                    |
 
 フォーム部品は `src/editor/fields.tsx` を使い回す: `TextField`（ラベル・文字数カウンタ・説明・パスごとの検証エラー。英語の検証メッセージは `jaMessage` で日本語に）、`ReorderControls`（上へ / 下へ / 削除。キーボードで押せて、移動後もフォーカスが同じ行に残る）、`useListKeys`（並べ替えても行の key が変わらない）、`LiveMessage`（並べ替えなどをスクリーンリーダーに伝える）。一覧の操作は `src/editor/state.ts` の `moveItem` / `replaceAt` / `removeAt` / `charCount`。
 

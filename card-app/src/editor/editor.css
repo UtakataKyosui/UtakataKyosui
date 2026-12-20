@@ -101,6 +101,13 @@ body {
   border-radius: 8px;
   background: #0d1117;
 }
+.editor-preview-frame[data-scheme="light"] {
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px #d0d7de;
+}
+.editor-preview-scheme {
+  margin-bottom: 10px;
+}
 .editor-preview-frame img {
   max-width: 100%;
   height: auto;
@@ -239,4 +246,87 @@ body {
 }
 .editor-link-url {
   grid-column: 1 / -1;
+}
+
+/* ---- 見た目 (src/editor/sections/AppearanceSection.tsx) ---- */
+.editor-field-label {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.editor-themes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  width: 100%;
+}
+.editor-theme {
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--ui-color-border, #d0d7de);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.editor-theme:has([data-checked]) {
+  border-color: var(--ui-color-primary, #0969da);
+  box-shadow: 0 0 0 1px var(--ui-color-primary, #0969da);
+}
+.editor-theme-swatches {
+  display: inline-flex;
+  gap: 4px;
+  flex: none;
+}
+.editor-swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 34px;
+  height: 22px;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1px rgba(127, 127, 127, 0.35);
+}
+.editor-swatch > span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.editor-theme-text {
+  display: grid;
+  line-height: 1.35;
+}
+.editor-theme-text > span {
+  color: var(--ui-color-muted, #8b949e);
+  font-size: 0.8125rem;
+}
+.editor-accent-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.editor-color {
+  flex: none;
+  width: 40px;
+  height: 34px;
+  padding: 2px;
+  border: 1px solid var(--ui-color-border, #d0d7de);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+.editor-hex {
+  width: 9.5em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.editor-warning {
+  margin: 0;
+  color: var(--ui-color-warning, #9a6700);
+  font-size: 0.8125rem;
+}
+.editor-segmented {
+  display: inline-flex;
+  gap: 4px;
 }
