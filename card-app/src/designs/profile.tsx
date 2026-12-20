@@ -6,6 +6,15 @@ import { Badge, Card, Separator } from "@utakata-ui/react";
 import type { CardData } from "../data/types";
 import { anim, delay } from "../render/motion";
 import { renderSvgCard } from "../render/svg";
+import {
+  SKY_KEYFRAMES,
+  SKY_LAYER_CSS,
+  SKY_VARS_DARK,
+  SKY_VARS_LIGHT,
+  makeStars,
+  starClass,
+  starStyle,
+} from "./sky";
 
 export const PROFILE_SIZE = { width: 495, height: 240 } as const;
 
@@ -20,50 +29,19 @@ export const PROFILE = {
   ],
 } as const;
 
-// 決定的な疑似乱数で星の配置を作る (毎回同じ SVG になるように)。
-function stars(count: number, seed = 7) {
-  let s = seed;
-  const rnd = () => {
-    s = (s * 16_807) % 2_147_483_647;
-    return s / 2_147_483_647;
-  };
-  const out = [];
-  while (out.length < count) {
-    const x = Math.round(rnd() * 1000) / 10;
-    const y = Math.round(rnd() * 1000) / 10;
-    const size = rnd() < 0.18 ? 3 : rnd() < 0.5 ? 2 : 1.5;
-    const d = Math.round(rnd() * 40) / 10;
-    const duration = 3 + Math.round(rnd() * 30) / 10;
-    // 文字の上には置かない (名前・肩書き・スタック / リンク欄)
-    const overText = (x > 6 && x < 80 && y > 10 && y < 60) || (x > 6 && x < 70 && y > 68 && y < 95);
-    if (!overText) {
-      out.push({ x, y, size, delay: d, duration, key: out.length });
-    }
-  }
-  return out;
-}
-const STARS = stars(30);
-
-function starStyle(s: (typeof STARS)[number]): Record<string, string> {
-  return {
-    left: `${s.x}%`,
-    top: `${s.y}%`,
-    width: `${s.size}px`,
-    height: `${s.size}px`,
-    "--d": `${s.duration}s`,
-    "--sd": `${s.delay}s`,
-  };
-}
+// 文字の上には星を置かない (名前・肩書き・スタック / リンク欄)
+const STARS = makeStars(
+  30,
+  7,
+  (x, y) => (x > 6 && x < 80 && y > 10 && y < 60) || (x > 6 && x < 70 && y > 68 && y < 95),
+);
 
 const css = `
-.biz{--sky-1:#0d1117;--sky-2:#121d33;--neb-1:rgba(88,166,255,.22);--neb-2:rgba(163,113,247,.16);--fg:#e6edf3;--muted:#9da7b3;--accent:#58a6ff;--star:#cfe3ff;--line:rgba(88,166,255,.28);--ring:rgba(88,166,255,.55);--chip:rgba(88,166,255,.12);
+.biz{${SKY_VARS_DARK}
   --ui-card-background:linear-gradient(135deg,var(--sky-1) 0%,var(--sky-2) 100%);--ui-card-border:1px solid var(--line);--ui-card-padding:22px 24px 18px;--ui-card-gap:14px;
   position:relative;overflow:hidden;height:100%;color:var(--fg);isolation:isolate}
-@media (prefers-color-scheme:light){.biz{--sky-1:#f7f9fd;--sky-2:#e7eefb;--neb-1:rgba(9,105,218,.12);--neb-2:rgba(130,80,223,.10);--fg:#1f2328;--muted:#57606a;--accent:#0969da;--star:#6d8fc7;--line:rgba(9,105,218,.25);--ring:rgba(9,105,218,.45);--chip:rgba(9,105,218,.08)}}
-.nebula{position:absolute;inset:-40%;z-index:-2;background:radial-gradient(40% 35% at 30% 40%,var(--neb-1),transparent 70%),radial-gradient(35% 30% at 75% 65%,var(--neb-2),transparent 70%);animation:biz-drift 18s ease-in-out infinite alternate}
-.sky{position:absolute;inset:0;z-index:-1}
-.star{position:absolute;border-radius:50%;background:var(--star);opacity:.7;animation:biz-twinkle var(--d) ease-in-out infinite;animation-delay:var(--sd)}
-.star.big{box-shadow:0 0 6px var(--star)}
+@media (prefers-color-scheme:light){.biz{${SKY_VARS_LIGHT}}}
+${SKY_LAYER_CSS}
 .shine{position:absolute;top:-20%;bottom:-20%;left:0;width:38%;z-index:3;pointer-events:none;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.0) 30%,rgba(255,255,255,.13) 50%,rgba(255,255,255,0) 70%,transparent 100%);transform:translateX(-160%) skewX(-12deg);animation:biz-shine 7s ease-in-out 1.2s infinite}
 @media (prefers-color-scheme:light){.shine{background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%)}}
 .orbit{position:absolute;right:-60px;top:-70px;width:220px;height:220px;border:1px dashed var(--line);border-radius:50%;z-index:-1}
@@ -83,8 +61,7 @@ const css = `
 .links{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:3px;font-size:12.5px;line-height:1.45}
 .links dt{color:var(--accent);font-weight:600;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;padding-top:1px}
 .links dd{margin:0;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@keyframes biz-twinkle{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:.15;transform:scale(.6)}}
-@keyframes biz-drift{from{transform:translate(-4%,-3%)}to{transform:translate(4%,3%)}}
+${SKY_KEYFRAMES}
 @keyframes biz-shine{0%{transform:translateX(-160%) skewX(-12deg)}35%,100%{transform:translateX(360%) skewX(-12deg)}}
 @keyframes biz-spin{to{transform:rotate(360deg)}}
 `;
@@ -102,7 +79,7 @@ export function renderProfileSvg(data: CardData | null): string {
       <div className="nebula" />
       <div className="sky">
         {STARS.map((s) => (
-          <span key={s.key} className={s.size >= 3 ? "star big" : "star"} style={starStyle(s)} />
+          <span key={s.key} className={starClass(s)} style={starStyle(s)} />
         ))}
         <div className="orbit" />
       </div>

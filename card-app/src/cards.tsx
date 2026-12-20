@@ -1,5 +1,6 @@
 import { renderProfileSvg } from "./designs/profile";
 import { renderSampleSvg } from "./designs/sample";
+import { renderStatsSvg } from "./designs/stats";
 import type { CardData } from "./data/types";
 
 export const CARD_NAMES = ["card", "stats", "languages", "streak"] as const;
@@ -26,6 +27,9 @@ export function parseCardName(file: string): CardName | null {
 export function renderCardSvg(name: CardName, data: CardData | null = null): string {
   if (name === "card") {
     return renderProfileSvg(data);
+  }
+  if (name === "stats") {
+    return renderStatsSvg(data);
   }
   return renderSampleSvg(name);
 }
