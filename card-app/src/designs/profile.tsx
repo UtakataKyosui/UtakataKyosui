@@ -56,10 +56,68 @@ ${SKY_LAYER_CSS}
 .links{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:3px;font-size:12.5px;line-height:1.45}
 .links dt{color:var(--accent);font-weight:600;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;padding-top:1px}
 .links dd{margin:0;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.biz .ui-card__title,.biz .ui-card__description{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.stack{flex-wrap:nowrap;overflow:hidden}
+.stack .ui-badge{flex:none;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stack.many{gap:4px}
+.stack.many .ui-badge{font-size:10.5px;padding:1px 7px}
+.links dt{max-width:9.5em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.links.dense{row-gap:1px;line-height:1.3}
 ${SKY_KEYFRAMES}
 @keyframes biz-shine{0%{transform:translateX(-160%) skewX(-12deg)}35%,100%{transform:translateX(360%) skewX(-12deg)}}
 @keyframes biz-spin{to{transform:rotate(360deg)}}
 `;
+
+/** 名前欄の幅 (px)。カード幅 − 左右の余白 − アバター − 間隔 − 余裕。 */
+const NAME_WIDTH = PROFILE_SIZE.width - 48 - 84 - 18 - 10; // 10px は見積もり誤差の余裕
+const NAME_FONT = { max: 26, min: 17 } as const;
+// 全角 (CJK・かな・ハングル・全角記号) は 1em として数える
+const WIDE_RE =
+  /[\u1100-\u115f\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\ufe30-\ufe4f\uff00-\uff60\uffe0-\uffe6]|[\u{20000}-\u{3fffd}]/u;
+
+/** 太字での文字列の幅を em で見積もる (全角 1em、大文字 0.72em、それ以外 0.58em)。 */
+export function estimateEm(text: string): number {
+  let em = 0;
+  for (const ch of text) {
+    em += WIDE_RE.test(ch) ? 1 : /[A-Z@]/.test(ch) ? 0.72 : 0.58;
+  }
+  return em;
+}
+
+/** 名前が 1 行に収まるよう 26px から 17px まで縮める。それでも長ければ CSS で省略記号 (…) になる。 */
+export function nameFontSize(name: string): number {
+  const em = estimateEm(name);
+  if (em === 0) {
+    return NAME_FONT.max;
+  }
+  return Math.max(NAME_FONT.min, Math.min(NAME_FONT.max, Math.floor(NAME_WIDTH / em)));
+}
+
+/**
+ * スタックのバッジが 1 行 (名前欄の幅) に収まるよう、各バッジの最大幅 (px) を決める。
+ * 短いバッジはそのまま、長いものから同じ幅に揃えて削る (水位を下げるように)。
+ * 収まるなら null (制限なし)。見積もりが外れた分は CSS の … と overflow で吸収する。
+ */
+export function badgeMaxWidth(stack: ReadonlyArray<string>): number | null {
+  const many = stack.length > 4;
+  const font = many ? 10.5 : 11.5;
+  const pad = (many ? 7 : 9) * 2 + 2;
+  const gap = many ? 4 : 6;
+  const avail = NAME_WIDTH - gap * Math.max(0, stack.length - 1);
+  const widths = stack.map((t) => estimateEm(t) * font + pad).sort((a, b) => a - b);
+  if (widths.reduce((a, b) => a + b, 0) <= avail) {
+    return null;
+  }
+  let rest = avail;
+  for (let i = 0; i < widths.length; i++) {
+    const cap = rest / (widths.length - i);
+    if (widths[i] > cap) {
+      return Math.floor(cap);
+    }
+    rest -= widths[i];
+  }
+  return null;
+}
 
 function initials(name: string): string {
   const caps = name.match(/[A-Z]/g)?.slice(0, 2).join("");
@@ -73,6 +131,8 @@ export function renderProfileSvg(
   const login = config.profile.name ?? data?.user.login ?? PROFILE.login;
   const { title: jobTitle, stack, links } = config.profile;
   const avatar = data?.user.avatarDataUri ?? null;
+  const nameSize = nameFontSize(login);
+  const badgeCap = badgeMaxWidth(stack);
   return renderSvgCard(
     <Card.Root className="biz">
       <div className="nebula" />
@@ -95,28 +155,54 @@ export function renderProfileSvg(
           <span className={`eyebrow ${anim.fadeUp}`} style={delay(1)}>
             ✦ GitHub · Profile
           </span>
-          <Card.Title level="1" className={anim.fadeUp} style={delay(2)}>
+          <Card.Title
+            level="1"
+            className={anim.fadeUp}
+            style={
+              nameSize === NAME_FONT.max ? delay(2) : { ...delay(2), fontSize: `${nameSize}px` }
+            }
+          >
             {login}
           </Card.Title>
-          <Card.Description className={anim.fadeUp} style={delay(3)}>
-            {jobTitle}
-          </Card.Description>
-          <div className="stack">
-            {stack.map((t, i) => (
-              <Badge key={t} variant="outline" className={anim.fadeUp} style={delay(i + 4)}>
-                {t}
-              </Badge>
-            ))}
-          </div>
+          {jobTitle.trim() === "" ? null : (
+            <Card.Description className={anim.fadeUp} style={delay(3)}>
+              {jobTitle}
+            </Card.Description>
+          )}
+          {stack.length === 0 ? null : (
+            <div className={stack.length > 4 ? "stack many" : "stack"}>
+              {stack.map((t, i) => (
+                <Badge
+                  key={t}
+                  variant="outline"
+                  className={anim.fadeUp}
+                  style={
+                    badgeCap === null
+                      ? delay(i + 4)
+                      : { ...delay(i + 4), maxWidth: `${badgeCap}px` }
+                  }
+                >
+                  {t}
+                </Badge>
+              ))}
+            </div>
+          )}
         </Card.Header>
       </div>
-      <Separator className={anim.fadeIn} style={delay(6)} />
-      <dl className={`links ${anim.fadeUp}`} style={delay(7)}>
-        {links.map((l) => [
-          <dt key={`t-${l.label}`}>{l.label}</dt>,
-          <dd key={`d-${l.label}`}>{l.text}</dd>,
-        ])}
-      </dl>
+      {links.length === 0 ? null : (
+        <>
+          <Separator className={anim.fadeIn} style={delay(6)} />
+          <dl
+            className={`links${links.length >= 4 ? " dense" : ""} ${anim.fadeUp}`}
+            style={delay(7)}
+          >
+            {links.map((l) => [
+              <dt key={`t-${l.label}`}>{l.label}</dt>,
+              <dd key={`d-${l.label}`}>{l.text}</dd>,
+            ])}
+          </dl>
+        </>
+      )}
     </Card.Root>,
     {
       ...PROFILE_SIZE,
