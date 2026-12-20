@@ -8,7 +8,7 @@ export type BuiltinCard = (typeof BUILTIN_CARDS)[number];
 export const STAT_KEYS = ["stars", "commits", "prs", "issues", "contributedTo"] as const;
 export type StatKey = (typeof STAT_KEYS)[number];
 
-export const THEMES = ["night"] as const; // プリセットの追加は #23
+export const THEMES = ["night", "dawn", "mono"] as const; // 配色は config/appearance.ts の THEME_PRESETS
 export const SPEEDS = ["slow", "normal", "fast"] as const;
 
 /** "#rrggbb" (小文字・大文字どちらも可)。CSS に入るのはこの形式だけ。 */
@@ -126,6 +126,14 @@ export const DEFAULT_CARD_CONFIG: CardConfig = defaultCardConfig();
 /** 共通設定にカードごとの上書きを重ねた、そのカードの見た目。 */
 export function resolveAppearance(config: CardConfig, card: BuiltinCard): Appearance {
   return { ...config.appearance, ...config.overrides[card] };
+}
+
+/** カスタムカード (#26) の見た目。共通設定にそのカードの appearance を重ねる。 */
+export function resolveCustomAppearance(
+  config: CardConfig,
+  custom: Pick<CustomCard, "appearance">,
+): Appearance {
+  return { ...config.appearance, ...custom.appearance };
 }
 
 // ---- 検証 ----

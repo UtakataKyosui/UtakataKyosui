@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { fontFamily, tokenCss } from "./tokens";
 import { utakataComponentCss } from "./utakata-css.generated";
 import { motionCss } from "./motion";
+import { scaleAnimationTimes } from "../config/appearance";
 
 export type SvgCardOptions = {
   width: number;
@@ -14,6 +15,8 @@ export type SvgCardOptions = {
   title: string;
   /** カード固有の追加 CSS。アニメーションはクラス `.anim-*`（motion.ts）か、ここに書く。 */
   css?: string;
+  /** アニメーションの時間の倍率 (見た目の設定の「速さ」)。1 または省略で変えない。 */
+  speed?: number;
 };
 
 const ROOT = ".svg-root";
@@ -44,5 +47,16 @@ export function renderSvgCard(node: ReactNode, opts: SvgCardOptions): string {
     </div>,
   );
   const t = escapeXml(title);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${t}"><title>${t}</title><style>${cdata(buildStyle(opts.css))}</style><foreignObject x="0" y="0" width="${width}" height="${height}">${html}</foreignObject></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${t}"><title>${t}</title><style>${cdata(scaleAnimationTimes(buildStyle(opts.css), opts.speed ?? 1))}</style><foreignObject x="0" y="0" width="${width}" height="${height}">${html}</foreignObject></svg>`;
+}
+
+/**
+ * 編集画面のプレビュー用: SVG の配色を OS の設定に関係なくライト / ダークに固定する。
+ * `prefers-color-scheme` のメディアクエリを、選んだ側は `all`、反対側は `not all` に置き換える。
+ * 配信用のカードには使わない (README では閲覧者の設定に従う)。
+ */
+export function forceColorScheme(svg: string, scheme: "light" | "dark"): string {
+  return svg.replaceAll(/@media ?\(prefers-color-scheme: ?(light|dark)\)/g, (_m, s: string) =>
+    s === scheme ? "@media all" : "@media not all",
+  );
 }

@@ -5,7 +5,7 @@
 // 静止状態はすべて完成形なので reduced-motion でも崩れない。
 import { Badge, Card, Separator } from "@utakata-ui/react";
 import type { CardData } from "../data/types";
-import { appearanceCss } from "../config/appearance";
+import { withAppearance } from "../config/appearance";
 import type { CardConfig } from "../config/schema";
 import { DEFAULT_CARD_CONFIG, resolveAppearance } from "../config/schema";
 import { anim, delay } from "../render/motion";
@@ -224,6 +224,6 @@ export function renderStreakSvg(
         <span>{today ? `Updated ${today} JST` : "Awaiting first sync"}</span>
       </div>
     </Card.Root>,
-    { ...STREAK_SIZE, title, css: css + appearanceCss("sk", resolveAppearance(config, "streak")) },
+    { ...STREAK_SIZE, title, ...withAppearance(css, "sk", resolveAppearance(config, "streak")) },
   );
 }

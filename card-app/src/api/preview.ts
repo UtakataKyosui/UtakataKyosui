@@ -5,6 +5,7 @@ import { requireOwner } from "../auth/guard";
 import type { CardData } from "../data/types";
 import { CARD_NAMES, renderCardSvg } from "../cards";
 import { validateCardConfig } from "../config/schema";
+import { forceColorScheme } from "../render/svg";
 
 export const PREVIEW_HEADERS = {
   "content-type": "image/svg+xml; charset=utf-8",
@@ -51,8 +52,14 @@ export async function previewCard(
     return json({ errors: result.errors }, 400);
   }
   const data = await loadData();
-  return new Response(renderCardSvg(card, data, result.value), {
-    status: 200,
-    headers: PREVIEW_HEADERS,
-  });
+  // ?scheme=light|dark でライト / ダークの見え方を固定する (省略時は閲覧者の設定に従う)
+  const scheme = new URL(request.url).searchParams.get("scheme");
+  const svg = renderCardSvg(card, data, result.value);
+  return new Response(
+    scheme === "light" || scheme === "dark" ? forceColorScheme(svg, scheme) : svg,
+    {
+      status: 200,
+      headers: PREVIEW_HEADERS,
+    },
+  );
 }

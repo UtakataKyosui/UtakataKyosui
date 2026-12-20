@@ -22,9 +22,10 @@ async function preview(
   name: string,
   body: unknown,
   headers: Record<string, string> = {},
+  query = "",
 ): Promise<Response> {
   return previewCard(
-    new Request(`${ORIGIN}/api/preview/${name}`, {
+    new Request(`${ORIGIN}/api/preview/${name}${query}`, {
       method: "POST",
       headers: { "content-type": "application/json", origin: ORIGIN, ...headers },
       body: typeof body === "string" ? body : JSON.stringify(body),
@@ -66,6 +67,19 @@ describe("POST /api/preview/:name", () => {
     const svg = await res.text();
     expect(svg.startsWith("<svg")).toBe(true);
     expect(svg).toContain("Preview Title Only");
+  });
+
+  it("?scheme=light|dark pins the color scheme; anything else leaves it to the viewer", async () => {
+    const me = await owner();
+    const h = { cookie: me.cookie, "x-csrf-token": me.csrf };
+    const c = defaultCardConfig();
+    const light = await (await preview("stats", c, h, "?scheme=light")).text();
+    const dark = await (await preview("stats", c, h, "?scheme=dark")).text();
+    const auto = await (await preview("stats", c, h, "?scheme=evil")).text();
+    expect(light).not.toContain("prefers-color-scheme");
+    expect(light).toContain("@media all{.st{");
+    expect(dark).toContain("@media not all{.st{");
+    expect(auto).toContain("@media (prefers-color-scheme:light)");
   });
 
   it("400 with path errors for an invalid config, and for broken JSON", async () => {

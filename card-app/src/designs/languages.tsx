@@ -3,7 +3,7 @@
 // 凡例 (色・言語名・割合) が 2 列でフェードインする。静止状態は完成形なので reduced-motion でも崩れない。
 import { Card, Separator } from "@utakata-ui/react";
 import type { CardData, LanguageShare } from "../data/types";
-import { appearanceCss } from "../config/appearance";
+import { withAppearance } from "../config/appearance";
 import type { CardConfig } from "../config/schema";
 import { DEFAULT_CARD_CONFIG, resolveAppearance } from "../config/schema";
 import { anim, delay } from "../render/motion";
@@ -169,7 +169,7 @@ export function renderLanguagesSvg(
     {
       ...LANGUAGES_SIZE,
       title,
-      css: css + appearanceCss("lg", resolveAppearance(config, "languages")),
+      ...withAppearance(css, "lg", resolveAppearance(config, "languages")),
     },
   );
 }

@@ -5,7 +5,7 @@
 import type { ReactNode } from "react";
 import { Badge, Card, Separator } from "@utakata-ui/react";
 import type { CardData } from "../data/types";
-import { appearanceCss } from "../config/appearance";
+import { withAppearance } from "../config/appearance";
 import type { CardConfig } from "../config/schema";
 import { DEFAULT_CARD_CONFIG, resolveAppearance } from "../config/schema";
 import { anim, delay } from "../render/motion";
@@ -235,6 +235,6 @@ export function renderStatsSvg(
         <span>{updated ? `Updated ${updated} JST` : "Awaiting first sync"}</span>
       </div>
     </Card.Root>,
-    { ...STATS_SIZE, title, css: css + appearanceCss("st", resolveAppearance(config, "stats")) },
+    { ...STATS_SIZE, title, ...withAppearance(css, "st", resolveAppearance(config, "stats")) },
   );
 }

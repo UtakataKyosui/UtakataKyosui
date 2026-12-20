@@ -3,7 +3,7 @@
 // 星のまたたき・表面を横切る光沢・ゆっくり動く星雲を CSS アニメーションだけで付ける。
 // prefers-reduced-motion では全アニメーションが止まり、最終状態 (全要素表示) の静止画になる。
 import { Badge, Card, Separator } from "@utakata-ui/react";
-import { appearanceCss } from "../config/appearance";
+import { withAppearance } from "../config/appearance";
 import type { CardConfig } from "../config/schema";
 import { DEFAULT_CARD_CONFIG, resolveAppearance } from "../config/schema";
 import type { CardData } from "../data/types";
@@ -207,7 +207,7 @@ export function renderProfileSvg(
     {
       ...PROFILE_SIZE,
       title: `${login} — ${jobTitle}. Stack: ${stack.join(", ")}. ${links.map((l) => `${l.label}: ${l.text}`).join(". ")}`,
-      css: css + appearanceCss("biz", resolveAppearance(config, "card")),
+      ...withAppearance(css, "biz", resolveAppearance(config, "card")),
     },
   );
 }
