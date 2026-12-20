@@ -17,6 +17,16 @@
 
 <p align="center"><img src="./assets/wave.svg" width="100%" alt="" /></p>
 
+## 🌊 About Me
+
+**アイデアは、日常に転がっている。**
+
+日常の「これ、面倒だな」「自動化できないかな」という小さな疑問から、Web アプリケーションや開発ツールを作っています。生活の中で局所的な最適化を試し、そこで得られた知見や失敗も公開して、ほかの開発者と一緒に課題を解決していきたいと考えています。
+
+技術は流行や肩書きよりも、**自分で調べて、心から使ってみたいと思えるか**を大切にして選んでいます。
+
+<p align="center"><img src="./assets/wave.svg" width="100%" alt="" /></p>
+
 ## 🛠️ Projects
 
 <table>
@@ -75,6 +85,18 @@ More of what I build is on my [portfolio](https://portfolio.utakata.workers.dev/
 </td>
 </tr>
 </table>
+
+<p align="center"><img src="./assets/wave.svg" width="100%" alt="" /></p>
+
+## 🛰️ From Notion · 公開開発ログ
+
+Notion で公開を明示的に許可した開発プロジェクトを掲載しています。掲載内容は GitHub Actions によって更新されます。
+
+<!-- NOTION-PROJECTS:START -->
+> Notion との同期設定後、公開対象に指定されたプロジェクトがここに表示されます。
+<!-- NOTION-PROJECTS:END -->
+
+[開発プロジェクトの一覧（Notion）](https://app.notion.com/p/c2c24c9b6d2f4ea78f1a244022e447d6)
 
 <p align="center"><img src="./assets/wave.svg" width="100%" alt="" /></p>
 
