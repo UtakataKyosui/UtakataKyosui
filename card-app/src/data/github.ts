@@ -148,6 +148,33 @@ interface CalendarRes {
   };
 }
 
+/** アバターを 128px で取得し data URI にする。失敗時は null (カード側でイニシャル表示)。 */
+export async function fetchAvatarDataUri(
+  avatarUrl: string,
+  fetchImpl: (url: string, init?: RequestInit) => Promise<Response> = fetch,
+): Promise<string | null> {
+  try {
+    const url = new URL(avatarUrl);
+    url.searchParams.set("s", "128");
+    const res = await fetchImpl(url.toString(), { headers: { "User-Agent": "card-app" } });
+    const type = res.headers.get("Content-Type")?.split(";")[0]?.trim() ?? "";
+    if (!res.ok || !type.startsWith("image/")) {
+      return null;
+    }
+    const bytes = new Uint8Array(await res.arrayBuffer());
+    if (bytes.length === 0 || bytes.length > 200_000) {
+      return null;
+    }
+    let bin = "";
+    for (let i = 0; i < bytes.length; i += 0x80_00) {
+      bin += String.fromCharCode(...bytes.subarray(i, i + 0x80_00));
+    }
+    return `data:${type};base64,${btoa(bin)}`;
+  } catch {
+    return null;
+  }
+}
+
 /** GitHub GraphQL から CardData を組み立てる。 */
 export async function fetchCardData(opts: FetchOptions): Promise<CardData> {
   const login = opts.login ?? GITHUB_LOGIN;
@@ -198,12 +225,15 @@ export async function fetchCardData(opts: FetchOptions): Promise<CardData> {
     from = to;
   }
 
+  const avatarDataUri = await fetchAvatarDataUri(user.avatarUrl, opts.fetchImpl);
+
   return {
     updatedAt: now.toISOString(),
     user: {
       login: user.login,
       name: user.name,
       avatarUrl: user.avatarUrl,
+      avatarDataUri,
       bio: user.bio,
       createdAt: user.createdAt,
     },

@@ -6,6 +6,8 @@ export interface CardData {
     login: string;
     name: string | null;
     avatarUrl: string;
+    /** アバター (128px) の data URI。camo 経由の <img> は外部画像を読まないため埋め込む。取得失敗時は null / 未設定 (data:v1 の旧データ)。 */
+    avatarDataUri?: string | null;
     bio: string | null;
     createdAt: string;
   };

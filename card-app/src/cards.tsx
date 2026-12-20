@@ -1,3 +1,4 @@
+import { renderProfileSvg } from "./designs/profile";
 import { renderSampleSvg } from "./designs/sample";
 import type { CardData } from "./data/types";
 
@@ -22,6 +23,9 @@ export function parseCardName(file: string): CardName | null {
  * 名前に対応する SVG を描画する。`data` が null のときはプレースホルダー。
  * 各カードの実装 (#11〜#14) ができるまではサンプルを返す。
  */
-export function renderCardSvg(name: CardName, _data: CardData | null = null): string {
+export function renderCardSvg(name: CardName, data: CardData | null = null): string {
+  if (name === "card") {
+    return renderProfileSvg(data);
+  }
   return renderSampleSvg(name);
 }

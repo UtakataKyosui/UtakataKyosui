@@ -7,6 +7,8 @@ export const CARD_DATA_FIXTURE: CardData = {
     login: "UtakataKyosui",
     name: "Utakata Kyosui",
     avatarUrl: "https://avatars.githubusercontent.com/u/0?v=4",
+    // 1x1 の透明 GIF。描画テスト用
+    avatarDataUri: "data:image/gif;base64,R0lGODlhAQABAAAAACw=",
     bio: "fixture",
     createdAt: "2020-04-01T00:00:00Z",
   },

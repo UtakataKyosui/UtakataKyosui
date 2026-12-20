@@ -20,6 +20,7 @@
 - `env.ts` — 環境変数スキーマ（`GITHUB_TOKEN`）
 - KV — `void/kv` を import すると Void が `KV` バインディングを推論し、デプロイ時に namespace を作る
 - `crons/refresh-card-data.ts` — 6 時間ごと（`0 */6 * * *`, UTC）に GitHub から取得して KV `data:v1` を更新
+- `src/designs/` — カードごとのデザイン。`profile.tsx` が `card.svg`（名刺風プロフィール, #11。夜空テーマ・星のまたたき・光沢・登場アニメーション。reduced-motion では静止画）
 - `src/data/` — `github.ts`（GraphQL 取得）、`compute.ts`（ストリーク・言語割合の純関数）、`store.ts`（`getCardData()` / `refreshCardData()` / `getOrFetchCardData()`）、`types.ts`（`CardData`）、`fixture.ts`（テスト・ローカル用データ）
 
 ## データ取得
@@ -27,6 +28,7 @@
 - 対象ユーザーは `src/data/github.ts` の `GITHUB_LOGIN`（`UtakataKyosui`）
 - Star 合計・言語サイズ: 自分が所有する公開・fork 以外のリポジトリ（100 件ずつページング）
 - Commits: アカウント作成年から 1 年ずつ `contributionsCollection` を取り、`totalCommitContributions + restrictedContributionsCount` を合計
+- アバター: cron で `avatarUrl` を `s=128` で取得し data URI として `user.avatarDataUri` に保存（camo 経由の `<img>` は外部画像を読まないため）。取得失敗・旧データでは `null`/未設定になり、カードはイニシャル表示。任意フィールドなので KV キーは `data:v1` のまま
 - PRs / Issues: 全期間の `totalCount`。Contributed to: `repositoriesContributedTo`（GitHub の仕様で直近 1 年）
 - ストリーク: 全期間の日別カレンダーから Asia/Tokyo 基準で計算。今日が 0 件でも昨日まで続いていれば現在ストリークは継続
 - 言語: 上位 8 件 + `Other`
