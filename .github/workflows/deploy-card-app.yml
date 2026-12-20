@@ -67,7 +67,7 @@ jobs:
       - run: pnpm void deploy --platform cloudflare
       - name: Smoke test
         run: |
-          for card in profile stats languages streak; do
+          for card in card stats languages streak; do
             curl -fsS -o /dev/null -w "$card %{http_code} %{content_type}\n" \
               "https://card-app.utakata.workers.dev/cards/$card.svg"
           done
