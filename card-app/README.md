@@ -20,7 +20,7 @@
 - `env.ts` — 環境変数スキーマ（`GITHUB_TOKEN`）
 - KV — `void/kv` を import すると Void が `KV` バインディングを推論し、デプロイ時に namespace を作る
 - `crons/refresh-card-data.ts` — 6 時間ごと（`0 */6 * * *`, UTC）に GitHub から取得して KV `data:v1` を更新
-- `src/designs/` — カードごとのデザイン。`profile.tsx` が `card.svg`（名刺風プロフィール, #11。夜空テーマ・星のまたたき・光沢・登場アニメーション。reduced-motion では静止画）。`stats.tsx` が `stats.svg`（統計, #12。495×195、オドメーター風に桁が回るカウントアップ、観測窓に直近 1 年のコントリビューション数）。`sky.ts` は共通の夜空テーマ（配色変数・星空/星雲 CSS・星配置）と数値/日付フォーマッタ
+- `src/designs/` — カードごとのデザイン。`profile.tsx` が `card.svg`（名刺風プロフィール, #11。夜空テーマ・星のまたたき・光沢・登場アニメーション。reduced-motion では静止画）。`stats.tsx` が `stats.svg`（統計, #12。495×195、オドメーター風に桁が回るカウントアップ、観測窓に全期間のコントリビューション数）。`streak.tsx` が `streak.svg`（ストリーク, #14。495×195、全期間の総コントリビューション・現在のストリークを描き込まれるリングと炎で・最長ストリーク、各期間つき）。`sky.ts` は共通の夜空テーマ（配色変数・星空/星雲 CSS・星配置）と数値/日付フォーマッタ
 - `src/data/` — `github.ts`（GraphQL 取得）、`compute.ts`（ストリーク・言語割合の純関数）、`store.ts`（`getCardData()` / `refreshCardData()` / `getOrFetchCardData()`）、`types.ts`（`CardData`）、`fixture.ts`（テスト・ローカル用データ）
 
 ## データ取得

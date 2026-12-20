@@ -2,6 +2,7 @@ import { renderLanguagesSvg } from "./designs/languages";
 import { renderProfileSvg } from "./designs/profile";
 import { renderSampleSvg } from "./designs/sample";
 import { renderStatsSvg } from "./designs/stats";
+import { renderStreakSvg } from "./designs/streak";
 import type { CardData } from "./data/types";
 
 export const CARD_NAMES = ["card", "stats", "languages", "streak"] as const;
@@ -34,6 +35,9 @@ export function renderCardSvg(name: CardName, data: CardData | null = null): str
   }
   if (name === "languages") {
     return renderLanguagesSvg(data);
+  }
+  if (name === "streak") {
+    return renderStreakSvg(data);
   }
   return renderSampleSvg(name);
 }
