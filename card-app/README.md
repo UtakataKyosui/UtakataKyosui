@@ -14,6 +14,7 @@
 | `GET /api/config`          | 現在のカード設定 `{ config }`（所有者のみ）                                |
 | `PUT /api/config`          | カード設定を検証して保存（所有者のみ・CSRF 必須。不正は 400 `{ errors }`） |
 | `GET /api/session`         | `{ login, csrfToken }`（所有者のみ）                                       |
+| `POST /api/preview/:name`  | 保存前の設定 JSON でカードを描いた SVG（所有者のみ・CSRF 必須・no-store）  |
 | `GET /auth/login`          | GitHub ログイン開始（`?next=/edit`）                                       |
 | `GET /auth/callback`       | GitHub OAuth のコールバック                                                |
 | `POST /auth/logout`        | ログアウト（フォーム値 `csrf` かヘッダー `X-CSRF-Token`）                  |
@@ -109,7 +110,7 @@ GitHub Actions からデプロイする場合は `pnpm void init --github` で�
 
 - セッションは HMAC-SHA256 で署名した Cookie `card_session`（HttpOnly・Secure・SameSite=Lax、7 日）。GitHub のアクセストークンは保存しない
 - OAuth の `state` は署名付きの短命 Cookie（10 分）で照合する
-- 状態を変える API は CSRF を二重に確かめる: `Origin`（無ければ `Sec-Fetch-Site: same-origin`）が同一オリジンで、かつ `X-CSRF-Token` ヘッダー（フォームなら `csrf`）がセッションのトークンと一致すること。トークンは `GET /api/session` で取れる
+- 状態を変える API は CSRF を二重に確かめる: `Origin`（無ければ `Sec-Fetch-Site: same-origin`）が同一オリジンで、かつ `X-CSRF-Token` ヘッダー（フォームなら `csrf`）がセッションのトークンと一致すること。トークンは `GET /api/session` で取れる（`/edit` はローダーで受け取る）
 - 新しいルートでは `requireOwner(request, "page" | "api", { csrf })`（`src/auth/guard.ts`）を先頭で呼ぶ
 
 ### OAuth App の作成
@@ -195,3 +196,9 @@ README の画像 URL を、アプリの URL からリポジトリ内のバック
 ```
 
 バックアップは最大 1 週間前の内容になる。復旧後は元の URL に戻す。
+
+## 編集画面 `/edit`
+
+`pages/edit.tsx`（Void の Pages + React。ローダー `pages/edit.server.ts` で所有者チェックと初期設定の読み込み）。本体は `src/editor/EditorApp.tsx` で、左が編集フォーム、右が `POST /api/preview/:name` によるプレビュー（`<img>` に blob URL で表示するので README と同じ描かれ方）。保存・変更の破棄・既定値に戻す・未保存表示・検証エラーの表示を受け持つ。
+
+項目ごとのフォームは `src/editor/sections.ts` の `EditorSection` を作って `EDITOR_SECTIONS` に足す（`{ id, label, errorPaths?, appliesTo?, Component }`。`Component` は `{ config, onChange, errors, card }` を受け取る）。エラーは `errorsAt(errors, "$.profile.title")` で項目ごとに引ける。どの項目も編集できる逃げ道として「JSON (上級)」セクションがある。

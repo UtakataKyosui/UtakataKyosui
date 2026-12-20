@@ -14,7 +14,6 @@ const core = await import("../src/auth/core");
 const { requireOwner } = await import("../src/auth/guard");
 const { handleCallback, handleLogin, handleLogout } = await import("../src/auth/oauth");
 const { getConfig, putConfig, getSession } = await import("../src/api/config");
-const { editPage } = await import("../src/api/edit-page");
 const { CARD_CONFIG_KEY } = await import("../src/config/store");
 
 const SECRET = "test-secret-test-secret-test-secret";
@@ -174,29 +173,25 @@ describe("OAuth flow", () => {
   });
 });
 
+const editGuard = (cookie?: string) =>
+  requireOwner(new Request(`${ORIGIN}/edit`, cookie ? { headers: { cookie } } : {}), "page", {
+    settings,
+  });
+
 describe("requireOwner", () => {
   it("page: redirects anonymous users to login", async () => {
-    const res = await editPage(new Request(`${ORIGIN}/edit`), settings);
-    expect(res.status).toBe(302);
-    expect(res.headers.get("location")).toBe("/auth/login?next=%2Fedit");
+    const res = await editGuard();
+    expect(res.ok).toBe(false);
+    if (!res.ok) {
+      expect(res.response.status).toBe(302);
+      expect(res.response.headers.get("location")).toBe("/auth/login?next=%2Fedit");
+    }
   });
-  it("page: 403 for non-allowed session, 200 for owner", async () => {
-    const other = await sessionFor("someone");
-    expect(
-      (
-        await editPage(
-          new Request(`${ORIGIN}/edit`, { headers: { cookie: other.cookieHeader } }),
-          settings,
-        )
-      ).status,
-    ).toBe(403);
-    const me = await sessionFor("UtakataKyosui");
-    const ok = await editPage(
-      new Request(`${ORIGIN}/edit`, { headers: { cookie: me.cookieHeader } }),
-      settings,
-    );
-    expect(ok.status).toBe(200);
-    expect(await ok.text()).toContain("UtakataKyosui");
+  it("page: 403 for non-allowed session, ok for owner", async () => {
+    const other = await editGuard((await sessionFor("someone")).cookieHeader);
+    expect(other.ok ? 200 : other.response.status).toBe(403);
+    const me = await editGuard((await sessionFor("UtakataKyosui")).cookieHeader);
+    expect(me.ok && me.session.login).toBe("UtakataKyosui");
   });
   it("api: 401 anonymous, 403 non-allowed, tampered cookie is anonymous", async () => {
     expect((await getConfig(new Request(`${ORIGIN}/api/config`), settings)).status).toBe(401);

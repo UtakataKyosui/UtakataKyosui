@@ -1,0 +1,111 @@
+/* /edit の画面レイアウト。部品の見た目は @utakata-ui/react/styles.css に任せる。 */
+body {
+  margin: 0;
+  background: var(--ui-color-surface-muted, Canvas);
+  color: var(--ui-color-text, CanvasText);
+  font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", sans-serif;
+}
+.editor {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 24px 48px;
+}
+.editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.editor-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.editor-title h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+.editor-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.editor-header-actions form {
+  margin: 0;
+}
+.editor-login {
+  color: var(--ui-color-muted);
+  font-size: 0.875rem;
+}
+.editor-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .editor-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.editor-form,
+.editor-stack {
+  display: grid;
+  gap: 16px;
+}
+.editor-preview {
+  position: sticky;
+  top: 16px;
+}
+.editor-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.editor-card-sub {
+  margin-left: 6px;
+  opacity: 0.7;
+  font-size: 0.75em;
+}
+.editor-tab-badge {
+  margin-left: 6px;
+}
+.editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.editor-json {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.editor-errors {
+  margin: 0;
+  padding-left: 1.25em;
+  color: var(--ui-color-danger, #c62828);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8125rem;
+}
+.editor-preview-frame {
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  padding: 16px;
+  border-radius: 8px;
+  background: #0d1117;
+}
+.editor-preview-frame img {
+  max-width: 100%;
+  height: auto;
+}
+.editor-muted {
+  color: #8b949e;
+  font-size: 0.875rem;
+}
