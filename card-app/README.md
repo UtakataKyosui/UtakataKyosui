@@ -10,6 +10,8 @@
 | `GET /cards/stats.svg`     | 統計                                                                       |
 | `GET /cards/languages.svg` | 言語                                                                       |
 | `GET /cards/streak.svg`    | ストリーク                                                                 |
+| `GET /cards/<slug>.svg`    | 編集画面で作ったカスタムカード（#26。無ければ 404）                        |
+| `GET /api/cards`           | 配信中のカード名の一覧 `{ cards }`（公開・60 秒キャッシュ）                |
 | `GET /edit`                | 編集画面（所有者のみ。未ログインは `/auth/login` へ、許可外は 403）        |
 | `GET /api/config`          | 現在のカード設定 `{ config }`（所有者のみ）                                |
 | `PUT /api/config`          | カード設定を検証して保存（所有者のみ・CSRF 必須。不正は 400 `{ errors }`） |
