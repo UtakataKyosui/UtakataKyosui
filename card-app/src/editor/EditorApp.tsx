@@ -3,7 +3,8 @@
 import { Alert, Badge, Button, Card, Tabs, ToggleGroup } from "@utakata-ui/react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { BuiltinCard, CardConfig } from "../config/schema";
-import { BUILTIN_CARDS, defaultCardConfig, validateCardConfig } from "../config/schema";
+import { BUILTIN_CARDS, LIMITS, defaultCardConfig, validateCardConfig } from "../config/schema";
+import { addCustomCard } from "./custom";
 import type { EditorCard } from "./sections";
 import { sectionsFor } from "./sections";
 import { errorsUnder, groupErrors, isDirty } from "./state";
@@ -46,14 +47,15 @@ function usePreview(
   const [state, setState] = useState<"idle" | "loading" | "error">("idle");
 
   useEffect(() => {
-    if (card.kind !== "builtin" || !valid) {
+    if (!valid) {
       return undefined;
     }
+    const name = card.kind === "builtin" ? card.name : card.slug;
     const ctrl = new AbortController();
     const run = async () => {
       setState("loading");
       try {
-        const res = await fetch(`/api/preview/${card.name}?scheme=${scheme}`, {
+        const res = await fetch(`/api/preview/${encodeURIComponent(name)}?scheme=${scheme}`, {
           method: "POST",
           headers: { "content-type": "application/json", "x-csrf-token": csrfToken },
           body: JSON.stringify(draft),
@@ -238,12 +240,31 @@ export default function EditorApp({
                   );
                 })}
               </ul>
+              <div className="editor-add-card">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  disabled={draft.customCards.length >= LIMITS.customCards}
+                  onClick={() => {
+                    const added = addCustomCard(draft);
+                    if (added) {
+                      change(added.config);
+                      setCard({ kind: "custom", slug: added.slug });
+                    }
+                  }}
+                >
+                  ＋ カードを追加
+                </Button>
+                <span className="editor-counter">
+                  カスタム {draft.customCards.length}/{LIMITS.customCards}
+                </span>
+              </div>
             </Card.Content>
           </Card.Root>
 
           <Card.Root>
             <Card.Content>
-              <Tabs.Root defaultValue={sections[0]?.id}>
+              <Tabs.Root key={card.kind} defaultValue={sections[0]?.id}>
                 <Tabs.List>
                   {sections.map((s) => {
                     const n = s.errorPaths?.flatMap((p) => errorsUnder(errors, p)).length ?? 0;
@@ -267,6 +288,7 @@ export default function EditorApp({
                       errors={errors}
                       card={card}
                       languageNames={languageNames}
+                      selectCard={setCard}
                     />
                   </Tabs.Panel>
                 ))}
@@ -326,14 +348,15 @@ export default function EditorApp({
                 data-scheme={scheme}
                 aria-busy={preview.state === "loading"}
               >
-                {card.kind === "custom" ? (
-                  <p className="editor-muted">カスタムカードのプレビューは #26 で対応します。</p>
-                ) : !validation.ok ? (
+                {!validation.ok ? (
                   <p className="editor-muted">エラーを直すとプレビューが更新されます。</p>
                 ) : preview.state === "error" ? (
                   <p className="editor-muted">プレビューを取得できませんでした。</p>
                 ) : preview.url ? (
-                  <img src={preview.url} alt={`${card.name} カードのプレビュー`} />
+                  <img
+                    src={preview.url}
+                    alt={`${card.kind === "builtin" ? card.name : card.slug} カードのプレビュー`}
+                  />
                 ) : (
                   <p className="editor-muted">読み込み中…</p>
                 )}

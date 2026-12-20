@@ -1,3 +1,4 @@
+import { renderCustomSvg } from "./designs/custom";
 import { renderLanguagesSvg } from "./designs/languages";
 import { renderProfileSvg } from "./designs/profile";
 import { renderSampleSvg } from "./designs/sample";
@@ -22,6 +23,41 @@ export function parseCardName(file: string): CardName | null {
     return null;
   }
   return CARD_NAMES.find((n) => n === match[1]) ?? null;
+}
+
+const SLUG_FILE_RE = /^([a-z0-9](?:[a-z0-9-]{0,30}[a-z0-9])?)\.svg$/;
+
+/**
+ * `<name>.svg` のファイル名から名前を取り出す。組み込みカードの名前か、
+ * カスタムカード (#26) の slug の形 ([a-z0-9-]、32 文字まで) なら返す。それ以外は null。
+ */
+export function parseCardFile(file: string): string | null {
+  return SLUG_FILE_RE.exec(file)?.[1] ?? null;
+}
+
+export function isBuiltinCard(name: string): name is CardName {
+  return (CARD_NAMES as ReadonlyArray<string>).includes(name);
+}
+
+/**
+ * 組み込みカードかカスタムカードを描く。組み込みの名前が優先 (カスタムの slug には予約済み)。
+ * どちらでもなければ null (404)。
+ */
+export function renderAnyCard(
+  name: string,
+  data: CardData | null,
+  config: CardConfig,
+): string | null {
+  if (isBuiltinCard(name)) {
+    return renderCardSvg(name, data, config);
+  }
+  const custom = config.customCards.find((c) => c.slug === name);
+  return custom ? renderCustomSvg(custom, config, { login: data?.user.login }) : null;
+}
+
+/** 配信しているカードの名前 (組み込み → カスタムの順)。 */
+export function listCardNames(config: CardConfig): Array<string> {
+  return [...CARD_NAMES, ...config.customCards.map((c) => c.slug)];
 }
 
 /**

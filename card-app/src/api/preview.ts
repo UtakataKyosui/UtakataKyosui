@@ -3,7 +3,7 @@
 import type { AuthSettings } from "../auth/guard";
 import { requireOwner } from "../auth/guard";
 import type { CardData } from "../data/types";
-import { CARD_NAMES, renderCardSvg } from "../cards";
+import { isBuiltinCard, parseCardFile, renderAnyCard } from "../cards";
 import { validateCardConfig } from "../config/schema";
 import { forceColorScheme } from "../render/svg";
 
@@ -33,7 +33,8 @@ export async function previewCard(
   if (!auth.ok) {
     return auth.response;
   }
-  const card = CARD_NAMES.find((n) => n === name);
+  // 組み込みカードか、slug の形の名前 (カスタムカードは送られた未保存の設定から探す)
+  const card = parseCardFile(`${name}.svg`);
   if (!card) {
     return json({ error: "unknown card" }, 404);
   }
@@ -51,10 +52,13 @@ export async function previewCard(
   if (!result.ok) {
     return json({ errors: result.errors }, 400);
   }
+  if (!isBuiltinCard(card) && !result.value.customCards.some((c) => c.slug === card)) {
+    return json({ error: "unknown card" }, 404);
+  }
   const data = await loadData();
   // ?scheme=light|dark でライト / ダークの見え方を固定する (省略時は閲覧者の設定に従う)
   const scheme = new URL(request.url).searchParams.get("scheme");
-  const svg = renderCardSvg(card, data, result.value);
+  const svg = renderAnyCard(card, data, result.value) ?? "";
   return new Response(
     scheme === "light" || scheme === "dark" ? forceColorScheme(svg, scheme) : svg,
     {

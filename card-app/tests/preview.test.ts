@@ -104,3 +104,19 @@ describe("POST /api/preview/:name", () => {
     expect((await preview("nope", defaultCardConfig())).status).toBe(401);
   });
 });
+
+describe("POST /api/preview/:slug (custom cards, #26)", () => {
+  it("renders an unsaved custom card from the posted config; 404 if not in it", async () => {
+    const me = await owner();
+    const h = { cookie: me.cookie, "x-csrf-token": me.csrf };
+    const c = defaultCardConfig();
+    c.customCards = [
+      { slug: "draft-note", title: "Unsaved", body: "hi", links: [], appearance: {} },
+    ];
+    const res = await preview("draft-note", c, h);
+    expect(res.status).toBe(200);
+    expect(await res.text()).toContain("Unsaved");
+    expect((await preview("other-note", c, h)).status).toBe(404);
+    expect((await preview("Bad_Slug", c, h)).status).toBe(404);
+  });
+});

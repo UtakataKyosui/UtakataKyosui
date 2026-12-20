@@ -20,6 +20,7 @@ import type { ComponentType } from "react";
 import type { BuiltinCard, CardConfig } from "../config/schema";
 import type { FieldErrors } from "./state";
 import { appearanceSection } from "./sections/AppearanceSection";
+import { customCardSection } from "./sections/CustomCardSection";
 import { displaySection } from "./sections/DisplaySection";
 import { profileSection } from "./sections/ProfileSection";
 import { rawJsonSection } from "./sections/RawJsonSection";
@@ -38,6 +39,8 @@ export type SectionProps = {
   card: EditorCard;
   /** 今のデータにある言語名 (除外する言語の候補、#25)。データが無ければ空。 */
   languageNames?: ReadonlyArray<string>;
+  /** 選択中のカードを変える (カスタムカードの slug 変更・削除で使う、#26)。 */
+  selectCard?: (card: EditorCard) => void;
 };
 
 export type EditorSection = {
@@ -58,6 +61,7 @@ export type EditorSection = {
 /** 表示順。#23〜#26 はここに足す。生 JSON は常に最後 (上級者向けの逃げ道)。 */
 export const EDITOR_SECTIONS: ReadonlyArray<EditorSection> = [
   profileSection,
+  customCardSection,
   appearanceSection,
   displaySection,
   rawJsonSection,
