@@ -175,7 +175,7 @@ export function renderStatsSvg(data: CardData | null): string {
   const total = data ? formatCount(data.streak.totalContributions) : "—";
   const updated = formatDateJst(data?.updatedAt);
   const title = stats
-    ? `${login}'s GitHub stats. ${ITEMS.map((it, i) => `${it.label}${it.note ? ` (${it.note})` : ""}: ${values[i]}`).join(", ")}. Contributions in the last year: ${total}.${updated ? ` Updated ${updated}.` : ""}`
+    ? `${login}'s GitHub stats. ${ITEMS.map((it, i) => `${it.label}${it.note ? ` (${it.note})` : ""}: ${values[i]}`).join(", ")}. Total contributions (all time): ${total}.${updated ? ` Updated ${updated}.` : ""}`
     : `${login}'s GitHub stats (data not available yet).`;
 
   return renderSvgCard(
@@ -217,7 +217,7 @@ export function renderStatsSvg(data: CardData | null): string {
           <span className="cap">
             contributions
             <br />
-            last year
+            all time
           </span>
         </div>
       </div>

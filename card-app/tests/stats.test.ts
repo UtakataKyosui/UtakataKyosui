@@ -21,6 +21,7 @@ describe("stats card (stats.svg)", () => {
     expect(svg).toMatch(
       /Total Stars: 123, Commits: 4,567, Pull Requests: 89, Issues: 34, Contributed to \(last year\): 12/,
     );
+    expect(svg).toContain("Total contributions (all time): 3,210");
     expect(svg).toContain("Updated 2026-12-20 JST");
     expect(svg).toContain("ui-card");
     expect(svg).toContain("ui-badge");
