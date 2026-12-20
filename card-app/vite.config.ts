@@ -17,7 +17,7 @@ export default defineConfig({
     ],
   },
   fmt: {
-    ignorePatterns: ["db/migrations/meta/**"],
+    ignorePatterns: ["db/migrations/meta/**", "src/render/*.generated.ts"],
   },
   plugins: [voidPlugin(), voidReact({ react: { compiler: true } })],
 });

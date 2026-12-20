@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { parseCardName, renderPlaceholderSvg } from "../src/cards";
+import { parseCardName, renderCardSvg } from "../src/cards";
 
 describe("parseCardName", () => {
   it.each(["card", "stats", "languages", "streak"])("accepts %s.svg", (n) => {
@@ -11,7 +11,8 @@ describe("parseCardName", () => {
 });
 
 it("renders an SVG containing a Utakata-UI card", () => {
-  const svg = renderPlaceholderSvg("stats");
+  const svg = renderCardSvg("stats");
+  expect(svg).toContain("ui-card");
   expect(svg.startsWith("<svg")).toBe(true);
   expect(svg).toContain("stats");
   expect(svg).toContain("foreignObject");

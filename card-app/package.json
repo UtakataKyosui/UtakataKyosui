@@ -10,7 +10,8 @@
     "lint": "vp lint",
     "format": "vp fmt",
     "test": "vp test run",
-    "postinstall": "void prepare"
+    "postinstall": "void prepare",
+    "gen:css": "node scripts/extract-utakata-css.mjs"
   },
   "dependencies": {
     "@utakata-ui/react": "^1.1.0",

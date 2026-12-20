@@ -4,12 +4,12 @@
 
 ## エンドポイント
 
-| パス | 内容 |
-| --- | --- |
-| `GET /cards/card.svg` | 名刺カード |
-| `GET /cards/stats.svg` | 統計 |
-| `GET /cards/languages.svg` | 言語 |
-| `GET /cards/streak.svg` | ストリーク |
+| パス                       | 内容       |
+| -------------------------- | ---------- |
+| `GET /cards/card.svg`      | 名刺カード |
+| `GET /cards/stats.svg`     | 統計       |
+| `GET /cards/languages.svg` | 言語       |
+| `GET /cards/streak.svg`    | ストリーク |
 
 それ以外の名前は 404。レスポンスヘッダは `Content-Type: image/svg+xml; charset=utf-8` と `Cache-Control: public, max-age=1800, s-maxage=1800`。KV の `svg:<name>` に SVG があればそれを返し、無ければプレースホルダーを返す。
 
