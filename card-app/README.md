@@ -84,6 +84,16 @@ pnpm void deploy                         # 2 回目以降は保存済みの宛�
 pnpm void secret put GITHUB_TOKEN
 ```
 
+`void secret` が「Deployment is disabled」で失敗するときは、wrangler で Worker に直接設定する。
+
+```sh
+pnpm exec wrangler secret put GITHUB_TOKEN --name card-app
+```
+
+デプロイ先は `void.config.ts` に保存されていないため、デプロイのたびに `pnpm void deploy --platform cloudflare` を付ける。
+
+本番: https://card-app.utakata.workers.dev
+
 GitHub Actions からデプロイする場合は `pnpm void init --github` でワークフローを作り、リポジトリ Secret に `CLOUDFLARE_API_TOKEN` を登録する。
 
 ## バックアップ（GitHub Actions）
