@@ -85,3 +85,36 @@ pnpm void secret put GITHUB_TOKEN
 ```
 
 GitHub Actions からデプロイする場合は `pnpm void init --github` でワークフローを作り、リポジトリ Secret に `CLOUDFLARE_API_TOKEN` を登録する。
+
+## バックアップ（GitHub Actions）
+
+`.github/workflows/backup-cards.yml` が週 1 回（日曜 19:17 UTC = 月曜 04:17 JST）と手動実行で、
+デプロイ済みアプリから全カードを取得して `assets/cards/<name>.svg` に保存する。
+検証（HTTP 200・`Content-Type: image/svg+xml`・本文が `<svg` で始まる・サイズが妥当）に通らないカードは上書きせず、警告だけ出す。
+差分があるときだけ `github-actions` 名義で commit する。
+
+### `CARD_APP_URL` の設定
+
+デプロイ後、リポジトリ変数（Secret ではなく Variable）にアプリのベース URL を入れる。未設定のあいだ、ワークフローは notice を出してスキップする。
+
+```sh
+gh variable set CARD_APP_URL -R UtakataKyosui/UtakataKyosui --body "https://<worker>.<account>.workers.dev"
+gh workflow run backup-cards.yml -R UtakataKyosui/UtakataKyosui
+```
+
+ローカルで同じ検証を試すには `pnpm dev` を起動した状態で、リポジトリのルートから実行する。
+
+```sh
+scripts/backup-cards.sh http://localhost:5173 /tmp/cards   # 第 2 引数を省くと assets/cards
+```
+
+### アプリが落ちたとき
+
+README の画像 URL を、アプリの URL からリポジトリ内のバックアップに差し替える。
+
+```diff
+-<img src="https://<worker>.<account>.workers.dev/cards/stats.svg" />
++<img src="./assets/cards/stats.svg" />
+```
+
+バックアップは最大 1 週間前の内容になる。復旧後は元の URL に戻す。
