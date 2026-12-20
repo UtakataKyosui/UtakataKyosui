@@ -1,0 +1,34 @@
+# カードの描画方式
+
+README の `<img>`（GitHub の camo 経由）で表示する SVG を、Utakata-UI の React コンポーネントから作る。
+
+## 採用: `<foreignObject>` + インライン CSS
+
+`renderToStaticMarkup` で Utakata-UI コンポーネントを HTML にし、SVG の `<foreignObject>` に入れる。必要な CSS は SVG 内の `<style>` に埋め込む。
+
+|                   | foreignObject（採用）                                                | Satori                                                     |
+| ----------------- | -------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Utakata-UI の利用 | コンポーネントとクラス (`ui-card` 等) をそのまま使える               | クラスを解釈しない。見た目を inline style に写す必要がある |
+| `@keyframes`      | `<style>` に残り、`<img>` 表示でも動く                               | 出力は静的 SVG。後から style を差し込む必要がある          |
+| Workers           | 追加依存なし（react-dom/server のみ）                                | yoga の WASM とフォントのバイナリが必要                    |
+| 弱点              | ブラウザの HTML レンダリング任せ。文字の折り返しや字形が環境で変わる | レイアウトは決定的                                         |
+
+「Utakata-UI が使えるコンポーネントだと示す」という目的と、アニメーションの要件から foreignObject を選んだ。camo は SVG を書き換えずに中継するだけで、`<img>` で読み込まれた SVG はスクリプトと外部リソースが無効になるが、`<style>`・CSS アニメーション・foreignObject は Chrome / Firefox / Safari で描画される。
+
+## 制約（カードを作るときに守ること）
+
+- 外部リソース禁止: `@import`、`url(...)`、Web フォント、外部画像は読み込まれない。画像が必要なら data URI。
+- スクリプト・ホバー等の操作は効かない。Base UI に依存する対話的コンポーネントは使わない（静的な Card / Badge / Separator 等）。
+- Lism のプロップ（`p="20"` などのユーティリティクラス）は Lism CSS を埋め込んでいないので効かない。`className` + カード側の `css` か `style` を使う。
+- `prefers-color-scheme` は GitHub のテーマではなく閲覧者の OS / ブラウザ設定に従う。
+
+## CSS の構成（`src/render/svg.tsx` の `buildStyle`）
+
+1. トークン (`src/render/tokens.ts`): `--ui-color-*` などをライト / ダークで宣言。値は配布 CSS と一致することをテストで確認。
+2. コンポーネント CSS (`src/render/utakata-css.generated.ts`): `styles.css`（Lism 込み 100KB 超）から `EMBEDDED_COMPONENTS` のルールだけを抜き出した約 2KB。`pnpm gen:css` で生成し、最新かどうかをテストで確認。
+3. モーション (`src/render/motion.ts`): 共通の `@keyframes` とクラス、`prefers-reduced-motion: reduce` で全アニメーションを止める共通ルール（`fill-mode: both` なので最終状態で表示される）。
+4. カード固有の CSS（`renderSvgCard` の `css` オプション）。
+
+## フォント
+
+埋め込まない。システムフォントのスタック（`tokens.fontFamily`、日本語は Hiragino / Noto Sans JP）に頼る。サブセットを base64 で埋め込むと 1 枚あたり数十 KB 増え、6 時間ごとの再生成と camo のキャッシュに不利なため。見た目を固定したい見出しが出てきたら、その文字だけをサブセットして `@font-face` の data URI で足す。

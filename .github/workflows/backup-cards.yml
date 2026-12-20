@@ -1,0 +1,50 @@
+name: Backup-Cards
+
+on:
+  schedule: # 月曜 04:17 JST == 日曜 19:17 UTC
+    - cron: "17 19 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backup-cards
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    name: backup-card-svgs
+    timeout-minutes: 10
+    env:
+      CARD_APP_URL: ${{ vars.CARD_APP_URL }}
+    steps:
+      - name: Check CARD_APP_URL
+        id: guard
+        run: |
+          if [ -z "$CARD_APP_URL" ]; then
+            echo "::notice::リポジトリ変数 CARD_APP_URL が未設定のためスキップします"
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v5
+        if: steps.guard.outputs.enabled == 'true'
+      - name: Fetch cards
+        if: steps.guard.outputs.enabled == 'true'
+        # 一部失敗しても成功分は保存し、警告を出して次へ進む
+        continue-on-error: true
+        run: bash scripts/backup-cards.sh "$CARD_APP_URL" assets/cards
+      - name: Commit & Push
+        if: steps.guard.outputs.enabled == 'true'
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add assets/cards
+          if git diff --cached --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git commit -m "Update card SVG backups"
+          git push

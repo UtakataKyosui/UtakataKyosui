@@ -13,6 +13,8 @@
     <a href="https://ofuse.me/o?uid=89996"><img src="https://img.shields.io/badge/OFUSE%E3%81%A7%E5%BF%9C%E6%8F%B4%E3%81%99%E3%82%8B-0d1117?style=for-the-badge&logoColor=f85149" alt="OFUSEで応援する" /></a>
   </p>
 
+  <a href="https://portfolio.utakata.workers.dev/"><img src="https://card-app.utakata.workers.dev/cards/card.svg" width="495" alt="UtakataKyosui business card" /></a>
+
 </div>
 
 <p align="center"><img src="./assets/wave.svg" width="100%" alt="" /></p>
@@ -89,8 +91,8 @@ More of what I build is on my [portfolio](https://portfolio.utakata.workers.dev/
 ## 📊 GitHub Stats
 
 <div align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=UtakataKyosui&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117&title_color=58a6ff&icon_color=58a6ff&text_color=c9d1d9" alt="GitHub stats" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=UtakataKyosui&layout=compact&langs_count=8&theme=tokyonight&hide_border=true&bg_color=0d1117&title_color=58a6ff&text_color=c9d1d9" alt="Top languages" />
+  <img height="170" src="https://card-app.utakata.workers.dev/cards/stats.svg" alt="GitHub stats" />
+  <img height="170" src="https://card-app.utakata.workers.dev/cards/languages.svg" alt="Top languages" />
 </div>
 
 <div align="center">
@@ -98,12 +100,16 @@ More of what I build is on my [portfolio](https://portfolio.utakata.workers.dev/
 </div>
 
 <div align="center">
-  <img src="https://streak-stats.demolab.com?user=UtakataKyosui&theme=tokyonight&hide_border=true&background=0d1117&stroke=58a6ff&ring=58a6ff&fire=f85149&currStreakLabel=58a6ff" alt="GitHub streak" />
+  <img height="170" src="https://card-app.utakata.workers.dev/cards/streak.svg" alt="GitHub streak" />
 </div>
 
 <div align="center">
   <img src="https://github-readme-activity-graph.vercel.app/graph?username=UtakataKyosui&theme=tokyo-night&hide_border=true&bg_color=0d1117&color=58a6ff&line=58a6ff&point=f85149" alt="GitHub activity graph" />
 </div>
+
+<p align="center">
+  <sub>Cards built with <a href="https://github.com/UtakataKyosui/Utakata-UI">Utakata-UI</a> · <a href="./card-app">source</a></sub>
+</p>
 
 <p align="center"><img src="./assets/wave.svg" width="100%" alt="" /></p>
 
