@@ -14,7 +14,7 @@ export interface CardData {
   stats: {
     /** 自分が所有する fork 以外のリポジトリの Star 合計 */
     stars: number;
-    /** 全期間のコミット数 (公開 + restricted) */
+    /** 全期間のコミット数（トークンで参照できるリポジトリ分のみ） */
     commits: number;
     prs: number;
     issues: number;

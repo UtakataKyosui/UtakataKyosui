@@ -99,7 +99,6 @@ const CALENDAR_QUERY = /* GraphQL */ `
     user(login: $login) {
       contributionsCollection(from: $from, to: $to) {
         totalCommitContributions
-        restrictedContributionsCount
         contributionCalendar {
           weeks {
             contributionDays {
@@ -140,7 +139,6 @@ interface CalendarRes {
   user: {
     contributionsCollection: {
       totalCommitContributions: number;
-      restrictedContributionsCount: number;
       contributionCalendar: {
         weeks: Array<{ contributionDays: Array<{ date: string; contributionCount: number }> }>;
       };
@@ -216,7 +214,7 @@ export async function fetchCardData(opts: FetchOptions): Promise<CardData> {
       to: to.toISOString(),
     });
     const cc = data.user.contributionsCollection;
-    commits += cc.totalCommitContributions + cc.restrictedContributionsCount;
+    commits += cc.totalCommitContributions;
     for (const w of cc.contributionCalendar.weeks) {
       for (const d of w.contributionDays) {
         days.push({ date: d.date, count: d.contributionCount });

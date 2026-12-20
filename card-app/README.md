@@ -27,7 +27,7 @@
 
 - 対象ユーザーは `src/data/github.ts` の `GITHUB_LOGIN`（`UtakataKyosui`）
 - Star 合計・言語サイズ: 自分が所有する公開・fork 以外のリポジトリ（100 件ずつページング）
-- Commits: アカウント作成年から 1 年ずつ `contributionsCollection` を取り、`totalCommitContributions + restrictedContributionsCount` を合計
+- Commits: アカウント作成年から 1 年ずつ `contributionsCollection` を取り、`totalCommitContributions` を合計（`restrictedContributionsCount` は種類を問わない件数のため含めない）
 - アバター: cron で `avatarUrl` を `s=128` で取得し data URI として `user.avatarDataUri` に保存（camo 経由の `<img>` は外部画像を読まないため）。取得失敗・旧データでは `null`/未設定になり、カードはイニシャル表示。任意フィールドなので KV キーは `data:v1` のまま
 - PRs / Issues: 全期間の `totalCount`。Contributed to: `repositoriesContributedTo`（GitHub の仕様で直近 1 年）
 - ストリーク: 全期間の日別カレンダーから Asia/Tokyo 基準で計算。今日が 0 件でも昨日まで続いていれば現在ストリークは継続
@@ -104,11 +104,11 @@ gh workflow run backup-cards.yml -R UtakataKyosui/UtakataKyosui
 
 ### README の画像 URL を差し替える
 
-ルートの `README.md` はカード画像のベース URL を仮の `https://CARD_APP_HOST` にしている。デプロイ後、リポジトリのルートで実際の URL に置き換える。
+ルートの `README.md` は、デプロイまでのあいだリポジトリ内のスナップショット `./assets/cards/*.svg` を表示する。デプロイ後、リポジトリのルートで配信 URL に切り替える。
 
 ```sh
-sed -i '' 's#https://CARD_APP_HOST#https://<worker>.<account>.workers.dev#g' README.md   # GNU sed は -i のみ
-rg -n CARD_APP_HOST README.md   # 何も出なければ完了
+sed -i '' 's#\./assets/cards/#https://<worker>.<account>.workers.dev/cards/#g' README.md   # GNU sed は -i のみ
+rg -n 'assets/cards/' README.md   # 何も出なければ完了
 ```
 
 ローカルで同じ検証を試すには `pnpm dev` を起動した状態で、リポジトリのルートから実行する。
