@@ -102,6 +102,15 @@ gh variable set CARD_APP_URL -R UtakataKyosui/UtakataKyosui --body "https://<wor
 gh workflow run backup-cards.yml -R UtakataKyosui/UtakataKyosui
 ```
 
+### README の画像 URL を差し替える
+
+ルートの `README.md` はカード画像のベース URL を仮の `https://CARD_APP_HOST` にしている。デプロイ後、リポジトリのルートで実際の URL に置き換える。
+
+```sh
+sed -i '' 's#https://CARD_APP_HOST#https://<worker>.<account>.workers.dev#g' README.md   # GNU sed は -i のみ
+rg -n CARD_APP_HOST README.md   # 何も出なければ完了
+```
+
 ローカルで同じ検証を試すには `pnpm dev` を起動した状態で、リポジトリのルートから実行する。
 
 ```sh
