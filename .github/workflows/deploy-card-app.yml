@@ -1,0 +1,73 @@
+name: Deploy-Card-App
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "card-app/**"
+      - ".github/workflows/deploy-card-app.yml"
+  pull_request:
+    paths:
+      - "card-app/**"
+      - ".github/workflows/deploy-card-app.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-card-app-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    working-directory: card-app
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: card-app/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm test
+      - run: pnpm build
+
+  deploy:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://card-app.utakata.workers.dev
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: card-app/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm void deploy --platform cloudflare
+      - name: Smoke test
+        run: |
+          for card in card stats languages streak; do
+            curl -fsS -o /dev/null -w "$card %{http_code} %{content_type}\n" \
+              "https://card-app.utakata.workers.dev/cards/$card.svg"
+          done
