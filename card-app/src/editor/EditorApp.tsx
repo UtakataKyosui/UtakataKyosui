@@ -7,7 +7,7 @@ import { BUILTIN_CARDS, LIMITS, defaultCardConfig, validateCardConfig } from "..
 import { addCustomCard } from "./custom";
 import type { EditorCard } from "./sections";
 import { sectionsFor } from "./sections";
-import { errorsUnder, groupErrors, isDirty } from "./state";
+import { errorsUnder, groupErrors, isDirty, draftAfterSave } from "./state";
 
 export type EditorProps = {
   login: string;
@@ -147,8 +147,9 @@ export default function EditorApp({
       }
       const body = await res.json<{ config?: CardConfig; errors?: Array<string> }>();
       if (res.ok && body.config) {
-        setSaved(body.config);
-        setDraft(body.config);
+        const savedConfig = body.config;
+        setSaved(savedConfig);
+        setDraft((current) => draftAfterSave(current, config, savedConfig));
         setServerErrors(null);
         setNotice({
           kind: "ok",

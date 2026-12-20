@@ -87,3 +87,8 @@ export function replaceAt<T>(list: ReadonlyArray<T>, index: number, item: T): Ar
 export function removeAt<T>(list: ReadonlyArray<T>, index: number): Array<T> {
   return list.filter((_, i) => i !== index);
 }
+
+/** 保存の応答を受けたときの下書き。保存中に編集が続いていたら、その下書きを残す。 */
+export function draftAfterSave<T>(current: T, submitted: T, saved: T): T {
+  return current === submitted ? saved : current;
+}
