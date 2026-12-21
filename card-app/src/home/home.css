@@ -79,3 +79,12 @@ body {
   font-size: 12px;
   color: var(--ui-color-text-muted, GrayText);
 }
+.home-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.home-link {
+  color: var(--ui-color-primary, #0969da);
+  font-weight: 600;
+}
