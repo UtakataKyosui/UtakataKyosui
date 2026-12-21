@@ -59,3 +59,18 @@ describe("nenga (New Year) design", () => {
     expect(fixed).toContain(">未<");
   });
 });
+
+describe("nenga postcard layout", () => {
+  it("is a portrait postcard", async () => {
+    const { NENGA_SIZE, nengaTitleFontSize, nengaBodyLayout } =
+      await import("../src/designs/nenga");
+    expect(NENGA_SIZE.height).toBeGreaterThan(NENGA_SIZE.width);
+    const r = addCustomCard(defaultCardConfig(), "nenga", NOW)!;
+    const svg = renderNengaSvg(r.config.customCards[0], r.config, { now: NOW });
+    expect(svg).toContain(`width="${NENGA_SIZE.width}"`);
+    expect(svg).toContain(`height="${NENGA_SIZE.height}"`);
+    expect(nengaTitleFontSize("謹賀新年")).toBe(46);
+    expect(nengaTitleFontSize("あけましておめでとうございます")).toBeLessThan(46);
+    expect(nengaBodyLayout({ body: "あ\n".repeat(40), links: [] }).clamped).toBe(true);
+  });
+});

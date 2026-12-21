@@ -1,6 +1,6 @@
 // カスタムカード (#26) の作成・slug 変更・削除のための純粋関数 (テスト対象)。
 import type { CardConfig, CustomCard, CustomDesign } from "../config/schema";
-import { nengaYear, reiwaLabel } from "../designs/nenga";
+import { NENGA_SIZE, nengaYear, reiwaLabel } from "../designs/nenga";
 import { BUILTIN_CARDS, LIMITS } from "../config/schema";
 
 const SLUG_RE = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
@@ -136,7 +136,10 @@ export function removeCustomCard(config: CardConfig, index: number): CardConfig 
 }
 
 /** README に貼る <img> タグ。alt の文字は HTML 用にエスケープする。 */
-export function readmeImgTag(origin: string, card: Pick<CustomCard, "slug" | "title">): string {
+export function readmeImgTag(
+  origin: string,
+  card: Pick<CustomCard, "slug" | "title" | "design">,
+): string {
   const alt = card.title.replaceAll(/[&<>"]/g, (ch) => `&#${ch.charCodeAt(0)};`);
-  return `<img src="${origin}/cards/${card.slug}.svg" width="495" alt="${alt}" />`;
+  return `<img src="${origin}/cards/${card.slug}.svg" width="${card.design === "nenga" ? NENGA_SIZE.width : 495}" alt="${alt}" />`;
 }
