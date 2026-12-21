@@ -71,6 +71,15 @@ describe("nenga postcard layout", () => {
     expect(svg).toContain(`height="${NENGA_SIZE.height}"`);
     expect(nengaTitleFontSize("謹賀新年")).toBe(46);
     expect(nengaTitleFontSize("あけましておめでとうございます")).toBeLessThan(46);
-    expect(nengaBodyLayout({ body: "あ\n".repeat(40), links: [] }).clamped).toBe(true);
+    expect(nengaBodyLayout({ body: "あ\n".repeat(40) }).clamped).toBe(true);
   });
+});
+
+it("does not draw links on the New Year card", () => {
+  const r = addCustomCard(defaultCardConfig(), "nenga", NOW)!;
+  const c = {
+    ...r.config.customCards[0],
+    links: [{ label: "Zenn", text: "zenn.dev/x", url: null }],
+  };
+  expect(renderNengaSvg(c, r.config, { now: NOW })).not.toContain("zenn.dev/x");
 });

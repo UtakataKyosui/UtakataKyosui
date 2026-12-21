@@ -1,5 +1,6 @@
 // お年賀 (年賀状) デザインのカスタムカード (GET /cards/<slug>.svg、design: "nenga")。
-// 縦長のはがき (100 × 148 mm) の比率で描く: 上に朝日と縦書きの賀詞 (タイトル)、下に本文・リンク・フッター。
+// 縦長のはがき (100 × 148 mm) の比率で描く: 上に朝日と縦書きの賀詞 (タイトル)、下に本文とフッター。
+// 年賀状なのでリンクは出さない (カードに保存されていても描かない)。
 // 朱色の地に金の二重枠、昇る朝日、梅の花、金の粉が舞う。
 // 配色はメモと同じ CSS 変数 (--sky-1 … --accent) で持つので、テーマ・アクセントの設定もそのまま効く。
 import { Card, Separator } from "@utakata-ui/react";
@@ -24,7 +25,6 @@ const M = {
   gap: 12,
   bodyFont: 13,
   bodyLine: 21,
-  linkRow: 19,
   footer: 14,
 } as const;
 
@@ -43,23 +43,14 @@ export function nengaTitleFontSize(title: string): number {
   return Math.max(TITLE_FONT.min, Math.min(TITLE_FONT.max, Math.floor(TITLE_SPACE / (n * 1.12))));
 }
 
-/** 本文に使える行数 (リンクの数で変わる)。 */
-export function nengaBodyMaxLines(linkCount: number): number {
-  const fixed =
-    M.pad * 2 +
-    M.eyebrow +
-    M.gap +
-    M.hero +
-    M.gap +
-    1 +
-    M.gap * 2 +
-    M.footer +
-    (linkCount > 0 ? M.gap + linkCount * M.linkRow : 0);
+/** 本文に使える行数。 */
+export function nengaBodyMaxLines(): number {
+  const fixed = M.pad * 2 + M.eyebrow + M.gap + M.hero + M.gap + 1 + M.gap * 2 + M.footer;
   return Math.max(0, Math.floor((NENGA_SIZE.height - fixed) / M.bodyLine));
 }
 
 /** 本文の行数 (折り返し込み) と、はみ出して … になるか。 */
-export function nengaBodyLayout(card: Pick<CustomCard, "body" | "links">): {
+export function nengaBodyLayout(card: Pick<CustomCard, "body">): {
   lines: number;
   clamped: boolean;
 } {
@@ -67,7 +58,7 @@ export function nengaBodyLayout(card: Pick<CustomCard, "body" | "links">): {
     card.body.trim() === ""
       ? 0
       : card.body.split("\n").reduce((n, p) => n + wrappedLineCount(p, M.bodyFont, TEXT_WIDTH), 0);
-  const max = nengaBodyMaxLines(card.links.length);
+  const max = nengaBodyMaxLines();
   return { lines: Math.min(all, max), clamped: all > max };
 }
 
@@ -142,9 +133,6 @@ const css = `
 .nenga-title span{display:block;height:1.12em;line-height:1.12em}
 .nenga .ui-separator{position:relative;z-index:2;--ui-separator-color:var(--line);flex:none}
 .nenga-body{position:relative;z-index:2;margin:0;font-size:${M.bodyFont}px;line-height:${M.bodyLine}px;font-family:${SERIF};color:var(--fg);white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
-.nenga-links{position:relative;z-index:2;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;margin:0;font-size:12px;line-height:${M.linkRow}px}
-.nenga-links dt{color:var(--accent);font-weight:600;font-family:${MONO};font-size:11px;max-width:8em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nenga-links dd{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nenga-foot{position:relative;z-index:2;margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:10.5px;line-height:${M.footer}px;color:var(--muted);font-family:${MONO};letter-spacing:.06em}
 .nenga-foot > span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nenga-seal{display:inline-block;margin-right:6px;padding:0 3px;border:1px solid var(--sun);border-radius:2px;color:var(--sun);font-family:${SERIF};font-weight:700}
@@ -229,14 +217,6 @@ export function renderNengaSvg(
           {card.body}
         </p>
       ) : null}
-      {card.links.length === 0 ? null : (
-        <dl className={`nenga-links ${anim.fadeUp}`} style={delay(hasBody ? 5 : 4)}>
-          {card.links.map((l, i) => [
-            <dt key={`t-${i}`}>{l.label}</dt>,
-            <dd key={`d-${i}`}>{l.text}</dd>,
-          ])}
-        </dl>
-      )}
       <div className={`nenga-foot ${anim.fadeIn}`} style={delay(6)}>
         <span>
           <span className="nenga-seal">{zodiacOf(year)}</span>@{login}
@@ -249,12 +229,7 @@ export function renderNengaSvg(
     {
       width: NENGA_SIZE.width,
       height: NENGA_SIZE.height,
-      title: [
-        `Happy New Year ${year}`,
-        card.title,
-        card.body.replaceAll("\n", " "),
-        ...card.links.map((l) => `${l.label}: ${l.text}`),
-      ]
+      title: [`Happy New Year ${year}`, card.title, card.body.replaceAll("\n", " ")]
         .filter((s) => s.trim() !== "")
         .join(". "),
       ...withAppearance(css, "nenga", resolveCustomAppearance(config, card)),

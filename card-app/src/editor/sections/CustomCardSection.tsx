@@ -143,15 +143,17 @@ function CustomCardEditor({ config, onChange, errors, card, selectCard }: Sectio
         </Field.Root>
       </fieldset>
 
-      <LinksEditor
-        path={`${p}.links`}
-        hint="本文の下に「ラベル 表示文字列」の形で並びます。URL は控え (カードには出ません)。"
-        emptyHint="リンクは無くてもかまいません。"
-        links={custom.links}
-        errors={errors}
-        onChange={(links) => set({ links })}
-        announce={setLive}
-      />
+      {custom.design === "nenga" ? null : (
+        <LinksEditor
+          path={`${p}.links`}
+          hint="本文の下に「ラベル 表示文字列」の形で並びます。URL は控え (カードには出ません)。"
+          emptyHint="リンクは無くてもかまいません。"
+          links={custom.links}
+          errors={errors}
+          onChange={(links) => set({ links })}
+          announce={setLive}
+        />
+      )}
 
       <fieldset className="editor-group">
         <legend>README に貼る</legend>
