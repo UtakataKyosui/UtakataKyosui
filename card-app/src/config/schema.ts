@@ -36,10 +36,32 @@ export type ProfileLink = {
 export const CUSTOM_DESIGNS = ["note", "nenga"] as const;
 export type CustomDesign = (typeof CUSTOM_DESIGNS)[number];
 
+/** お年賀デザインの地の色。shu = 朱 (既定)、kon = 紺、shiro = 白。 */
+export const NENGA_PALETTES = ["shu", "kon", "shiro"] as const;
+export type NengaPalette = (typeof NENGA_PALETTES)[number];
+
+/** お年賀デザインだけの設定。省略した項目は既定 (年は自動・干支あり・飾りあり・朱)。 */
+export type NengaOptions = {
+  /** 年賀状の年。省略時は作った日から自動 (10 月以降は翌年)。 */
+  year?: number;
+  /** 干支の判子を出すか。 */
+  zodiac?: boolean;
+  /** 差出人の名前。省略時は @GitHub のログイン名。 */
+  sender?: string;
+  /** 上の英文。省略時は "HAPPY NEW YEAR <年>"。空文字なら出さない。 */
+  greeting?: string;
+  sun?: boolean;
+  plum?: boolean;
+  dust?: boolean;
+  palette?: NengaPalette;
+};
+
 export type CustomCard = {
   slug: string;
   /** 省略時は "note" (デザイン導入前に保存したカードもそのまま描ける)。 */
   design?: CustomDesign;
+  /** お年賀デザインの設定 (design が "nenga" のときだけ使う)。 */
+  nenga?: NengaOptions;
   title: string;
   body: string;
   links: Array<ProfileLink>;
@@ -86,6 +108,10 @@ export const LIMITS = {
   slug: 32,
   customTitle: 60,
   customBody: 280,
+  nengaSender: 40,
+  nengaGreeting: 40,
+  nengaYearMin: 2000,
+  nengaYearMax: 2100,
 } as const;
 
 export const DEFAULT_APPEARANCE: Appearance = {
@@ -284,6 +310,69 @@ function links(c: Checker, v: unknown, path: string): Array<ProfileLink> {
   });
 }
 
+const NENGA_KEYS = [
+  "year",
+  "zodiac",
+  "sender",
+  "greeting",
+  "sun",
+  "plum",
+  "dust",
+  "palette",
+] as const;
+
+/** お年賀の設定。指定のない項目は入れない (空なら nenga 自体を省く)。 */
+function nengaOptions(c: Checker, v: unknown, path: string): { nenga?: NengaOptions } {
+  const o = c.obj(v, path, NENGA_KEYS);
+  if (!o) {
+    return {};
+  }
+  const out: NengaOptions = {};
+  if (o.year !== undefined) {
+    const y = o.year;
+    if (
+      typeof y === "number" &&
+      Number.isInteger(y) &&
+      y >= LIMITS.nengaYearMin &&
+      y <= LIMITS.nengaYearMax
+    ) {
+      out.year = y;
+    } else {
+      c.fail(
+        `${path}.year`,
+        `must be an integer from ${LIMITS.nengaYearMin} to ${LIMITS.nengaYearMax}`,
+      );
+    }
+  }
+  if (o.sender !== undefined) {
+    const s = c.nonEmpty(o.sender, `${path}.sender`, LIMITS.nengaSender);
+    if (s !== undefined) {
+      out.sender = s;
+    }
+  }
+  if (o.greeting !== undefined) {
+    const s = c.str(o.greeting, `${path}.greeting`, LIMITS.nengaGreeting);
+    if (s !== undefined) {
+      out.greeting = s;
+    }
+  }
+  for (const k of ["zodiac", "sun", "plum", "dust"] as const) {
+    if (o[k] !== undefined) {
+      const b = c.bool(o[k], `${path}.${k}`);
+      if (b !== undefined) {
+        out[k] = b;
+      }
+    }
+  }
+  if (o.palette !== undefined) {
+    const pal = c.oneOf(o.palette, `${path}.palette`, NENGA_PALETTES);
+    if (pal !== undefined) {
+      out.palette = pal;
+    }
+  }
+  return Object.keys(out).length > 0 ? { nenga: out } : {};
+}
+
 function unique(c: Checker, values: Array<string>, path: string, ci = false): void {
   const seen = new Set<string>();
   for (const v of values) {
@@ -409,7 +498,8 @@ export function validateCardConfig(input: unknown): ValidationResult {
     const list = c.arr(root.customCards, "$.customCards", LIMITS.customCards) ?? [];
     list.forEach((v, i) => {
       const p = `$.customCards[${i}]`;
-      const o = c.obj(v, p, ["slug", "design", "title", "body", "links", "appearance"]) ?? {};
+      const o =
+        c.obj(v, p, ["slug", "design", "nenga", "title", "body", "links", "appearance"]) ?? {};
       const slug = c.str(o.slug, `${p}.slug`, LIMITS.slug) ?? "";
       if (!SLUG_RE.test(slug)) {
         c.fail(`${p}.slug`, "must match [a-z0-9-] (no leading/trailing hyphen)");
@@ -421,6 +511,7 @@ export function validateCardConfig(input: unknown): ValidationResult {
       customCards.push({
         slug,
         ...(design === undefined || design === "note" ? null : { design }),
+        ...(o.nenga === undefined ? null : nengaOptions(c, o.nenga, `${p}.nenga`)),
         title: c.nonEmpty(o.title, `${p}.title`, LIMITS.customTitle) ?? "",
         body:
           o.body === undefined

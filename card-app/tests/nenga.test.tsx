@@ -83,3 +83,76 @@ it("does not draw links on the New Year card", () => {
   };
   expect(renderNengaSvg(c, r.config, { now: NOW })).not.toContain("zenn.dev/x");
 });
+
+const base = () => addCustomCard(defaultCardConfig(), "nenga", NOW)!.config;
+
+describe("nenga options", () => {
+  it("validates and keeps only given options", () => {
+    const c = base();
+    c.customCards[0].nenga = {
+      year: 2030,
+      sender: "泡沫京水",
+      greeting: "",
+      sun: false,
+      palette: "kon",
+    };
+    const v = validateCardConfig(c);
+    expect(v.ok && v.value.customCards[0].nenga).toEqual({
+      year: 2030,
+      sender: "泡沫京水",
+      greeting: "",
+      sun: false,
+      palette: "kon",
+    });
+    const bad = validateCardConfig({
+      version: 1,
+      customCards: [{ slug: "a", title: "t", nenga: { year: 1999, palette: "pink", x: 1 } }],
+    });
+    expect(bad.ok ? [] : bad.errors.join("\n")).toMatch(/year[\s\S]*palette|palette[\s\S]*year/);
+    const empty = validateCardConfig({
+      version: 1,
+      customCards: [{ slug: "a", title: "t", nenga: {} }],
+    });
+    expect(empty.ok && empty.value.customCards[0]).not.toHaveProperty("nenga");
+  });
+
+  it("renders the options", () => {
+    const c = base();
+    const card = {
+      ...c.customCards[0],
+      nenga: {
+        year: 2030,
+        sender: "泡沫京水",
+        greeting: "迎春",
+        zodiac: false,
+        sun: false,
+        plum: false,
+        dust: false,
+        palette: "kon" as const,
+      },
+    };
+    const svg = renderNengaSvg(card, c, { now: NOW });
+    expect(svg).toContain("泡沫京水");
+    expect(svg).toContain("迎春");
+    expect(svg).toContain("2030 · 令和12年");
+    expect(svg).not.toContain('nenga-seal">');
+    expect(svg).not.toContain('class="nenga-sun"');
+    expect(svg).not.toContain('class="nenga-plum"');
+    expect(svg).not.toContain('class="nenga-dust"');
+    expect(svg).toContain("#14234a");
+    const def = renderNengaSvg(c.customCards[0], c, { now: NOW, login: "someone" });
+    expect(def).toContain("@someone");
+    expect(def).toContain("HAPPY NEW YEAR 2027");
+    expect(def).not.toContain("#14234a");
+  });
+
+  it("patches options and drops defaults", async () => {
+    const { patchNenga } = await import("../src/editor/NengaFields");
+    expect(patchNenga(undefined, { sun: false })).toEqual({ sun: false });
+    expect(patchNenga({ sun: false }, { sun: undefined })).toBeUndefined();
+    expect(patchNenga({ year: 2030 }, { palette: "shiro" })).toEqual({
+      year: 2030,
+      palette: "shiro",
+    });
+  });
+});
