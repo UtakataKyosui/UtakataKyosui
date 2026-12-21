@@ -156,3 +156,33 @@ describe("nenga options", () => {
     });
   });
 });
+
+describe("nenga review fixes", () => {
+  it("rejects years before Reiwa", () => {
+    for (const year of [2000, 2018]) {
+      const v = validateCardConfig({
+        version: 1,
+        customCards: [{ slug: "a", title: "t", design: "nenga", nenga: { year } }],
+      });
+      expect(v.ok).toBe(false);
+    }
+    const ok = validateCardConfig({
+      version: 1,
+      customCards: [{ slug: "a", title: "t", design: "nenga", nenga: { year: 2019 } }],
+    });
+    expect(ok.ok).toBe(true);
+  });
+
+  it("keeps the selected palette over the theme, and the accent over the palette", () => {
+    const c = base();
+    c.appearance.theme = "mono";
+    const card = { ...c.customCards[0], nenga: { palette: "shiro" as const } };
+    const svg = renderNengaSvg(card, c, { now: NOW });
+    expect(svg.lastIndexOf("#fffdf7")).toBeGreaterThan(svg.lastIndexOf("--sky-1:#111111"));
+    c.appearance.accent = "#00ff00";
+    const withAccent = renderNengaSvg(card, c, { now: NOW });
+    expect(withAccent.lastIndexOf("--accent:#00ff00")).toBeGreaterThan(
+      withAccent.lastIndexOf("#fffdf7"),
+    );
+  });
+});

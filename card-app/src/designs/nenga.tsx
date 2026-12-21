@@ -5,7 +5,13 @@
 // 配色はメモと同じ CSS 変数 (--sky-1 … --accent) で持つので、テーマ・アクセントの設定もそのまま効く。
 import { Card, Separator } from "@utakata-ui/react";
 import { withAppearance } from "../config/appearance";
-import type { CardConfig, CustomCard, NengaOptions, NengaPalette } from "../config/schema";
+import type {
+  Appearance,
+  CardConfig,
+  CustomCard,
+  NengaOptions,
+  NengaPalette,
+} from "../config/schema";
 import { DEFAULT_CARD_CONFIG, resolveCustomAppearance } from "../config/schema";
 import { anim, delay } from "../render/motion";
 import { renderSvgCard } from "../render/svg";
@@ -138,6 +144,21 @@ function paletteCss(palette: NengaPalette): string {
     );
   }
   return out.length > 0 ? `${out.join("\n")}\n` : "";
+}
+
+/**
+ * デザインの CSS に見た目の設定と地の色を重ねる。
+ * 地の色はテーマ (夜明け・モノクロ) より後に置いて、選んだ色が必ず効くようにする。
+ * アクセント色を指定していれば、地の色のアクセントよりさらに後に置いて優先する。
+ */
+function nengaStyle(palette: NengaPalette, a: Appearance): { css: string; speed: number } {
+  const base = withAppearance(css, "nenga", a);
+  const accent = a.accent !== null && /^#[0-9a-fA-F]{6}$/.test(a.accent) ? a.accent : null;
+  const pal = paletteCss(palette);
+  return {
+    ...base,
+    css: base.css + pal + (pal !== "" && accent ? `.nenga{--accent:${accent}}\n` : ""),
+  };
 }
 
 /** お年賀の設定に既定値を埋めたもの。 */
@@ -306,11 +327,7 @@ export function renderNengaSvg(
       title: [n.greeting, card.title, card.body.replaceAll("\n", " "), n.sender]
         .filter((s) => s.trim() !== "")
         .join(". "),
-      ...withAppearance(
-        css + paletteCss(n.palette),
-        "nenga",
-        resolveCustomAppearance(config, card),
-      ),
+      ...nengaStyle(n.palette, resolveCustomAppearance(config, card)),
     },
   );
 }

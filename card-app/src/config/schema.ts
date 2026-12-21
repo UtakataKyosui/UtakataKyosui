@@ -110,7 +110,8 @@ export const LIMITS = {
   customBody: 280,
   nengaSender: 40,
   nengaGreeting: 40,
-  nengaYearMin: 2000,
+  // 令和 (2019 年〜) で表記するので、それより前の年は受け付けない
+  nengaYearMin: 2019,
   nengaYearMax: 2100,
 } as const;
 
