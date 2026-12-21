@@ -11,10 +11,11 @@ import {
 } from "../custom";
 import { FieldErrorList, LiveMessage, TextField } from "../fields";
 import { LinksEditor } from "../LinksEditor";
+import { NengaFields } from "../NengaFields";
 import type { EditorSection, SectionProps } from "../sections";
 import { charCount, errorsAt } from "../state";
 
-function CustomCardEditor({ config, onChange, errors, card, selectCard }: SectionProps) {
+function CustomCardEditor({ config, onChange, errors, card, selectCard, login }: SectionProps) {
   const index =
     card.kind === "custom" ? config.customCards.findIndex((c) => c.slug === card.slug) : -1;
   const custom = index >= 0 ? config.customCards[index] : null;
@@ -142,6 +143,16 @@ function CustomCardEditor({ config, onChange, errors, card, selectCard }: Sectio
           <FieldErrorList errors={errorsAt(errors, `${p}.body`)} />
         </Field.Root>
       </fieldset>
+
+      {custom.design === "nenga" ? (
+        <NengaFields
+          card={custom}
+          path={`${p}.nenga`}
+          errors={errors}
+          login={login ?? ""}
+          onChange={(nenga) => set({ nenga })}
+        />
+      ) : null}
 
       {custom.design === "nenga" ? null : (
         <LinksEditor

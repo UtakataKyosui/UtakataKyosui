@@ -286,6 +286,7 @@ export default function EditorApp({
                       errors={errors}
                       card={card}
                       languageNames={languageNames}
+                      login={login}
                       selectCard={setCard}
                     />
                   </Tabs.Panel>

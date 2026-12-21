@@ -5,7 +5,13 @@
 // 配色はメモと同じ CSS 変数 (--sky-1 … --accent) で持つので、テーマ・アクセントの設定もそのまま効く。
 import { Card, Separator } from "@utakata-ui/react";
 import { withAppearance } from "../config/appearance";
-import type { CardConfig, CustomCard } from "../config/schema";
+import type {
+  Appearance,
+  CardConfig,
+  CustomCard,
+  NengaOptions,
+  NengaPalette,
+} from "../config/schema";
 import { DEFAULT_CARD_CONFIG, resolveCustomAppearance } from "../config/schema";
 import { anim, delay } from "../render/motion";
 import { renderSvgCard } from "../render/svg";
@@ -93,6 +99,92 @@ const PLUM = [
   { x: 12, y: 47, size: 16, delay: 2 },
 ] as const;
 
+/** 地の色 (朱 / 紺 / 白)。それぞれダーク (既定) とライトの配色を持つ。 */
+export const NENGA_PALETTE_PRESETS: Record<
+  NengaPalette,
+  { label: string; dark: string; light: string; swatch: [string, string, string] }
+> = {
+  shu: {
+    label: "朱",
+    dark: "",
+    light: "",
+    swatch: ["#7a1020", "#f2c14e", "#e8352b"],
+  },
+  kon: {
+    label: "紺",
+    dark: "--sky-1:#14234a;--sky-2:#0a1229;--neb-1:rgba(242,193,78,.18);--neb-2:rgba(120,160,255,.14);--fg:#f3f0e6;--muted:#b9c0d6;--accent:#e9c46a;--star:#ffe3a0;--line:rgba(233,196,106,.42);--ring:rgba(233,196,106,.7);--chip:rgba(233,196,106,.14);--sun:#e8352b;--petal:#ffd3dc;",
+    light:
+      "--sky-1:#f4f6fb;--sky-2:#dfe6f3;--neb-1:rgba(20,35,74,.10);--neb-2:rgba(233,196,106,.18);--fg:#14234a;--muted:#4a587a;--accent:#9a7414;--star:#c9a23a;--line:rgba(20,35,74,.3);--ring:rgba(20,35,74,.5);--chip:rgba(20,35,74,.08);--sun:#d7261e;--petal:#e85b7a;",
+    swatch: ["#14234a", "#e9c46a", "#e8352b"],
+  },
+  shiro: {
+    label: "白",
+    // 白は閲覧者の設定に関係なく白地にする
+    dark: "--sky-1:#fffdf7;--sky-2:#f6efe2;--neb-1:rgba(232,53,43,.08);--neb-2:rgba(242,193,78,.14);--fg:#2b1a12;--muted:#6f5a4b;--accent:#a8781a;--star:#d4a62a;--line:rgba(168,120,26,.4);--ring:rgba(168,120,26,.6);--chip:rgba(168,120,26,.1);--sun:#d7261e;--petal:#e85b7a;",
+    light: "",
+    swatch: ["#fffdf7", "#2b1a12", "#d7261e"],
+  },
+};
+
+/** 地の色の CSS (既定の朱なら空文字)。 */
+function paletteCss(palette: NengaPalette): string {
+  const p = NENGA_PALETTE_PRESETS[palette];
+  const out: Array<string> = [];
+  if (p.dark) {
+    out.push(`.nenga{${p.dark}}`);
+  }
+  if (p.light) {
+    out.push(`@media (prefers-color-scheme:light){.nenga{${p.light}}}`);
+  } else if (p.dark) {
+    out.push(`@media (prefers-color-scheme:light){.nenga{${p.dark}}}`);
+  }
+  if (palette === "shiro") {
+    out.push(
+      ".nenga .nenga-title.ui-card__title{text-shadow:none}.nenga .nenga-seal{color:var(--sun);border-color:var(--sun)}",
+    );
+  }
+  return out.length > 0 ? `${out.join("\n")}\n` : "";
+}
+
+/**
+ * デザインの CSS に見た目の設定と地の色を重ねる。
+ * 地の色はテーマ (夜明け・モノクロ) より後に置いて、選んだ色が必ず効くようにする。
+ * アクセント色を指定していれば、地の色のアクセントよりさらに後に置いて優先する。
+ */
+function nengaStyle(palette: NengaPalette, a: Appearance): { css: string; speed: number } {
+  const base = withAppearance(css, "nenga", a);
+  const accent = a.accent !== null && /^#[0-9a-fA-F]{6}$/.test(a.accent) ? a.accent : null;
+  const pal = paletteCss(palette);
+  return {
+    ...base,
+    css: base.css + pal + (pal !== "" && accent ? `.nenga{--accent:${accent}}\n` : ""),
+  };
+}
+
+/** お年賀の設定に既定値を埋めたもの。 */
+export type ResolvedNenga = Required<Omit<NengaOptions, "sender" | "greeting">> & {
+  sender: string;
+  greeting: string;
+};
+
+export function resolveNenga(
+  card: Pick<CustomCard, "nenga">,
+  opts: { login?: string; now?: Date } = {},
+): ResolvedNenga {
+  const o = card.nenga ?? {};
+  const year = o.year ?? nengaYear(opts.now);
+  return {
+    year,
+    zodiac: o.zodiac ?? true,
+    sender: o.sender ?? `@${opts.login ?? PROFILE.login}`,
+    greeting: o.greeting ?? `HAPPY NEW YEAR ${year}`,
+    sun: o.sun ?? true,
+    plum: o.plum ?? true,
+    dust: o.dust ?? true,
+    palette: o.palette ?? "shu",
+  };
+}
+
 const NENGA_DARK =
   "--sky-1:#7a1020;--sky-2:#3d0710;--neb-1:rgba(255,196,92,.22);--neb-2:rgba(255,120,120,.14);--fg:#fff5e6;--muted:#e8c9a8;--accent:#f2c14e;--star:#ffd98a;--line:rgba(242,193,78,.45);--ring:rgba(242,193,78,.7);--chip:rgba(242,193,78,.14);--sun:#e8352b;--petal:#ffd3dc;";
 const NENGA_LIGHT =
@@ -158,18 +250,20 @@ export function renderNengaSvg(
 ): string {
   const body = nengaBodyLayout(card);
   const titleSize = nengaTitleFontSize(card.title);
-  const login = opts.login ?? PROFILE.login;
-  const year = nengaYear(opts.now);
+  const n = resolveNenga(card, opts);
+  const year = n.year;
   const hasBody = body.lines > 0;
   return renderSvgCard(
     <Card.Root className="nenga">
       <div className="nenga-frame" />
-      <div className="nenga-dust">
-        {DUST.map((s) => (
-          <span key={s.key} style={starStyle(s)} />
-        ))}
-      </div>
-      {PLUM.map((p, i) => (
+      {n.dust ? (
+        <div className="nenga-dust">
+          {DUST.map((s) => (
+            <span key={s.key} style={starStyle(s)} />
+          ))}
+        </div>
+      ) : null}
+      {(n.plum ? PLUM : []).map((p, i) => (
         <span
           key={`plum-${i}`}
           className="nenga-plum"
@@ -190,11 +284,11 @@ export function renderNengaSvg(
         </span>
       ))}
       <span className={`nenga-eyebrow ${anim.fadeIn}`} style={delay(0)}>
-        HAPPY NEW YEAR {year}
+        {n.greeting}
       </span>
       <Card.Header className="nenga-hero">
-        <div className="nenga-rays" />
-        <div className="nenga-sun" />
+        {n.sun ? <div className="nenga-rays" /> : null}
+        {n.sun ? <div className="nenga-sun" /> : null}
         <Card.Title
           level="1"
           className={`nenga-title ${anim.fadeIn}`}
@@ -219,7 +313,8 @@ export function renderNengaSvg(
       ) : null}
       <div className={`nenga-foot ${anim.fadeIn}`} style={delay(6)}>
         <span>
-          <span className="nenga-seal">{zodiacOf(year)}</span>@{login}
+          {n.zodiac ? <span className="nenga-seal">{zodiacOf(year)}</span> : null}
+          {n.sender}
         </span>
         <span>
           {year} · {reiwaLabel(year)}
@@ -229,10 +324,10 @@ export function renderNengaSvg(
     {
       width: NENGA_SIZE.width,
       height: NENGA_SIZE.height,
-      title: [`Happy New Year ${year}`, card.title, card.body.replaceAll("\n", " ")]
+      title: [n.greeting, card.title, card.body.replaceAll("\n", " "), n.sender]
         .filter((s) => s.trim() !== "")
         .join(". "),
-      ...withAppearance(css, "nenga", resolveCustomAppearance(config, card)),
+      ...nengaStyle(n.palette, resolveCustomAppearance(config, card)),
     },
   );
 }

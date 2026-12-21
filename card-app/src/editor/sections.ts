@@ -39,6 +39,8 @@ export type SectionProps = {
   card: EditorCard;
   /** 今のデータにある言語名 (除外する言語の候補、#25)。データが無ければ空。 */
   languageNames?: ReadonlyArray<string>;
+  /** ログイン中の GitHub のログイン名 (お年賀の差出人の既定に使う)。 */
+  login?: string;
   /** 選択中のカードを変える (カスタムカードの slug 変更・削除で使う、#26)。 */
   selectCard?: (card: EditorCard) => void;
 };
