@@ -329,7 +329,8 @@ export default function NengaManager({
 
       {editingCard ? (
         <NengaEditor
-          key={`${editingCard.slug}-${version}`}
+          // 保存しても作り直さない (保存中に打った文字を残す。未保存かどうかは保存後の内容と比べる)
+          key={editingCard.slug}
           saved={saved}
           original={editingCard}
           login={login}
