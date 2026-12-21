@@ -1,4 +1,5 @@
 import { renderCustomSvg } from "./designs/custom";
+import { renderNengaSvg } from "./designs/nenga";
 import { renderLanguagesSvg } from "./designs/languages";
 import { renderProfileSvg } from "./designs/profile";
 import { renderSampleSvg } from "./designs/sample";
@@ -52,7 +53,13 @@ export function renderAnyCard(
     return renderCardSvg(name, data, config);
   }
   const custom = config.customCards.find((c) => c.slug === name);
-  return custom ? renderCustomSvg(custom, config, { login: data?.user.login }) : null;
+  if (!custom) {
+    return null;
+  }
+  const opts = { login: data?.user.login };
+  return custom.design === "nenga"
+    ? renderNengaSvg(custom, config, opts)
+    : renderCustomSvg(custom, config, opts);
 }
 
 /** 配信しているカードの名前 (組み込み → カスタムの順)。 */

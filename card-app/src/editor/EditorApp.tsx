@@ -4,7 +4,7 @@ import { Alert, Badge, Button, Card, Tabs, ToggleGroup } from "@utakata-ui/react
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { BuiltinCard, CardConfig } from "../config/schema";
 import { BUILTIN_CARDS, LIMITS, defaultCardConfig, validateCardConfig } from "../config/schema";
-import { addCustomCard } from "./custom";
+import { CARD_TEMPLATES, addCustomCard } from "./custom";
 import type { EditorCard } from "./sections";
 import { sectionsFor } from "./sections";
 import { errorsUnder, groupErrors, isDirty, draftAfterSave } from "./state";
@@ -242,20 +242,23 @@ export default function EditorApp({
                 })}
               </ul>
               <div className="editor-add-card">
-                <Button
-                  size="sm"
-                  variant="outline"
-                  disabled={draft.customCards.length >= LIMITS.customCards}
-                  onClick={() => {
-                    const added = addCustomCard(draft);
-                    if (added) {
-                      change(added.config);
-                      setCard({ kind: "custom", slug: added.slug });
-                    }
-                  }}
-                >
-                  ＋ カードを追加
-                </Button>
+                {CARD_TEMPLATES.map((t) => (
+                  <Button
+                    key={t.id}
+                    size="sm"
+                    variant="outline"
+                    disabled={draft.customCards.length >= LIMITS.customCards}
+                    onClick={() => {
+                      const added = addCustomCard(draft, t.id);
+                      if (added) {
+                        change(added.config);
+                        setCard({ kind: "custom", slug: added.slug });
+                      }
+                    }}
+                  >
+                    {t.label}
+                  </Button>
+                ))}
                 <span className="editor-counter">
                   カスタム {draft.customCards.length}/{LIMITS.customCards}
                 </span>
