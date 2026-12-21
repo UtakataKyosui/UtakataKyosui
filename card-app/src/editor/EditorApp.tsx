@@ -2,9 +2,10 @@
 // セクションの追加は ./sections.ts の EDITOR_SECTIONS へ。
 import { Alert, Badge, Button, Card, Tabs, ToggleGroup } from "@utakata-ui/react";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import type { BuiltinCard, CardConfig } from "../config/schema";
+import type { CardConfig } from "../config/schema";
 import { BUILTIN_CARDS, LIMITS, defaultCardConfig, validateCardConfig } from "../config/schema";
-import { addCustomCard } from "./custom";
+import { BUILTIN_CARD_LABELS } from "../home/gallery";
+import { CARD_TEMPLATES, addCustomCard } from "./custom";
 import type { EditorCard } from "./sections";
 import { sectionsFor } from "./sections";
 import { errorsUnder, groupErrors, isDirty, draftAfterSave } from "./state";
@@ -15,13 +16,6 @@ export type EditorProps = {
   initialConfig: CardConfig;
   /** 今のデータにある言語名 (表示項目セクションの除外候補)。 */
   languageNames?: ReadonlyArray<string>;
-};
-
-const CARD_LABELS: Record<BuiltinCard, string> = {
-  card: "名刺",
-  stats: "統計",
-  languages: "言語",
-  streak: "ストリーク",
 };
 
 const PREVIEW_DEBOUNCE_MS = 350;
@@ -182,7 +176,7 @@ export default function EditorApp({
   const cards: Array<{ card: EditorCard; label: string; sub: string }> = [
     ...BUILTIN_CARDS.map((name) => ({
       card: { kind: "builtin", name } as EditorCard,
-      label: CARD_LABELS[name],
+      label: BUILTIN_CARD_LABELS[name],
       sub: `${name}.svg`,
     })),
     ...draft.customCards.map((c) => ({
@@ -242,20 +236,23 @@ export default function EditorApp({
                 })}
               </ul>
               <div className="editor-add-card">
-                <Button
-                  size="sm"
-                  variant="outline"
-                  disabled={draft.customCards.length >= LIMITS.customCards}
-                  onClick={() => {
-                    const added = addCustomCard(draft);
-                    if (added) {
-                      change(added.config);
-                      setCard({ kind: "custom", slug: added.slug });
-                    }
-                  }}
-                >
-                  ＋ カードを追加
-                </Button>
+                {CARD_TEMPLATES.map((t) => (
+                  <Button
+                    key={t.id}
+                    size="sm"
+                    variant="outline"
+                    disabled={draft.customCards.length >= LIMITS.customCards}
+                    onClick={() => {
+                      const added = addCustomCard(draft, t.id);
+                      if (added) {
+                        change(added.config);
+                        setCard({ kind: "custom", slug: added.slug });
+                      }
+                    }}
+                  >
+                    {t.label}
+                  </Button>
+                ))}
                 <span className="editor-counter">
                   カスタム {draft.customCards.length}/{LIMITS.customCards}
                 </span>

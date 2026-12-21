@@ -32,8 +32,14 @@ export type ProfileLink = {
   url: string | null;
 };
 
+/** カスタムカードのデザイン。"note" は既定の夜空メモ、"nenga" はお年賀 (年賀状) デザイン。 */
+export const CUSTOM_DESIGNS = ["note", "nenga"] as const;
+export type CustomDesign = (typeof CUSTOM_DESIGNS)[number];
+
 export type CustomCard = {
   slug: string;
+  /** 省略時は "note" (デザイン導入前に保存したカードもそのまま描ける)。 */
+  design?: CustomDesign;
   title: string;
   body: string;
   links: Array<ProfileLink>;
@@ -403,15 +409,18 @@ export function validateCardConfig(input: unknown): ValidationResult {
     const list = c.arr(root.customCards, "$.customCards", LIMITS.customCards) ?? [];
     list.forEach((v, i) => {
       const p = `$.customCards[${i}]`;
-      const o = c.obj(v, p, ["slug", "title", "body", "links", "appearance"]) ?? {};
+      const o = c.obj(v, p, ["slug", "design", "title", "body", "links", "appearance"]) ?? {};
       const slug = c.str(o.slug, `${p}.slug`, LIMITS.slug) ?? "";
       if (!SLUG_RE.test(slug)) {
         c.fail(`${p}.slug`, "must match [a-z0-9-] (no leading/trailing hyphen)");
       } else if ((BUILTIN_CARDS as ReadonlyArray<string>).includes(slug)) {
         c.fail(`${p}.slug`, "is reserved");
       }
+      const design =
+        o.design === undefined ? undefined : c.oneOf(o.design, `${p}.design`, CUSTOM_DESIGNS);
       customCards.push({
         slug,
+        ...(design === undefined || design === "note" ? null : { design }),
         title: c.nonEmpty(o.title, `${p}.title`, LIMITS.customTitle) ?? "",
         body:
           o.body === undefined

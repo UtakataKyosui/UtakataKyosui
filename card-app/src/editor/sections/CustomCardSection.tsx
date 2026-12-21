@@ -1,8 +1,14 @@
 // #26 自由なテキストとリンクのカード: タイトル・本文・リンク・slug (URL)・削除・README 用タグ。
-import { Alert, Button, Field, Input, Textarea } from "@utakata-ui/react";
-import { useState } from "react";
-import { LIMITS } from "../../config/schema";
-import { removeCustomCard, readmeImgTag, slugProblem, updateCustomCard } from "../custom";
+import { Alert, Button, Field, Input, RadioGroup, Textarea } from "@utakata-ui/react";
+import { useId, useState } from "react";
+import { CUSTOM_DESIGNS, LIMITS } from "../../config/schema";
+import {
+  DESIGN_LABELS,
+  removeCustomCard,
+  readmeImgTag,
+  slugProblem,
+  updateCustomCard,
+} from "../custom";
 import { FieldErrorList, LiveMessage, TextField } from "../fields";
 import { LinksEditor } from "../LinksEditor";
 import type { EditorSection, SectionProps } from "../sections";
@@ -15,6 +21,7 @@ function CustomCardEditor({ config, onChange, errors, card, selectCard }: Sectio
   const [live, setLive] = useState("");
   const [slugDraft, setSlugDraft] = useState(custom?.slug ?? "");
   const [copied, setCopied] = useState(false);
+  const designLabelId = useId();
   if (!custom) {
     return <p className="editor-hint">カードが見つかりません。</p>;
   }
@@ -64,6 +71,36 @@ function CustomCardEditor({ config, onChange, errors, card, selectCard }: Sectio
     <div className="editor-stack">
       <LiveMessage message={live} />
       <fieldset className="editor-group">
+        <legend>デザイン</legend>
+        <span className="editor-field-label" id={designLabelId}>
+          カードの見た目
+        </span>
+        <RadioGroup.Root
+          aria-labelledby={designLabelId}
+          className="editor-themes"
+          value={custom.design ?? "note"}
+          onValueChange={(v: unknown) => {
+            const d = CUSTOM_DESIGNS.find((x) => x === v);
+            if (d) {
+              // 既定 (note) は保存しない: デザイン導入前と同じ設定のままにする
+              set({ design: d === "note" ? undefined : d });
+            }
+          }}
+        >
+          {CUSTOM_DESIGNS.map((d) => (
+            <label key={d} className="editor-theme">
+              <RadioGroup.Item value={d}>
+                <RadioGroup.Indicator />
+              </RadioGroup.Item>
+              <span className="editor-theme-text">
+                <strong>{DESIGN_LABELS[d].label}</strong>
+                <span>{DESIGN_LABELS[d].description}</span>
+              </span>
+            </label>
+          ))}
+        </RadioGroup.Root>
+      </fieldset>
+      <fieldset className="editor-group">
         <legend>文言</legend>
         <TextField
           label="タイトル"
@@ -106,15 +143,17 @@ function CustomCardEditor({ config, onChange, errors, card, selectCard }: Sectio
         </Field.Root>
       </fieldset>
 
-      <LinksEditor
-        path={`${p}.links`}
-        hint="本文の下に「ラベル 表示文字列」の形で並びます。URL は控え (カードには出ません)。"
-        emptyHint="リンクは無くてもかまいません。"
-        links={custom.links}
-        errors={errors}
-        onChange={(links) => set({ links })}
-        announce={setLive}
-      />
+      {custom.design === "nenga" ? null : (
+        <LinksEditor
+          path={`${p}.links`}
+          hint="本文の下に「ラベル 表示文字列」の形で並びます。URL は控え (カードには出ません)。"
+          emptyHint="リンクは無くてもかまいません。"
+          links={custom.links}
+          errors={errors}
+          onChange={(links) => set({ links })}
+          announce={setLive}
+        />
+      )}
 
       <fieldset className="editor-group">
         <legend>README に貼る</legend>

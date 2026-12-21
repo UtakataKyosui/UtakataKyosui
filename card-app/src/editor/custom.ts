@@ -1,5 +1,6 @@
 // カスタムカード (#26) の作成・slug 変更・削除のための純粋関数 (テスト対象)。
-import type { CardConfig, CustomCard } from "../config/schema";
+import type { CardConfig, CustomCard, CustomDesign } from "../config/schema";
+import { NENGA_SIZE, nengaYear, reiwaLabel } from "../designs/nenga";
 import { BUILTIN_CARDS, LIMITS } from "../config/schema";
 
 const SLUG_RE = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
@@ -60,14 +61,62 @@ export function slugProblem(
   return null;
 }
 
+export type CardTemplate = {
+  id: "blank" | "nenga";
+  /** 追加ボタンの文言。 */
+  label: string;
+  /** 新しいカードの中身 (slug 以外)。now は年の決まるテンプレート (お年賀) 用。 */
+  make: (now: Date) => { slugHint: string; card: Omit<CustomCard, "slug"> };
+};
+
+/** カード作成のテンプレート。先頭が既定 (白紙のメモ)。 */
+export const CARD_TEMPLATES: ReadonlyArray<CardTemplate> = [
+  {
+    id: "blank",
+    label: "＋ カードを追加",
+    make: () => ({
+      slugHint: "新しいカード",
+      card: { title: "新しいカード", body: "", links: [], appearance: {} },
+    }),
+  },
+  {
+    id: "nenga",
+    label: "🎍 お年賀カードを追加",
+    make: (now) => {
+      const year = nengaYear(now);
+      return {
+        slugHint: `nenga ${year}`,
+        card: {
+          design: "nenga",
+          title: "謹賀新年",
+          body: `旧年中は大変お世話になりました。\n本年もどうぞよろしくお願いいたします。\n\n${reiwaLabel(year)} 元旦`,
+          links: [],
+          appearance: {},
+        },
+      };
+    },
+  },
+];
+
+/** デザインの表示名 (編集画面)。 */
+export const DESIGN_LABELS: Record<CustomDesign, { label: string; description: string }> = {
+  note: { label: "メモ", description: "夜空の星とメモ。いつでも使える既定のデザイン" },
+  nenga: { label: "お年賀", description: "朱色と金、朝日と梅。年賀状向けのデザイン" },
+};
+
 /** カードを 1 枚足した設定と、その slug。上限に達していれば null。 */
-export function addCustomCard(config: CardConfig): { config: CardConfig; slug: string } | null {
+export function addCustomCard(
+  config: CardConfig,
+  templateId: CardTemplate["id"] = "blank",
+  now: Date = new Date(),
+): { config: CardConfig; slug: string } | null {
   if (config.customCards.length >= LIMITS.customCards) {
     return null;
   }
-  const title = "新しいカード";
-  const slug = uniqueSlug(config.customCards, title);
-  const card: CustomCard = { slug, title, body: "", links: [], appearance: {} };
+  const template = CARD_TEMPLATES.find((t) => t.id === templateId) ?? CARD_TEMPLATES[0];
+  const { slugHint, card: body } = template.make(now);
+  const slug = uniqueSlug(config.customCards, slugHint);
+  const card: CustomCard = { slug, ...body };
   return { config: { ...config, customCards: [...config.customCards, card] }, slug };
 }
 
@@ -87,7 +136,10 @@ export function removeCustomCard(config: CardConfig, index: number): CardConfig 
 }
 
 /** README に貼る <img> タグ。alt の文字は HTML 用にエスケープする。 */
-export function readmeImgTag(origin: string, card: Pick<CustomCard, "slug" | "title">): string {
+export function readmeImgTag(
+  origin: string,
+  card: Pick<CustomCard, "slug" | "title" | "design">,
+): string {
   const alt = card.title.replaceAll(/[&<>"]/g, (ch) => `&#${ch.charCodeAt(0)};`);
-  return `<img src="${origin}/cards/${card.slug}.svg" width="495" alt="${alt}" />`;
+  return `<img src="${origin}/cards/${card.slug}.svg" width="${card.design === "nenga" ? NENGA_SIZE.width : 495}" alt="${alt}" />`;
 }
