@@ -36,6 +36,23 @@ export function buildStyle(extra = ""): string {
 }
 
 /**
+ * WebKit (iOS / macOS の Safari) 向けの縮小の補正。
+ *
+ * WebKit は foreignObject の中のレイヤー (position や animation のある要素) に SVG の拡大縮小を
+ * 適用しないので、`<img>` が原寸と違う幅で表示されると中身だけ原寸で描かれ、右と下が切れる。
+ * `<img>` の中では 100vw が表示幅になるため、その比率を自分で掛けて合わせる。
+ *
+ * - `@supports`: `-webkit-hyphens` を持つ WebKit だけに絞る (Chrome と Firefox は正しく縮小する)。
+ * - 縦横比: SVG を直接開いたときは 100vw が窓の幅になるので、画像として表示されたときだけに絞る。
+ * - `tan(atan2(100vw, …))` は WebKit で誤った値になるので使わない。長さ同士の割り算が使えない
+ *   Safari (18.2 より前) では宣言ごと無視され、補正なしの表示になる。
+ */
+export function webkitScaleCss(width: number, height: number): string {
+  const ratio = (percent: number) => `${width * percent}/${height * 100}`;
+  return `@supports (-webkit-hyphens:none){@media (min-aspect-ratio:${ratio(97)}) and (max-aspect-ratio:${ratio(103)}){${ROOT}{transform:scale(calc(100vw / ${width}px));transform-origin:0 0}}}`;
+}
+
+/**
  * React ノード（Utakata-UI コンポーネント）を自己完結した SVG 文字列にする。
  * 外部リソース・スクリプトは含めない（camo / <img> では読み込まれないため）。
  */
@@ -47,7 +64,9 @@ export function renderSvgCard(node: ReactNode, opts: SvgCardOptions): string {
     </div>,
   );
   const t = escapeXml(title);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${t}"><title>${t}</title><style>${cdata(scaleAnimationTimes(buildStyle(opts.css), opts.speed ?? 1))}</style><foreignObject x="0" y="0" width="${width}" height="${height}">${html}</foreignObject></svg>`;
+  const css = scaleAnimationTimes(buildStyle(opts.css), opts.speed ?? 1);
+  const style = cdata(`${css}\n${webkitScaleCss(width, height)}`);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${t}"><title>${t}</title><style>${style}</style><foreignObject x="0" y="0" width="${width}" height="${height}">${html}</foreignObject></svg>`;
 }
 
 /**

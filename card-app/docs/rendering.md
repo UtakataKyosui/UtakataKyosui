@@ -21,6 +21,7 @@ README の `<img>`（GitHub の camo 経由）で表示する SVG を、Utakata-
 - スクリプト・ホバー等の操作は効かない。Base UI に依存する対話的コンポーネントは使わない（静的な Card / Badge / Separator 等）。
 - Lism のプロップ（`p="20"` などのユーティリティクラス）は Lism CSS を埋め込んでいないので効かない。`className` + カード側の `css` か `style` を使う。
 - `prefers-color-scheme` は GitHub のテーマではなく閲覧者の OS / ブラウザ設定に従う。
+- Safari (WebKit) は foreignObject の中のレイヤーに SVG の縮小を適用しない。スマホの README のように原寸より狭く表示されると右と下が切れるため、`webkitScaleCss` で WebKit だけに縮小を掛けている（Safari 18.2 以降）。`.svg-root` に別の `transform` を付けない。
 
 ## CSS の構成（`src/render/svg.tsx` の `buildStyle`）
 

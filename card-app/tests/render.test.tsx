@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vite-plus/test";
 import { renderSampleSvg } from "../src/designs/sample";
-import { buildStyle, escapeXml, renderSvgCard } from "../src/render/svg";
+import { buildStyle, escapeXml, renderSvgCard, webkitScaleCss } from "../src/render/svg";
 import { darkColors, lightColors } from "../src/render/tokens";
 import { utakataComponentCss } from "../src/render/utakata-css.generated";
 import {
@@ -66,6 +66,16 @@ describe("renderSvgCard", () => {
       '<foreignObject x="0" y="0" width="495" height="195"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-root">',
     );
     expect(svg).toContain('class="ui-card sample"');
+  });
+  // iOS Safari で縮小表示すると右と下が切れる不具合の補正。
+  it("scales the content to the displayed width on WebKit only", () => {
+    const css = webkitScaleCss(495, 195);
+    expect(css).toMatch(/^@supports \(-webkit-hyphens:none\)\{@media \(min-aspect-ratio:/);
+    expect(css).toContain("transform:scale(calc(100vw / 495px))");
+    expect(renderSampleSvg("stats")).toContain(`${css}]]></style>`);
+    expect(renderSvgCard(<p>x</p>, { width: 360, height: 532, title: "n", speed: 1.6 })).toContain(
+      webkitScaleCss(360, 532),
+    );
   });
 });
 
