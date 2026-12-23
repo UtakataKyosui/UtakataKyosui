@@ -32,9 +32,11 @@ export type ProfileLink = {
   url: string | null;
 };
 
-/** カスタムカードのデザイン。"note" は既定の夜空メモ、"nenga" はお年賀 (年賀状) デザイン。 */
-export const CUSTOM_DESIGNS = ["note", "nenga"] as const;
+/** カスタムカードのデザイン。"note" は既定の夜空メモ、"nenga" はお年賀、"xmas" はクリスマス。 */
+export const CUSTOM_DESIGNS = ["note", "nenga", "xmas"] as const;
 export type CustomDesign = (typeof CUSTOM_DESIGNS)[number];
+/** 縦長のはがき型のデザイン (リンクを出さず、専用の管理画面がある)。 */
+export type PostcardDesign = Exclude<CustomDesign, "note">;
 
 /** お年賀デザインの地の色。shu = 朱 (既定)、kon = 紺、shiro = 白。 */
 export const NENGA_PALETTES = ["shu", "kon", "shiro"] as const;
@@ -56,12 +58,33 @@ export type NengaOptions = {
   palette?: NengaPalette;
 };
 
+/** クリスマスカードの地の色。green = 緑 (既定)、red = 赤、night = 夜空。 */
+export const XMAS_PALETTES = ["green", "red", "night"] as const;
+export type XmasPalette = (typeof XMAS_PALETTES)[number];
+
+/** クリスマスカードの場面。tree = ツリー (既定)、gift = プレゼント、village = 雪の村。 */
+export const XMAS_SCENES = ["tree", "gift", "village"] as const;
+export type XmasScene = (typeof XMAS_SCENES)[number];
+
+/** クリスマスカードだけの設定。省略した項目は既定 (年は自動・ツリー・雪あり・緑)。 */
+export type XmasOptions = {
+  /** 省略時は表示した日の年 (1 月は前の年)。 */
+  year?: number;
+  /** 差出人の名前。省略時は @GitHub のログイン名。 */
+  sender?: string;
+  scene?: XmasScene;
+  snow?: boolean;
+  palette?: XmasPalette;
+};
+
 export type CustomCard = {
   slug: string;
   /** 省略時は "note" (デザイン導入前に保存したカードもそのまま描ける)。 */
   design?: CustomDesign;
   /** お年賀デザインの設定 (design が "nenga" のときだけ使う)。 */
   nenga?: NengaOptions;
+  /** クリスマスカードの設定 (design が "xmas" のときだけ使う)。 */
+  xmas?: XmasOptions;
   title: string;
   body: string;
   links: Array<ProfileLink>;
@@ -113,6 +136,9 @@ export const LIMITS = {
   // 令和 (2019 年〜) で表記するので、それより前の年は受け付けない
   nengaYearMin: 2019,
   nengaYearMax: 2100,
+  xmasSender: 40,
+  xmasYearMin: 2000,
+  xmasYearMax: 2100,
 } as const;
 
 export const DEFAULT_APPEARANCE: Appearance = {
@@ -374,6 +400,58 @@ function nengaOptions(c: Checker, v: unknown, path: string): { nenga?: NengaOpti
   return Object.keys(out).length > 0 ? { nenga: out } : {};
 }
 
+const XMAS_KEYS = ["year", "sender", "scene", "snow", "palette"] as const;
+
+/** クリスマスカードの設定。指定のない項目は入れない (空なら xmas 自体を省く)。 */
+function xmasOptions(c: Checker, v: unknown, path: string): { xmas?: XmasOptions } {
+  const o = c.obj(v, path, XMAS_KEYS);
+  if (!o) {
+    return {};
+  }
+  const out: XmasOptions = {};
+  if (o.year !== undefined) {
+    const y = o.year;
+    if (
+      typeof y === "number" &&
+      Number.isInteger(y) &&
+      y >= LIMITS.xmasYearMin &&
+      y <= LIMITS.xmasYearMax
+    ) {
+      out.year = y;
+    } else {
+      c.fail(
+        `${path}.year`,
+        `must be an integer from ${LIMITS.xmasYearMin} to ${LIMITS.xmasYearMax}`,
+      );
+    }
+  }
+  if (o.sender !== undefined) {
+    const s = c.nonEmpty(o.sender, `${path}.sender`, LIMITS.xmasSender);
+    if (s !== undefined) {
+      out.sender = s;
+    }
+  }
+  if (o.scene !== undefined) {
+    const s = c.oneOf(o.scene, `${path}.scene`, XMAS_SCENES);
+    if (s !== undefined) {
+      out.scene = s;
+    }
+  }
+  if (o.snow !== undefined) {
+    const b = c.bool(o.snow, `${path}.snow`);
+    if (b !== undefined) {
+      out.snow = b;
+    }
+  }
+  if (o.palette !== undefined) {
+    const pal = c.oneOf(o.palette, `${path}.palette`, XMAS_PALETTES);
+    if (pal !== undefined) {
+      out.palette = pal;
+    }
+  }
+  return Object.keys(out).length > 0 ? { xmas: out } : {};
+}
+
 function unique(c: Checker, values: Array<string>, path: string, ci = false): void {
   const seen = new Set<string>();
   for (const v of values) {
@@ -500,7 +578,8 @@ export function validateCardConfig(input: unknown): ValidationResult {
     list.forEach((v, i) => {
       const p = `$.customCards[${i}]`;
       const o =
-        c.obj(v, p, ["slug", "design", "nenga", "title", "body", "links", "appearance"]) ?? {};
+        c.obj(v, p, ["slug", "design", "nenga", "xmas", "title", "body", "links", "appearance"]) ??
+        {};
       const slug = c.str(o.slug, `${p}.slug`, LIMITS.slug) ?? "";
       if (!SLUG_RE.test(slug)) {
         c.fail(`${p}.slug`, "must match [a-z0-9-] (no leading/trailing hyphen)");
@@ -513,6 +592,7 @@ export function validateCardConfig(input: unknown): ValidationResult {
         slug,
         ...(design === undefined || design === "note" ? null : { design }),
         ...(o.nenga === undefined ? null : nengaOptions(c, o.nenga, `${p}.nenga`)),
+        ...(o.xmas === undefined ? null : xmasOptions(c, o.xmas, `${p}.xmas`)),
         title: c.nonEmpty(o.title, `${p}.title`, LIMITS.customTitle) ?? "",
         body:
           o.body === undefined

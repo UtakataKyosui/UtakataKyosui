@@ -1,6 +1,7 @@
 // カスタムカード (#26) の作成・slug 変更・削除のための純粋関数 (テスト対象)。
 import type { CardConfig, CustomCard, CustomDesign } from "../config/schema";
 import { NENGA_SIZE, nengaYear, reiwaLabel } from "../designs/nenga";
+import { XMAS_SIZE, xmasYear } from "../designs/xmas";
 import { BUILTIN_CARDS, LIMITS } from "../config/schema";
 
 const SLUG_RE = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
@@ -62,10 +63,10 @@ export function slugProblem(
 }
 
 export type CardTemplate = {
-  id: "blank" | "nenga";
+  id: "blank" | "nenga" | "xmas";
   /** 追加ボタンの文言。 */
   label: string;
-  /** 新しいカードの中身 (slug 以外)。now は年の決まるテンプレート (お年賀) 用。 */
+  /** 新しいカードの中身 (slug 以外)。now は年の決まるテンプレート (お年賀・クリスマス) 用。 */
   make: (now: Date) => { slugHint: string; card: Omit<CustomCard, "slug"> };
 };
 
@@ -78,6 +79,23 @@ export const CARD_TEMPLATES: ReadonlyArray<CardTemplate> = [
       slugHint: "新しいカード",
       card: { title: "新しいカード", body: "", links: [], appearance: {} },
     }),
+  },
+  {
+    id: "xmas",
+    label: "🎄 クリスマスカードを追加",
+    make: (now) => {
+      const year = xmasYear(now);
+      return {
+        slugHint: `xmas ${year}`,
+        card: {
+          design: "xmas",
+          title: "Merry Christmas",
+          body: "あたたかいクリスマスをお過ごしください。\n今年も一年ありがとうございました。",
+          links: [],
+          appearance: {},
+        },
+      };
+    },
   },
   {
     id: "nenga",
@@ -102,7 +120,19 @@ export const CARD_TEMPLATES: ReadonlyArray<CardTemplate> = [
 export const DESIGN_LABELS: Record<CustomDesign, { label: string; description: string }> = {
   note: { label: "メモ", description: "夜空の星とメモ。いつでも使える既定のデザイン" },
   nenga: { label: "お年賀", description: "朱色と金、朝日と梅。年賀状向けのデザイン" },
+  xmas: {
+    label: "クリスマス",
+    description: "ツリー・プレゼント・雪の村から場面を選べる",
+  },
 };
+
+/** README に貼るときの幅 (px)。 */
+export function customCardWidth(design: CustomDesign | undefined): number {
+  if (design === "nenga") {
+    return NENGA_SIZE.width;
+  }
+  return design === "xmas" ? XMAS_SIZE.width : 495;
+}
 
 /** カードを 1 枚足した設定と、その slug。上限に達していれば null。 */
 export function addCustomCard(
@@ -141,5 +171,5 @@ export function readmeImgTag(
   card: Pick<CustomCard, "slug" | "title" | "design">,
 ): string {
   const alt = card.title.replaceAll(/[&<>"]/g, (ch) => `&#${ch.charCodeAt(0)};`);
-  return `<img src="${origin}/cards/${card.slug}.svg" width="${card.design === "nenga" ? NENGA_SIZE.width : 495}" alt="${alt}" />`;
+  return `<img src="${origin}/cards/${card.slug}.svg" width="${customCardWidth(card.design)}" alt="${alt}" />`;
 }

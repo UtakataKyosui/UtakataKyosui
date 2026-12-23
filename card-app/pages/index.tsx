@@ -57,6 +57,9 @@ export default function HomePage({ items, origin }: Props) {
           <p>GitHub の README に貼れる SVG カードの一覧です。</p>
         </div>
         <div className="home-header-actions">
+          <a className="home-link" href="/xmas">
+            クリスマスカードを管理
+          </a>
           <a className="home-link" href="/nenga">
             年賀状を管理
           </a>

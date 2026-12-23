@@ -88,3 +88,10 @@ body {
   color: var(--ui-color-primary, #0969da);
   font-weight: 600;
 }
+.home-header,
+.home-header-actions {
+  flex-wrap: wrap;
+}
+.home-header-actions > * {
+  white-space: nowrap;
+}

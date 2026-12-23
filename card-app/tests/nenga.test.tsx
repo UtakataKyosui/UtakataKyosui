@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
+import type { NengaOptions } from "../src/config/schema";
 import { defaultCardConfig, validateCardConfig } from "../src/config/schema";
 import { renderAnyCard } from "../src/cards";
 import { nengaYear, reiwaLabel, renderNengaSvg, zodiacOf } from "../src/designs/nenga";
@@ -37,7 +38,7 @@ describe("nenga (New Year) design", () => {
   it("validates the design field", () => {
     const bad = validateCardConfig({
       version: 1,
-      customCards: [{ slug: "a", title: "t", design: "xmas" }],
+      customCards: [{ slug: "a", title: "t", design: "halloween" }],
     });
     expect(bad.ok).toBe(false);
     const note = validateCardConfig({
@@ -147,7 +148,8 @@ describe("nenga options", () => {
   });
 
   it("patches options and drops defaults", async () => {
-    const { patchNenga } = await import("../src/editor/NengaFields");
+    const { patchOptions } = await import("../src/editor/PostcardFields");
+    const patchNenga = patchOptions<NengaOptions>;
     expect(patchNenga(undefined, { sun: false })).toEqual({ sun: false });
     expect(patchNenga({ sun: false }, { sun: undefined })).toBeUndefined();
     expect(patchNenga({ year: 2030 }, { palette: "shiro" })).toEqual({

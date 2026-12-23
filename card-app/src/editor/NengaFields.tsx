@@ -1,24 +1,12 @@
 // お年賀デザインだけの設定 (年・干支・差出人・上の英文・飾り・地の色) の編集欄。
-import { Field, Input, RadioGroup, Switch } from "@utakata-ui/react";
-import { useId } from "react";
+import { Field, Input } from "@utakata-ui/react";
 import type { CustomCard, NengaOptions } from "../config/schema";
 import { LIMITS, NENGA_PALETTES } from "../config/schema";
 import { NENGA_PALETTE_PRESETS, nengaYear, reiwaLabel, zodiacOf } from "../designs/nenga";
 import { FieldErrorList, TextField } from "./fields";
+import { PaletteField, SwitchField, patchOptions } from "./PostcardFields";
 import type { FieldErrors } from "./state";
 import { errorsAt } from "./state";
-
-/** 項目を変えた設定。undefined にした項目は消す (既定に戻す)。空になれば nenga ごと消す。 */
-export function patchNenga(
-  current: NengaOptions | undefined,
-  patch: NengaOptions,
-): NengaOptions | undefined {
-  const merged: NengaOptions = { ...current, ...patch };
-  const next = Object.fromEntries(
-    Object.entries(merged).filter(([, v]) => v !== undefined),
-  ) satisfies Partial<NengaOptions>;
-  return Object.keys(next).length > 0 ? next : undefined;
-}
 
 const DECORATIONS = [
   { key: "sun", label: "朝日を出す" },
@@ -40,11 +28,10 @@ export function NengaFields({
   onChange: (nenga: NengaOptions | undefined) => void;
 }) {
   const n = card.nenga ?? {};
-  const set = (patch: NengaOptions) => onChange(patchNenga(card.nenga, patch));
+  const set = (patch: NengaOptions) => onChange(patchOptions(card.nenga, patch));
   const autoYear = nengaYear();
   const year = n.year ?? autoYear;
   const yearErrors = errorsAt(errors, `${path}.year`);
-  const paletteLabelId = useId();
 
   return (
     <fieldset className="editor-group">
@@ -70,17 +57,11 @@ export function NengaFields({
         <FieldErrorList errors={yearErrors} />
       </Field.Root>
 
-      <Field.Root className="editor-switch-field">
-        <Field.Label className="editor-switch-label">
-          <Switch.Root
-            checked={n.zodiac ?? true}
-            onCheckedChange={(on) => set({ zodiac: on ? undefined : false })}
-          >
-            <Switch.Thumb />
-          </Switch.Root>
-          干支 ({zodiacOf(year)}) の判子を出す
-        </Field.Label>
-      </Field.Root>
+      <SwitchField
+        label={`干支 (${zodiacOf(year)}) の判子を出す`}
+        checked={n.zodiac ?? true}
+        onChange={(on) => set({ zodiac: on ? undefined : false })}
+      />
 
       <TextField
         label="差出人の名前"
@@ -102,55 +83,21 @@ export function NengaFields({
       />
 
       {DECORATIONS.map((d) => (
-        <Field.Root key={d.key} className="editor-switch-field">
-          <Field.Label className="editor-switch-label">
-            <Switch.Root
-              checked={n[d.key] ?? true}
-              onCheckedChange={(on) => set({ [d.key]: on ? undefined : false })}
-            >
-              <Switch.Thumb />
-            </Switch.Root>
-            {d.label}
-          </Field.Label>
-        </Field.Root>
+        <SwitchField
+          key={d.key}
+          label={d.label}
+          checked={n[d.key] ?? true}
+          onChange={(on) => set({ [d.key]: on ? undefined : false })}
+        />
       ))}
 
-      <div className="editor-field">
-        <span className="editor-field-label" id={paletteLabelId}>
-          地の色
-        </span>
-        <RadioGroup.Root
-          aria-labelledby={paletteLabelId}
-          className="editor-themes"
-          value={n.palette ?? "shu"}
-          onValueChange={(v: unknown) => {
-            const pal = NENGA_PALETTES.find((x) => x === v);
-            if (pal) {
-              set({ palette: pal === "shu" ? undefined : pal });
-            }
-          }}
-        >
-          {NENGA_PALETTES.map((pal) => {
-            const p = NENGA_PALETTE_PRESETS[pal];
-            return (
-              <label key={pal} className="editor-theme">
-                <RadioGroup.Item value={pal}>
-                  <RadioGroup.Indicator />
-                </RadioGroup.Item>
-                <span className="editor-theme-swatches" aria-hidden="true">
-                  {p.swatch.map((c) => (
-                    <span key={c} className="editor-nenga-swatch" style={{ background: c }} />
-                  ))}
-                </span>
-                <span className="editor-theme-text">
-                  <strong>{p.label}</strong>
-                </span>
-              </label>
-            );
-          })}
-        </RadioGroup.Root>
-        <FieldErrorList errors={errorsAt(errors, `${path}.palette`)} />
-      </div>
+      <PaletteField
+        palettes={NENGA_PALETTES}
+        presets={NENGA_PALETTE_PRESETS}
+        value={n.palette ?? "shu"}
+        errors={errorsAt(errors, `${path}.palette`)}
+        onChange={(pal) => set({ palette: pal === "shu" ? undefined : pal })}
+      />
     </fieldset>
   );
 }
