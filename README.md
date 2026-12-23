@@ -15,6 +15,10 @@
 
   <a href="https://portfolio.utakata.workers.dev/"><img src="https://card-app.utakata.workers.dev/cards/card.svg" width="495" alt="UtakataKyosui business card" /></a>
 
+  <br/><br/>
+
+  <img src="https://card-app.utakata.workers.dev/cards/xmas-2026.svg" width="360" alt="Merry Christmas" />
+
 </div>
 
 <p align="center"><img src="./assets/wave.svg" width="100%" alt="" /></p>
