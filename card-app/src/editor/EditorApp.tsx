@@ -200,6 +200,7 @@ export default function EditorApp({
           )}
         </div>
         <div className="editor-header-actions">
+          <a href="/xmas">クリスマスカードを管理</a>
           <a href="/nenga">年賀状を管理</a>
           <span className="editor-login">@{login}</span>
           <form method="post" action="/auth/logout">

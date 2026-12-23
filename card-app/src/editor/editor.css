@@ -416,10 +416,23 @@ body {
   word-break: break-all;
   user-select: all;
 }
-.editor-nenga-swatch {
+.editor-postcard-swatch {
   display: inline-block;
   width: 14px;
   height: 14px;
   border-radius: 50%;
   border: 1px solid rgba(127, 127, 127, 0.4);
+}
+.editor-header,
+.editor-header-actions {
+  flex-wrap: wrap;
+}
+.editor-header-actions > * {
+  white-space: nowrap;
+}
+.editor-add-card {
+  flex-wrap: wrap;
+}
+.editor-add-card > * {
+  white-space: nowrap;
 }

@@ -12,6 +12,7 @@ import {
 import { FieldErrorList, LiveMessage, TextField } from "../fields";
 import { LinksEditor } from "../LinksEditor";
 import { NengaFields } from "../NengaFields";
+import { XmasFields } from "../XmasFields";
 import type { EditorSection, SectionProps } from "../sections";
 import { charCount, errorsAt } from "../state";
 
@@ -154,7 +155,17 @@ function CustomCardEditor({ config, onChange, errors, card, selectCard, login }:
         />
       ) : null}
 
-      {custom.design === "nenga" ? null : (
+      {custom.design === "xmas" ? (
+        <XmasFields
+          card={custom}
+          path={`${p}.xmas`}
+          errors={errors}
+          login={login ?? ""}
+          onChange={(xmas) => set({ xmas })}
+        />
+      ) : null}
+
+      {(custom.design ?? "note") === "note" ? (
         <LinksEditor
           path={`${p}.links`}
           hint="本文の下に「ラベル 表示文字列」の形で並びます。URL は控え (カードには出ません)。"
@@ -164,7 +175,7 @@ function CustomCardEditor({ config, onChange, errors, card, selectCard, login }:
           onChange={(links) => set({ links })}
           announce={setLive}
         />
-      )}
+      ) : null}
 
       <fieldset className="editor-group">
         <legend>README に貼る</legend>

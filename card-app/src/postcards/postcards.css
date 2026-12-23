@@ -1,20 +1,20 @@
-/* /nenga (年賀状の管理画面)。共通の土台は editor.css。 */
-.nenga-manager {
+/* /nenga と /xmas (はがき型カードの管理画面)。共通の土台は editor.css。 */
+.postcard-manager {
   display: grid;
   gap: 16px;
 }
-.nenga-manager .editor-header-actions {
+.postcard-manager .editor-header-actions {
   display: flex;
   align-items: center;
   gap: 16px;
 }
-.nenga-toolbar {
+.postcard-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
 }
-.nenga-list {
+.postcard-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
   gap: 16px;
@@ -22,52 +22,60 @@
   padding: 0;
   list-style: none;
 }
-.nenga-item {
+.postcard-item {
   display: flex;
   gap: 16px;
   padding: 16px;
 }
-.nenga-thumb {
+.postcard-thumb {
   flex: none;
   border-radius: 8px;
 }
-.nenga-item-body {
+.postcard-item-body {
   display: grid;
   align-content: start;
   gap: 8px;
   min-width: 0;
 }
-.nenga-item-body .editor-code {
+.postcard-item-body .editor-code {
   overflow-wrap: anywhere;
 }
-.nenga-item-actions,
-.nenga-edit-actions {
+.postcard-item-actions,
+.postcard-edit-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
-.nenga-edit {
+.postcard-edit {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 24px;
   align-items: start;
 }
-.nenga-edit-preview {
+.postcard-edit-preview {
   position: sticky;
   top: 16px;
   display: grid;
   gap: 8px;
 }
-.nenga-thumb-empty {
+.postcard-thumb-empty {
   aspect-ratio: 360 / 532;
   border-radius: 8px;
   background: rgba(127, 127, 127, 0.15);
 }
 @media (max-width: 820px) {
-  .nenga-edit {
+  .postcard-edit {
     grid-template-columns: 1fr;
   }
-  .nenga-edit-preview {
+  .postcard-edit-preview {
     position: static;
   }
+}
+.postcard-manager .editor-header,
+.postcard-manager .editor-header-actions {
+  flex-wrap: wrap;
+}
+.postcard-manager .editor-title > *,
+.postcard-manager .editor-header-actions > * {
+  white-space: nowrap;
 }
