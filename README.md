@@ -18,6 +18,7 @@
   <br/><br/>
 
   <img src="https://card-app.utakata.workers.dev/cards/xmas-2026.svg" width="360" alt="Merry Christmas" />
+  <img src="https://card-app.utakata.workers.dev/cards/nenga-2027.svg" width="360" alt="Happy New Year 2027" />
 
 </div>
 
