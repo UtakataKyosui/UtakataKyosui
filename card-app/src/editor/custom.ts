@@ -90,7 +90,7 @@ export const CARD_TEMPLATES: ReadonlyArray<CardTemplate> = [
         card: {
           design: "xmas",
           title: "Merry Christmas",
-          body: "あたたかく、楽しいクリスマスを\nお過ごしください。\n\n今年も一年ありがとうございました。",
+          body: "あたたかいクリスマスをお過ごしください。\n今年も一年ありがとうございました。",
           links: [],
           appearance: {},
         },
@@ -122,7 +122,7 @@ export const DESIGN_LABELS: Record<CustomDesign, { label: string; description: s
   nenga: { label: "お年賀", description: "朱色と金、朝日と梅。年賀状向けのデザイン" },
   xmas: {
     label: "クリスマス",
-    description: "ツリーと電飾、降る雪。クリスマスカード向けのデザイン",
+    description: "ツリー・プレゼント・雪の村から場面を選べる",
   },
 };
 

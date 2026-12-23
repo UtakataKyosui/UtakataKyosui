@@ -41,9 +41,9 @@ describe("Christmas card", () => {
     const svg = renderXmasSvg(card, c, { now: NOW, login: "someone" });
     expect(svg).toContain(`width="${XMAS_SIZE.width}" height="${XMAS_SIZE.height}"`);
     expect(XMAS_SIZE.height).toBeGreaterThan(XMAS_SIZE.width);
-    expect(svg).toContain("DECEMBER 25, 2026");
+    expect(svg).toContain("2026年12月25日");
     expect(svg).toContain("@someone");
-    expect(svg).toContain('class="xmas-tree"');
+    expect(svg).toContain('class="xmas-snow"');
     expect(svg).not.toContain("zenn.dev/x");
     expect(renderAnyCard("xmas-2026", null, c)).toContain("Merry Christmas");
     expect(readmeImgTag("https://x.dev", card)).toContain('width="360"');
@@ -56,23 +56,27 @@ describe("Christmas card", () => {
     c.customCards[0].xmas = {
       year: 2030,
       sender: "泡沫京水",
-      greeting: "",
-      tree: false,
-      lights: false,
+      scene: "gift",
       snow: false,
       palette: "night",
     };
     expect(validateCardConfig(c)).toMatchObject({ ok: true, value: c });
     const svg = renderXmasSvg(c.customCards[0], c, { now: NOW });
     expect(svg).toContain("泡沫京水");
-    expect(svg).toContain("<span>2030</span>");
-    expect(svg).not.toContain("DECEMBER 25");
-    expect(svg).not.toMatch(/class="xmas-(tree|lights|snow)"/);
-    expect(svg.lastIndexOf("--sky-1:#182a55")).toBeGreaterThan(svg.lastIndexOf("--sky-1:#111111"));
+    expect(svg).toContain("2030年12月25日");
+    expect(svg).toContain('class="xmas-pop"');
+    expect(svg).not.toContain('class="xmas-snow"');
+    expect(svg.lastIndexOf("--sky-1:#111d42")).toBeGreaterThan(svg.lastIndexOf("--sky-1:#111111"));
   });
 
   it("rejects bad options and drops an empty object", () => {
-    for (const bad of [{ year: 1999 }, { palette: "pink" }, { snow: 1 }, { x: 1 }]) {
+    for (const bad of [
+      { year: 1999 },
+      { palette: "pink" },
+      { scene: "beach" },
+      { snow: 1 },
+      { x: 1 },
+    ]) {
       expect(check(bad).ok).toBe(false);
     }
     const empty = check({});

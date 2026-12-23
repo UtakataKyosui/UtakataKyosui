@@ -1,18 +1,13 @@
-// クリスマスカードだけの設定 (年・差出人・上の英文・飾り・地の色) の編集欄。
-import { Field, Input } from "@utakata-ui/react";
+// クリスマスカードだけの設定 (場面・雪・地の色・年・差出人) の編集欄。
+import { Field, Input, RadioGroup } from "@utakata-ui/react";
+import { useId } from "react";
 import type { CustomCard, XmasOptions } from "../config/schema";
-import { LIMITS, XMAS_PALETTES } from "../config/schema";
-import { XMAS_PALETTE_PRESETS, xmasGreeting, xmasYear } from "../designs/xmas";
+import { LIMITS, XMAS_PALETTES, XMAS_SCENES } from "../config/schema";
+import { XMAS_PALETTE_PRESETS, XMAS_SCENE_LABELS, xmasYear } from "../designs/xmas";
 import { FieldErrorList, TextField } from "./fields";
 import { PaletteField, SwitchField, patchOptions } from "./PostcardFields";
 import type { FieldErrors } from "./state";
 import { errorsAt } from "./state";
-
-const DECORATIONS = [
-  { key: "tree", label: "ツリーを出す" },
-  { key: "lights", label: "電飾を出す" },
-  { key: "snow", label: "雪を降らせる" },
-] as const;
 
 export function XmasFields({
   card,
@@ -30,7 +25,7 @@ export function XmasFields({
   const x = card.xmas ?? {};
   const set = (patch: XmasOptions) => onChange(patchOptions(card.xmas, patch));
   const autoYear = xmasYear();
-  const defaultGreeting = xmasGreeting(x.year ?? autoYear);
+  const sceneLabelId = useId();
   const yearErrors = errorsAt(errors, `${path}.year`);
 
   return (
@@ -63,22 +58,40 @@ export function XmasFields({
         description="フッターの左に出ます。空なら GitHub のログイン名です。"
         onChange={(v) => set({ sender: v.trim() === "" ? undefined : v })}
       />
-      <TextField
-        label="上の英文"
-        value={x.greeting ?? defaultGreeting}
-        max={LIMITS.xmasGreeting}
-        errors={errorsAt(errors, `${path}.greeting`)}
-        description="空にすると出しません。"
-        onChange={(v) => set({ greeting: v === defaultGreeting ? undefined : v })}
+      <div className="editor-field">
+        <span className="editor-field-label" id={sceneLabelId}>
+          場面
+        </span>
+        <RadioGroup.Root
+          aria-labelledby={sceneLabelId}
+          className="editor-themes"
+          value={x.scene ?? "tree"}
+          onValueChange={(v: unknown) => {
+            const scene = XMAS_SCENES.find((s) => s === v);
+            if (scene) {
+              set({ scene: scene === "tree" ? undefined : scene });
+            }
+          }}
+        >
+          {XMAS_SCENES.map((scene) => (
+            <label key={scene} className="editor-theme">
+              <RadioGroup.Item value={scene}>
+                <RadioGroup.Indicator />
+              </RadioGroup.Item>
+              <span className="editor-theme-text">
+                <strong>{XMAS_SCENE_LABELS[scene].label}</strong>
+                <span>{XMAS_SCENE_LABELS[scene].description}</span>
+              </span>
+            </label>
+          ))}
+        </RadioGroup.Root>
+        <FieldErrorList errors={errorsAt(errors, `${path}.scene`)} />
+      </div>
+      <SwitchField
+        label="雪を降らせる"
+        checked={x.snow ?? true}
+        onChange={(on) => set({ snow: on ? undefined : false })}
       />
-      {DECORATIONS.map((d) => (
-        <SwitchField
-          key={d.key}
-          label={d.label}
-          checked={x[d.key] ?? true}
-          onChange={(on) => set({ [d.key]: on ? undefined : false })}
-        />
-      ))}
       <PaletteField
         palettes={XMAS_PALETTES}
         presets={XMAS_PALETTE_PRESETS}

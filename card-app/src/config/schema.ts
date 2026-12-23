@@ -62,16 +62,17 @@ export type NengaOptions = {
 export const XMAS_PALETTES = ["green", "red", "night"] as const;
 export type XmasPalette = (typeof XMAS_PALETTES)[number];
 
-/** クリスマスカードだけの設定。省略した項目は既定 (年は自動・飾りあり・緑)。 */
+/** クリスマスカードの場面。tree = ツリー (既定)、gift = プレゼント、village = 雪の村。 */
+export const XMAS_SCENES = ["tree", "gift", "village"] as const;
+export type XmasScene = (typeof XMAS_SCENES)[number];
+
+/** クリスマスカードだけの設定。省略した項目は既定 (年は自動・ツリー・雪あり・緑)。 */
 export type XmasOptions = {
   /** 省略時は表示した日の年 (1 月は前の年)。 */
   year?: number;
   /** 差出人の名前。省略時は @GitHub のログイン名。 */
   sender?: string;
-  /** 上の英文。省略時は "DECEMBER 25, <年>"。空文字なら出さない。 */
-  greeting?: string;
-  tree?: boolean;
-  lights?: boolean;
+  scene?: XmasScene;
   snow?: boolean;
   palette?: XmasPalette;
 };
@@ -136,7 +137,6 @@ export const LIMITS = {
   nengaYearMin: 2019,
   nengaYearMax: 2100,
   xmasSender: 40,
-  xmasGreeting: 40,
   xmasYearMin: 2000,
   xmasYearMax: 2100,
 } as const;
@@ -400,7 +400,7 @@ function nengaOptions(c: Checker, v: unknown, path: string): { nenga?: NengaOpti
   return Object.keys(out).length > 0 ? { nenga: out } : {};
 }
 
-const XMAS_KEYS = ["year", "sender", "greeting", "tree", "lights", "snow", "palette"] as const;
+const XMAS_KEYS = ["year", "sender", "scene", "snow", "palette"] as const;
 
 /** クリスマスカードの設定。指定のない項目は入れない (空なら xmas 自体を省く)。 */
 function xmasOptions(c: Checker, v: unknown, path: string): { xmas?: XmasOptions } {
@@ -431,18 +431,16 @@ function xmasOptions(c: Checker, v: unknown, path: string): { xmas?: XmasOptions
       out.sender = s;
     }
   }
-  if (o.greeting !== undefined) {
-    const s = c.str(o.greeting, `${path}.greeting`, LIMITS.xmasGreeting);
+  if (o.scene !== undefined) {
+    const s = c.oneOf(o.scene, `${path}.scene`, XMAS_SCENES);
     if (s !== undefined) {
-      out.greeting = s;
+      out.scene = s;
     }
   }
-  for (const k of ["tree", "lights", "snow"] as const) {
-    if (o[k] !== undefined) {
-      const b = c.bool(o[k], `${path}.${k}`);
-      if (b !== undefined) {
-        out[k] = b;
-      }
+  if (o.snow !== undefined) {
+    const b = c.bool(o.snow, `${path}.snow`);
+    if (b !== undefined) {
+      out.snow = b;
     }
   }
   if (o.palette !== undefined) {
