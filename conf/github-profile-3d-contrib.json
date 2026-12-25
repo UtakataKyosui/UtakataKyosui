@@ -2,12 +2,12 @@
   {
     "type": "normal",
     "fileName": "profile-utakata-blue.svg",
-    "backgroundColor": "#0d1117",
-    "foregroundColor": "#c9d1d9",
-    "strongColor": "#58a6ff",
-    "weakColor": "#8b949e",
-    "radarColor": "#58a6ff",
+    "backgroundColor": "#0a1626",
+    "foregroundColor": "#e6f1fa",
+    "strongColor": "#6cb6ff",
+    "weakColor": "#a9bccd",
+    "radarColor": "#7fe0e8",
     "growingAnimation": true,
-    "contribColors": ["#161b22", "#0b3a6e", "#1f6feb", "#58a6ff", "#9fd3ff"]
+    "contribColors": ["#11304d", "#17527f", "#2f7fc4", "#6cb6ff", "#c9ecff"]
   }
 ]

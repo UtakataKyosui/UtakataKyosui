@@ -162,7 +162,7 @@ describe("GET /api/cards", () => {
     expect(res.status).toBe(200);
     expect(res.headers.get("cache-control")).toBe("public, max-age=60, s-maxage=60");
     expect(await res.json()).toEqual({
-      cards: ["card", "stats", "languages", "streak", "recent", "a", "b"],
+      cards: ["card", "stats", "languages", "streak", "recent", "observation", "a", "b"],
     });
   });
 });

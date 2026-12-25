@@ -2,6 +2,7 @@
 // - 統計: 出す項目 (チェック) と並び順 (上へ / 下へ)。最低 1 項目
 // - 言語: 表示する数 (1〜9) と、除外する言語 (今のデータの言語から選ぶ / 名前を入力)
 // - ストリーク: 総コントリビューションの列を出すか
+// - 観測記録: ストリークと言語の設定を共有する (両方のフォームを出す)
 import { Badge, Button, Checkbox, Field, Input, Slider, Switch } from "@utakata-ui/react";
 import { useId, useState } from "react";
 import type { CardConfig, StatKey } from "../../config/schema";
@@ -304,12 +305,23 @@ function DisplayEditor(props: SectionProps) {
       return <LanguagesFields {...props} />;
     case "streak":
       return <StreakFields {...props} />;
+    case "observation":
+      return (
+        <>
+          <p className="editor-hint">
+            観測記録カードは、ストリークカードと言語カードの設定をそのまま使います。ここで変えると、その
+            2 枚も変わります。言語は 6 件までです。
+          </p>
+          <StreakFields {...props} />
+          <LanguagesFields {...props} />
+        </>
+      );
     default:
       return null;
   }
 }
 
-const DISPLAY_CARDS = new Set(["stats", "languages", "streak"]);
+const DISPLAY_CARDS = new Set(["stats", "languages", "streak", "observation"]);
 
 export const displaySection: EditorSection = {
   id: "display",
