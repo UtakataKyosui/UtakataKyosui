@@ -15,7 +15,7 @@ set -euo pipefail
 
 BASE_URL="${1:-}"
 OUT_DIR="${2:-assets/cards}"
-BUILTIN_CARDS=(card stats languages streak recent)
+BUILTIN_CARDS=(card stats languages streak recent observation)
 MIN_BYTES=200
 MAX_BYTES=$((2 * 1024 * 1024))
 

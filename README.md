@@ -79,24 +79,20 @@
 
 ほかの記事は [Zenn](https://zenn.dev/ayaextech_fill) にあります。
 
-## 📊 GitHub Stats
+## 開発の観測記録 / Observation Log
 
-<div align="center">
-  <img height="170" src="https://card-app.utakata.workers.dev/cards/stats.svg" alt="GitHub stats" />
-  <img height="170" src="https://card-app.utakata.workers.dev/cards/languages.svg" alt="Top languages" />
-</div>
+<p align="center">
+  <img src="./profile-3d-contrib/profile-utakata-blue.svg" width="100%" alt="直近 1 年の GitHub での貢献を日ごとに立体で表したグラフ" />
+</p>
 
-<div align="center">
-  <img src="./profile-3d-contrib/profile-utakata-blue.svg" width="100%" alt="3D contribution graph" />
-</div>
+直近 1 年の貢献を日ごとに表した図です。高くて明るい日ほど、貢献が多かった日です。五角形はコミットや Pull Request など種類ごとの件数、円グラフはコミットした先のリポジトリの主な言語を表します。
 
-<div align="center">
-  <img height="170" src="https://card-app.utakata.workers.dev/cards/streak.svg" alt="GitHub streak" />
-</div>
+<p align="center">
+  <img src="https://card-app.utakata.workers.dev/cards/observation.svg" width="495" alt="これまでの貢献の合計、貢献が続いた日数、公開リポジトリの言語の割合" />
+</p>
 
-<div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=UtakataKyosui&theme=tokyo-night&hide_border=true&bg_color=0d1117&color=58a6ff&line=58a6ff&point=f85149" alt="GitHub activity graph" />
-</div>
+- **継続:** 貢献が 1 件以上ある日が続いた日数（日本時間）。今日がまだ 0 件でも、昨日まで続いていれば数えます。
+- **言語の割合:** 自分の公開リポジトリにあるコードの量（バイト）の割合です。コミット数で数える上の円グラフとは値が変わります。どちらも得意さを示すものではありません。
 
 <p align="center">
   <sub>Cards built with <a href="https://github.com/UtakataKyosui/Utakata-UI">Utakata-UI</a> · <a href="./card-app">source</a></sub>

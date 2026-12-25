@@ -49,7 +49,7 @@ export function luminance(hex: string | null): number | null {
 }
 
 /** ダーク背景で沈む色は "dk"、ライト背景で飛ぶ色は "lt" の輪郭をつける。 */
-function toneClass(color: string | null): string {
+export function toneClass(color: string | null): string {
   const l = luminance(color);
   if (l === null) {
     return "";
@@ -57,7 +57,7 @@ function toneClass(color: string | null): string {
   return l < 0.06 ? " dk" : l > 0.75 ? " lt" : "";
 }
 
-function safeColor(color: string | null): string | null {
+export function safeColor(color: string | null): string | null {
   return color && /^#[0-9a-f]{3,8}$/i.test(color) ? color : null;
 }
 
@@ -160,7 +160,7 @@ const ONE_COL_CSS = `
 .pct{font-size:12.5px}
 `;
 
-function cVar(color: string | null): Record<string, string> {
+export function cVar(color: string | null): Record<string, string> {
   const c = safeColor(color);
   return c ? { "--c": c } : {};
 }

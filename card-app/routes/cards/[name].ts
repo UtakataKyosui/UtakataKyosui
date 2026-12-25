@@ -1,4 +1,4 @@
-// GET /cards/:name.svg (組み込み: card | stats | languages | streak | recent、カスタム: <slug>)
+// GET /cards/:name.svg (組み込み: card | stats | languages | streak | recent | observation、カスタム: <slug>)
 import { defineHandler } from "void";
 import { serveCard } from "../../src/api/cards";
 import { getCardConfig } from "../../src/config/store";

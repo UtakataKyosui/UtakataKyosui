@@ -2,9 +2,12 @@ import { describe, expect, it } from "vite-plus/test";
 import { parseCardName, renderCardSvg } from "../src/cards";
 
 describe("parseCardName", () => {
-  it.each(["card", "stats", "languages", "streak", "recent"])("accepts %s.svg", (n) => {
-    expect(parseCardName(`${n}.svg`)).toBe(n);
-  });
+  it.each(["card", "stats", "languages", "streak", "recent", "observation"])(
+    "accepts %s.svg",
+    (n) => {
+      expect(parseCardName(`${n}.svg`)).toBe(n);
+    },
+  );
   it.each(["unknown.svg", "stats", "stats.png", ""])("rejects %s", (f) => {
     expect(parseCardName(f)).toBeNull();
   });

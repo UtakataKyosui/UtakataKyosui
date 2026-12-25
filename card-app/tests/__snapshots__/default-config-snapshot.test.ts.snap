@@ -222,6 +222,124 @@ exports[`default output is unchanged > languages (no data) 1`] = `
 @supports (-webkit-hyphens:none){@media (min-aspect-ratio:48015/19500) and (max-aspect-ratio:50985/19500){.svg-root{transform:scale(calc(100vw / 495px));transform-origin:0 0}}}]]></style><foreignObject x="0" y="0" width="495" height="195"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-root"><div class="ui-card lg"><div class="nebula"></div><div class="sky"><span class="star" style="left:90%;top:1.3%;width:1.5px;height:1.5px;--d:5.8s;--sd:0.8s"></span><span class="star" style="left:86%;top:10.2%;width:2px;height:2px;--d:3.7s;--sd:2.3s"></span><span class="star" style="left:98.9%;top:22.2%;width:1.5px;height:1.5px;--d:4.8s;--sd:2.9s"></span><span class="star big" style="left:80.6%;top:1.5%;width:3px;height:3px;--d:3.7s;--sd:2.3s"></span><span class="star" style="left:91.8%;top:8.4%;width:1.5px;height:1.5px;--d:3.6s;--sd:2.6s"></span><span class="star" style="left:88.8%;top:3.3%;width:2px;height:2px;--d:4.5s;--sd:2.6s"></span><span class="star" style="left:88.2%;top:23.3%;width:2px;height:2px;--d:5.1s;--sd:1.8s"></span><span class="star" style="left:70.3%;top:8.1%;width:1.5px;height:1.5px;--d:5s;--sd:2.7s"></span><span class="star" style="left:94%;top:8.5%;width:2px;height:2px;--d:4.1s;--sd:2.1s"></span><span class="star" style="left:71.6%;top:1.1%;width:2px;height:2px;--d:4.3s;--sd:1.6s"></span></div><div class="ui-card__header head"><span class="eyebrow anim-fade-up" style="--delay:0ms">✦ GitHub · Languages</span><h2 style="--delay:120ms" class="ui-card__title anim-fade-up">Most Used</h2></div><div style="--delay:120ms" aria-hidden="true" data-orientation="horizontal" class="ui-separator ui-separator--horizontal anim-grow"></div><div class="bar anim-fade-in" style="--delay:240ms" aria-hidden="true"></div><div class="legend empty">Language data will appear after the first sync.</div><div class="foot anim-fade-in" style="--delay:960ms"><span>spectrum · utakatakyosui</span><span>Awaiting first sync</span></div></div></div></foreignObject></svg>"
 `;
 
+exports[`default output is unchanged > observation (fixture data) 1`] = `
+"<svg xmlns="http://www.w3.org/2000/svg" width="495" height="276" viewBox="0 0 495 276" role="img" aria-label="UtakataKyosui の開発の観測記録。これまでの貢献: 3,210件 (2020/04/01 から)、いまの継続: 5日 (2026/12/15 から)、最長の継続: 42日 (2025/01/01 〜 02/11)。言語の割合 (公開リポジトリのコード量): TypeScript 60.0%、Rust 25.0%、Other 15.0%。2026-12-20 更新。"><title>UtakataKyosui の開発の観測記録。これまでの貢献: 3,210件 (2020/04/01 から)、いまの継続: 5日 (2026/12/15 から)、最長の継続: 42日 (2025/01/01 〜 02/11)。言語の割合 (公開リポジトリのコード量): TypeScript 60.0%、Rust 25.0%、Other 15.0%。2026-12-20 更新。</title><style><![CDATA[.svg-root{--ui-color-primary:#2357c6;--ui-color-on-primary:#fff;--ui-color-surface:#fff;--ui-color-text:#1c2432;--ui-color-muted:#596579;--ui-color-border:#8993a5;--ui-color-danger:#b42318;--ui-chart-series-1:#2357c6;--ui-chart-series-2:#b54708;--ui-chart-series-3:#067647;--ui-chart-series-4:#7e22ce;--ui-chart-series-5:#c11574;--ui-chart-series-6:#596579;--ui-radius-control:6px}@media (prefers-color-scheme:dark){.svg-root{--ui-color-primary:#9bb9ff;--ui-color-on-primary:#101a30;--ui-color-surface:#1c2432;--ui-color-text:#f0f3f9;--ui-color-muted:#c1cad8;--ui-color-border:#748099;--ui-color-danger:#ffb4ab;--ui-chart-series-1:#9bb9ff;--ui-chart-series-2:#fdb022;--ui-chart-series-3:#6ce9a6;--ui-chart-series-4:#d6bbfb;--ui-chart-series-5:#fda29b;--ui-chart-series-6:#c1cad8;--ui-radius-control:6px}}
+.svg-root{box-sizing:border-box;width:100%;height:100%;margin:0;font-family:system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;font-size:16px;line-height:1.5;color:var(--ui-color-text)}.svg-root *,.svg-root *::before,.svg-root *::after{box-sizing:border-box}.svg-root h1,.svg-root h2,.svg-root h3,.svg-root p{margin:0}
+.ui-separator{background: var(--ui-separator-color,var(--ui-color-border));border: 0;flex-shrink: 0}.ui-separator--horizontal{block-size: var(--ui-separator-size,1px);inline-size: 100%}.ui-separator--vertical{align-self: stretch;inline-size: var(--ui-separator-size,1px);min-block-size: 1em}.ui-badge{align-items: center;border: 1px solid transparent;border-radius: 999px;display: inline-flex;font-size: 0.75rem;font-weight: 600;gap: 0.25rem;line-height: 1.4;max-inline-size: 100%;overflow-wrap: anywhere;padding: 0.125rem 0.5rem;vertical-align: middle}.ui-badge > svg{flex-shrink: 0}.ui-badge--solid{background: var(--ui-badge-background,var(--ui-color-primary));color: var(--ui-badge-color,var(--ui-color-on-primary))}.ui-badge--outline{background: var(--ui-badge-background,transparent);border-color: var(--ui-badge-border,var(--ui-color-border));color: var(--ui-badge-color,var(--ui-color-text))}.ui-badge--subtle{background: var( --ui-badge-background,color-mix(in srgb,var(--ui-color-primary) 14%,var(--ui-color-surface)) );color: var(--ui-badge-color,var(--ui-color-text))}.ui-badge--destructive{background: var(--ui-badge-background,var(--ui-color-danger));color: var(--ui-badge-color,var(--ui-color-surface))}.ui-card{background: var(--ui-card-background,var(--ui-color-surface));border: var(--ui-card-border,1px solid var(--ui-color-border));border-radius: 0.75rem;color: var(--ui-color-text);display: flex;flex-direction: column;gap: var(--ui-card-gap,1rem);min-inline-size: 0;overflow-wrap: anywhere;padding: var(--ui-card-padding,1.25rem)}.ui-card__header{display: grid;gap: 0.25rem}.ui-card__title{font-size: 1.125rem;font-weight: 600;line-height: 1.4;margin: 0}.ui-card__description{color: var(--ui-color-muted);font-size: 0.875rem;margin: 0}.ui-card__footer{align-items: center;display: flex;flex-wrap: wrap;gap: 0.5rem}
+@keyframes ui-fade-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes ui-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes ui-shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes ui-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes ui-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.anim-fade-up{animation:ui-fade-up .6s ease-out both;animation-delay:var(--delay,0s)}
+.anim-fade-in{animation:ui-fade-in .8s ease-out both;animation-delay:var(--delay,0s)}
+.anim-shimmer{background-size:200% 100%;animation:ui-shimmer 6s linear infinite}
+.anim-float{animation:ui-float 4s ease-in-out infinite;animation-delay:var(--delay,0s)}
+.anim-grow{transform-origin:left center;animation:ui-grow .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--delay,0s)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.ob{--sky-1:#0a1626;--sky-2:#0d2a47;--neb-1:rgba(108,182,255,.22);--neb-2:rgba(127,224,232,.14);--fg:#e6f1fa;--muted:#a9bccd;--accent:#6cb6ff;--star:#cfe8ff;--line:rgba(108,182,255,.28);--ring:rgba(108,182,255,.55);--chip:rgba(108,182,255,.12);
+  --ui-card-background:linear-gradient(135deg,var(--sky-1) 0%,var(--sky-2) 100%);--ui-card-border:1px solid var(--line);--ui-card-padding:16px 22px 12px;--ui-card-gap:10px;
+  --track:rgba(169,188,205,.16);--other:#6f8296;
+  position:relative;overflow:hidden;height:100%;color:var(--fg);isolation:isolate}
+@media (prefers-color-scheme:light){.ob{--sky-1:#f3f9fd;--sky-2:#d9ebf6;--neb-1:rgba(11,92,173,.12);--neb-2:rgba(11,107,120,.10);--fg:#12283c;--muted:#48607a;--accent:#0b5cad;--star:#5f94bd;--line:rgba(11,92,173,.25);--ring:rgba(11,92,173,.45);--chip:rgba(11,92,173,.08);--track:rgba(72,96,122,.14);--other:#7f92a5}}
+.nebula{position:absolute;inset:-40%;z-index:-2;background:radial-gradient(40% 35% at 30% 40%,var(--neb-1),transparent 70%),radial-gradient(35% 30% at 75% 65%,var(--neb-2),transparent 70%);animation:biz-drift 18s ease-in-out infinite alternate}
+.sky{position:absolute;inset:0;z-index:-1}
+.star{position:absolute;border-radius:50%;background:var(--star);opacity:.7;animation:biz-twinkle var(--d) ease-in-out infinite;animation-delay:var(--sd)}
+.star.big{box-shadow:0 0 6px var(--star)}
+.ob .nebula{animation-duration:28s}
+.ob .ui-separator{--ui-separator-color:var(--line)}
+.nums{display:flex;margin:0}
+.nums>div{flex:1 1 0;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.nums>div:last-child{flex-grow:1.3}
+.nums>div+div{border-left:1px solid var(--line)}
+.nums dt{order:1;font-size:13px;line-height:1.4;font-weight:700;color:var(--accent);white-space:nowrap}
+.nums dd{margin:0;order:2;font-size:28px;line-height:1.25;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nums .unit{font-size:14px;font-weight:400;margin-left:2px}
+.nums .range{order:3;font-size:12px;line-height:1.4;font-weight:400;color:var(--muted);white-space:nowrap}
+.cap{font-size:13px;line-height:1.4;font-weight:700;color:var(--accent)}
+.cap small{font-size:12px;font-weight:400;color:var(--muted);margin-left:6px}
+.bar{display:flex;gap:2px;height:10px;border-radius:5px;overflow:hidden;background:var(--track);flex:none}
+.seg{height:100%;min-width:2px;transform-origin:left center;animation:ui-grow .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--delay,0s);background:var(--c,var(--other))}
+.legend{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:26px;row-gap:2px;flex:1;min-height:0;align-content:center}
+.item{display:grid;grid-template-columns:10px 1fr auto;align-items:center;column-gap:8px;font-size:14px;line-height:20px;min-width:0}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--c,var(--other))}
+.seg.dk{box-shadow:inset 0 0 0 1px rgba(230,241,250,.45)}
+.dot.dk{box-shadow:0 0 0 1px rgba(230,241,250,.55)}
+.name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pct{color:var(--muted);font-variant-numeric:tabular-nums}
+.empty{flex:1;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+@media (prefers-color-scheme:light){
+  .seg.dk,.dot.dk{box-shadow:none}
+  .seg.lt{box-shadow:inset 0 0 0 1px rgba(18,40,60,.25)}
+  .dot.lt{box-shadow:0 0 0 1px rgba(18,40,60,.3)}
+}
+@keyframes biz-twinkle{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:.15;transform:scale(.6)}}
+@keyframes biz-drift{from{transform:translate(-4%,-3%)}to{transform:translate(4%,3%)}}
+
+@supports (-webkit-hyphens:none){@media (min-aspect-ratio:48015/27600) and (max-aspect-ratio:50985/27600){.svg-root{transform:scale(calc(100vw / 495px));transform-origin:0 0}}}]]></style><foreignObject x="0" y="0" width="495" height="276"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-root"><div class="ui-card ob"><div class="nebula"></div><div class="sky"><span class="star" style="left:91.2%;top:39.3%;width:1.5px;height:1.5px;--d:4s;--sd:3.5s"></span><span class="star big" style="left:69.3%;top:36.1%;width:3px;height:3px;--d:5.4s;--sd:0.3s"></span><span class="star big" style="left:1.7%;top:37%;width:3px;height:3px;--d:4.9s;--sd:2.9s"></span><span class="star" style="left:3.9%;top:40.3%;width:2px;height:2px;--d:5.9s;--sd:4s"></span><span class="star" style="left:46%;top:41.7%;width:2px;height:2px;--d:4.1s;--sd:1.8s"></span><span class="star" style="left:67.5%;top:41.1%;width:2px;height:2px;--d:4.5s;--sd:3.2s"></span><span class="star" style="left:21.5%;top:38.7%;width:1.5px;height:1.5px;--d:3.8s;--sd:0.3s"></span><span class="star" style="left:67.8%;top:40.6%;width:2px;height:2px;--d:5.8s;--sd:0.4s"></span></div><dl class="nums"><div class="anim-fade-up" style="--delay:0ms"><dt>これまでの貢献</dt><dd>3,210<span class="unit">件</span></dd><dd class="range">2020/04/01 から</dd></div><div class="anim-fade-up" style="--delay:120ms"><dt>いまの継続</dt><dd>5<span class="unit">日</span></dd><dd class="range">2026/12/15 から</dd></div><div class="anim-fade-up" style="--delay:240ms"><dt>最長の継続</dt><dd>42<span class="unit">日</span></dd><dd class="range">2025/01/01 〜 02/11</dd></div></dl><div style="--delay:240ms" aria-hidden="true" data-orientation="horizontal" class="ui-separator ui-separator--horizontal anim-grow"></div><div class="cap anim-fade-up" style="--delay:360ms">言語の割合<small>公開リポジトリのコード量（バイト）</small></div><div class="bar" aria-hidden="true"><span class="seg" style="flex:60 1 0;--c:#3178c6;--delay:330ms"></span><span class="seg" style="flex:25 1 0;--c:#dea584;--delay:440ms"></span><span class="seg" style="flex:15 1 0;--delay:550ms"></span></div><ul class="legend"><li class="item anim-fade-up" style="--delay:360ms"><span class="dot" style="--c:#3178c6"></span><span class="name">TypeScript</span><span class="pct">60.0%</span></li><li class="item anim-fade-up" style="--delay:450ms"><span class="dot" style="--c:#dea584"></span><span class="name">Rust</span><span class="pct">25.0%</span></li><li class="item anim-fade-up" style="--delay:540ms"><span class="dot"></span><span class="name">Other</span><span class="pct">15.0%</span></li></ul><div class="foot anim-fade-in" style="--delay:960ms"><span>日付は日本時間</span><span>2026-12-20 更新</span></div></div></div></foreignObject></svg>"
+`;
+
+exports[`default output is unchanged > observation (no data) 1`] = `
+"<svg xmlns="http://www.w3.org/2000/svg" width="495" height="276" viewBox="0 0 495 276" role="img" aria-label="UtakataKyosui の開発の観測記録: まだ取得していません。次の更新で表示されます。"><title>UtakataKyosui の開発の観測記録: まだ取得していません。次の更新で表示されます。</title><style><![CDATA[.svg-root{--ui-color-primary:#2357c6;--ui-color-on-primary:#fff;--ui-color-surface:#fff;--ui-color-text:#1c2432;--ui-color-muted:#596579;--ui-color-border:#8993a5;--ui-color-danger:#b42318;--ui-chart-series-1:#2357c6;--ui-chart-series-2:#b54708;--ui-chart-series-3:#067647;--ui-chart-series-4:#7e22ce;--ui-chart-series-5:#c11574;--ui-chart-series-6:#596579;--ui-radius-control:6px}@media (prefers-color-scheme:dark){.svg-root{--ui-color-primary:#9bb9ff;--ui-color-on-primary:#101a30;--ui-color-surface:#1c2432;--ui-color-text:#f0f3f9;--ui-color-muted:#c1cad8;--ui-color-border:#748099;--ui-color-danger:#ffb4ab;--ui-chart-series-1:#9bb9ff;--ui-chart-series-2:#fdb022;--ui-chart-series-3:#6ce9a6;--ui-chart-series-4:#d6bbfb;--ui-chart-series-5:#fda29b;--ui-chart-series-6:#c1cad8;--ui-radius-control:6px}}
+.svg-root{box-sizing:border-box;width:100%;height:100%;margin:0;font-family:system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;font-size:16px;line-height:1.5;color:var(--ui-color-text)}.svg-root *,.svg-root *::before,.svg-root *::after{box-sizing:border-box}.svg-root h1,.svg-root h2,.svg-root h3,.svg-root p{margin:0}
+.ui-separator{background: var(--ui-separator-color,var(--ui-color-border));border: 0;flex-shrink: 0}.ui-separator--horizontal{block-size: var(--ui-separator-size,1px);inline-size: 100%}.ui-separator--vertical{align-self: stretch;inline-size: var(--ui-separator-size,1px);min-block-size: 1em}.ui-badge{align-items: center;border: 1px solid transparent;border-radius: 999px;display: inline-flex;font-size: 0.75rem;font-weight: 600;gap: 0.25rem;line-height: 1.4;max-inline-size: 100%;overflow-wrap: anywhere;padding: 0.125rem 0.5rem;vertical-align: middle}.ui-badge > svg{flex-shrink: 0}.ui-badge--solid{background: var(--ui-badge-background,var(--ui-color-primary));color: var(--ui-badge-color,var(--ui-color-on-primary))}.ui-badge--outline{background: var(--ui-badge-background,transparent);border-color: var(--ui-badge-border,var(--ui-color-border));color: var(--ui-badge-color,var(--ui-color-text))}.ui-badge--subtle{background: var( --ui-badge-background,color-mix(in srgb,var(--ui-color-primary) 14%,var(--ui-color-surface)) );color: var(--ui-badge-color,var(--ui-color-text))}.ui-badge--destructive{background: var(--ui-badge-background,var(--ui-color-danger));color: var(--ui-badge-color,var(--ui-color-surface))}.ui-card{background: var(--ui-card-background,var(--ui-color-surface));border: var(--ui-card-border,1px solid var(--ui-color-border));border-radius: 0.75rem;color: var(--ui-color-text);display: flex;flex-direction: column;gap: var(--ui-card-gap,1rem);min-inline-size: 0;overflow-wrap: anywhere;padding: var(--ui-card-padding,1.25rem)}.ui-card__header{display: grid;gap: 0.25rem}.ui-card__title{font-size: 1.125rem;font-weight: 600;line-height: 1.4;margin: 0}.ui-card__description{color: var(--ui-color-muted);font-size: 0.875rem;margin: 0}.ui-card__footer{align-items: center;display: flex;flex-wrap: wrap;gap: 0.5rem}
+@keyframes ui-fade-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes ui-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes ui-shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes ui-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes ui-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.anim-fade-up{animation:ui-fade-up .6s ease-out both;animation-delay:var(--delay,0s)}
+.anim-fade-in{animation:ui-fade-in .8s ease-out both;animation-delay:var(--delay,0s)}
+.anim-shimmer{background-size:200% 100%;animation:ui-shimmer 6s linear infinite}
+.anim-float{animation:ui-float 4s ease-in-out infinite;animation-delay:var(--delay,0s)}
+.anim-grow{transform-origin:left center;animation:ui-grow .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--delay,0s)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.ob{--sky-1:#0a1626;--sky-2:#0d2a47;--neb-1:rgba(108,182,255,.22);--neb-2:rgba(127,224,232,.14);--fg:#e6f1fa;--muted:#a9bccd;--accent:#6cb6ff;--star:#cfe8ff;--line:rgba(108,182,255,.28);--ring:rgba(108,182,255,.55);--chip:rgba(108,182,255,.12);
+  --ui-card-background:linear-gradient(135deg,var(--sky-1) 0%,var(--sky-2) 100%);--ui-card-border:1px solid var(--line);--ui-card-padding:16px 22px 12px;--ui-card-gap:10px;
+  --track:rgba(169,188,205,.16);--other:#6f8296;
+  position:relative;overflow:hidden;height:100%;color:var(--fg);isolation:isolate}
+@media (prefers-color-scheme:light){.ob{--sky-1:#f3f9fd;--sky-2:#d9ebf6;--neb-1:rgba(11,92,173,.12);--neb-2:rgba(11,107,120,.10);--fg:#12283c;--muted:#48607a;--accent:#0b5cad;--star:#5f94bd;--line:rgba(11,92,173,.25);--ring:rgba(11,92,173,.45);--chip:rgba(11,92,173,.08);--track:rgba(72,96,122,.14);--other:#7f92a5}}
+.nebula{position:absolute;inset:-40%;z-index:-2;background:radial-gradient(40% 35% at 30% 40%,var(--neb-1),transparent 70%),radial-gradient(35% 30% at 75% 65%,var(--neb-2),transparent 70%);animation:biz-drift 18s ease-in-out infinite alternate}
+.sky{position:absolute;inset:0;z-index:-1}
+.star{position:absolute;border-radius:50%;background:var(--star);opacity:.7;animation:biz-twinkle var(--d) ease-in-out infinite;animation-delay:var(--sd)}
+.star.big{box-shadow:0 0 6px var(--star)}
+.ob .nebula{animation-duration:28s}
+.ob .ui-separator{--ui-separator-color:var(--line)}
+.nums{display:flex;margin:0}
+.nums>div{flex:1 1 0;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.nums>div:last-child{flex-grow:1.3}
+.nums>div+div{border-left:1px solid var(--line)}
+.nums dt{order:1;font-size:13px;line-height:1.4;font-weight:700;color:var(--accent);white-space:nowrap}
+.nums dd{margin:0;order:2;font-size:28px;line-height:1.25;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nums .unit{font-size:14px;font-weight:400;margin-left:2px}
+.nums .range{order:3;font-size:12px;line-height:1.4;font-weight:400;color:var(--muted);white-space:nowrap}
+.cap{font-size:13px;line-height:1.4;font-weight:700;color:var(--accent)}
+.cap small{font-size:12px;font-weight:400;color:var(--muted);margin-left:6px}
+.bar{display:flex;gap:2px;height:10px;border-radius:5px;overflow:hidden;background:var(--track);flex:none}
+.seg{height:100%;min-width:2px;transform-origin:left center;animation:ui-grow .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--delay,0s);background:var(--c,var(--other))}
+.legend{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:26px;row-gap:2px;flex:1;min-height:0;align-content:center}
+.item{display:grid;grid-template-columns:10px 1fr auto;align-items:center;column-gap:8px;font-size:14px;line-height:20px;min-width:0}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--c,var(--other))}
+.seg.dk{box-shadow:inset 0 0 0 1px rgba(230,241,250,.45)}
+.dot.dk{box-shadow:0 0 0 1px rgba(230,241,250,.55)}
+.name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pct{color:var(--muted);font-variant-numeric:tabular-nums}
+.empty{flex:1;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+@media (prefers-color-scheme:light){
+  .seg.dk,.dot.dk{box-shadow:none}
+  .seg.lt{box-shadow:inset 0 0 0 1px rgba(18,40,60,.25)}
+  .dot.lt{box-shadow:0 0 0 1px rgba(18,40,60,.3)}
+}
+@keyframes biz-twinkle{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:.15;transform:scale(.6)}}
+@keyframes biz-drift{from{transform:translate(-4%,-3%)}to{transform:translate(4%,3%)}}
+
+@supports (-webkit-hyphens:none){@media (min-aspect-ratio:48015/27600) and (max-aspect-ratio:50985/27600){.svg-root{transform:scale(calc(100vw / 495px));transform-origin:0 0}}}]]></style><foreignObject x="0" y="0" width="495" height="276"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-root"><div class="ui-card ob"><div class="nebula"></div><div class="sky"><span class="star" style="left:91.2%;top:39.3%;width:1.5px;height:1.5px;--d:4s;--sd:3.5s"></span><span class="star big" style="left:69.3%;top:36.1%;width:3px;height:3px;--d:5.4s;--sd:0.3s"></span><span class="star big" style="left:1.7%;top:37%;width:3px;height:3px;--d:4.9s;--sd:2.9s"></span><span class="star" style="left:3.9%;top:40.3%;width:2px;height:2px;--d:5.9s;--sd:4s"></span><span class="star" style="left:46%;top:41.7%;width:2px;height:2px;--d:4.1s;--sd:1.8s"></span><span class="star" style="left:67.5%;top:41.1%;width:2px;height:2px;--d:4.5s;--sd:3.2s"></span><span class="star" style="left:21.5%;top:38.7%;width:1.5px;height:1.5px;--d:3.8s;--sd:0.3s"></span><span class="star" style="left:67.8%;top:40.6%;width:2px;height:2px;--d:5.8s;--sd:0.4s"></span></div><dl class="nums"><div class="anim-fade-up" style="--delay:0ms"><dt>これまでの貢献</dt><dd>—<span class="unit">件</span></dd><dd class="range">—</dd></div><div class="anim-fade-up" style="--delay:120ms"><dt>いまの継続</dt><dd>—<span class="unit">日</span></dd><dd class="range">—</dd></div><div class="anim-fade-up" style="--delay:240ms"><dt>最長の継続</dt><dd>—<span class="unit">日</span></dd><dd class="range">—</dd></div></dl><div style="--delay:240ms" aria-hidden="true" data-orientation="horizontal" class="ui-separator ui-separator--horizontal anim-grow"></div><div class="cap anim-fade-up" style="--delay:360ms">言語の割合<small>公開リポジトリのコード量（バイト）</small></div><div class="empty">まだ取得していません。次の更新で表示されます</div><div class="foot anim-fade-in" style="--delay:960ms"><span>日付は日本時間</span><span>未更新</span></div></div></div></foreignObject></svg>"
+`;
+
 exports[`default output is unchanged > recent (fixture data) 1`] = `
 "<svg xmlns="http://www.w3.org/2000/svg" width="495" height="256" viewBox="0 0 495 256" role="img" aria-label="UtakataKyosui が最近 push した公開リポジトリ: Utakata-UI (2026-12-20, Lism CSS × Base UI を使った UI フレームワーク)、voice-compass (2026-12-18, ASMR風の音源を作成するためのソフトウェア)、GearMesh (2026-12-15)。2026-12-20 更新。"><title>UtakataKyosui が最近 push した公開リポジトリ: Utakata-UI (2026-12-20, Lism CSS × Base UI を使った UI フレームワーク)、voice-compass (2026-12-18, ASMR風の音源を作成するためのソフトウェア)、GearMesh (2026-12-15)。2026-12-20 更新。</title><style><![CDATA[.svg-root{--ui-color-primary:#2357c6;--ui-color-on-primary:#fff;--ui-color-surface:#fff;--ui-color-text:#1c2432;--ui-color-muted:#596579;--ui-color-border:#8993a5;--ui-color-danger:#b42318;--ui-chart-series-1:#2357c6;--ui-chart-series-2:#b54708;--ui-chart-series-3:#067647;--ui-chart-series-4:#7e22ce;--ui-chart-series-5:#c11574;--ui-chart-series-6:#596579;--ui-radius-control:6px}@media (prefers-color-scheme:dark){.svg-root{--ui-color-primary:#9bb9ff;--ui-color-on-primary:#101a30;--ui-color-surface:#1c2432;--ui-color-text:#f0f3f9;--ui-color-muted:#c1cad8;--ui-color-border:#748099;--ui-color-danger:#ffb4ab;--ui-chart-series-1:#9bb9ff;--ui-chart-series-2:#fdb022;--ui-chart-series-3:#6ce9a6;--ui-chart-series-4:#d6bbfb;--ui-chart-series-5:#fda29b;--ui-chart-series-6:#c1cad8;--ui-radius-control:6px}}
 .svg-root{box-sizing:border-box;width:100%;height:100%;margin:0;font-family:system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;font-size:16px;line-height:1.5;color:var(--ui-color-text)}.svg-root *,.svg-root *::before,.svg-root *::after{box-sizing:border-box}.svg-root h1,.svg-root h2,.svg-root h3,.svg-root p{margin:0}

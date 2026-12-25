@@ -9,6 +9,7 @@ export const BUILTIN_CARD_LABELS: Record<BuiltinCard, string> = {
   languages: "言語",
   streak: "ストリーク",
   recent: "最近の活動",
+  observation: "観測記録",
 };
 
 export type GalleryItem = {

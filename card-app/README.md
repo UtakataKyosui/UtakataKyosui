@@ -4,23 +4,24 @@
 
 ## エンドポイント
 
-| パス                       | 内容                                                                       |
-| -------------------------- | -------------------------------------------------------------------------- |
-| `GET /cards/card.svg`      | 名刺カード                                                                 |
-| `GET /cards/stats.svg`     | 統計                                                                       |
-| `GET /cards/languages.svg` | 言語                                                                       |
-| `GET /cards/streak.svg`    | ストリーク                                                                 |
-| `GET /cards/recent.svg`    | 最近 push した公開リポジトリ（3 件）                                       |
-| `GET /cards/<slug>.svg`    | 編集画面で作ったカスタムカード（#26。無ければ 404）                        |
-| `GET /api/cards`           | 配信中のカード名の一覧 `{ cards }`（公開・60 秒キャッシュ）                |
-| `GET /edit`                | 編集画面（所有者のみ。未ログインは `/auth/login` へ、許可外は 403）        |
-| `GET /api/config`          | 現在のカード設定 `{ config }`（所有者のみ）                                |
-| `PUT /api/config`          | カード設定を検証して保存（所有者のみ・CSRF 必須。不正は 400 `{ errors }`） |
-| `GET /api/session`         | `{ login, csrfToken }`（所有者のみ）                                       |
-| `POST /api/preview/:name`  | 保存前の設定 JSON でカードを描いた SVG（所有者のみ・CSRF 必須・no-store）  |
-| `GET /auth/login`          | GitHub ログイン開始（`?next=/edit`）                                       |
-| `GET /auth/callback`       | GitHub OAuth のコールバック                                                |
-| `POST /auth/logout`        | ログアウト（フォーム値 `csrf` かヘッダー `X-CSRF-Token`）                  |
+| パス                         | 内容                                                                       |
+| ---------------------------- | -------------------------------------------------------------------------- |
+| `GET /cards/card.svg`        | 名刺カード                                                                 |
+| `GET /cards/stats.svg`       | 統計                                                                       |
+| `GET /cards/languages.svg`   | 言語                                                                       |
+| `GET /cards/streak.svg`      | ストリーク                                                                 |
+| `GET /cards/recent.svg`      | 最近 push した公開リポジトリ（3 件）                                       |
+| `GET /cards/observation.svg` | 観測記録（貢献の合計・継続・言語をまとめた 1 枚）                          |
+| `GET /cards/<slug>.svg`      | 編集画面で作ったカスタムカード（#26。無ければ 404）                        |
+| `GET /api/cards`             | 配信中のカード名の一覧 `{ cards }`（公開・60 秒キャッシュ）                |
+| `GET /edit`                  | 編集画面（所有者のみ。未ログインは `/auth/login` へ、許可外は 403）        |
+| `GET /api/config`            | 現在のカード設定 `{ config }`（所有者のみ）                                |
+| `PUT /api/config`            | カード設定を検証して保存（所有者のみ・CSRF 必須。不正は 400 `{ errors }`） |
+| `GET /api/session`           | `{ login, csrfToken }`（所有者のみ）                                       |
+| `POST /api/preview/:name`    | 保存前の設定 JSON でカードを描いた SVG（所有者のみ・CSRF 必須・no-store）  |
+| `GET /auth/login`            | GitHub ログイン開始（`?next=/edit`）                                       |
+| `GET /auth/callback`         | GitHub OAuth のコールバック                                                |
+| `POST /auth/logout`          | ログアウト（フォーム値 `csrf` かヘッダー `X-CSRF-Token`）                  |
 
 それ以外の名前は 404。レスポンスヘッダは `Content-Type: image/svg+xml; charset=utf-8` と `Cache-Control: public, max-age=1800, s-maxage=1800`（理由は「保存から README への反映」）。SVG は KV の `data:v1`（`CardData`）からリクエストごとに描画する。KV が空（初回デプロイ直後）ならその場で GitHub から取得して保存してから返す。取得できなければプレースホルダー。
 
@@ -31,7 +32,7 @@
 - `env.ts` — 環境変数スキーマ（`GITHUB_TOKEN`）
 - KV — `void/kv` を import すると Void が `KV` バインディングを推論し、デプロイ時に namespace を作る
 - `crons/refresh-card-data.ts` — 6 時間ごと（`0 */6 * * *`, UTC）に GitHub から取得して KV `data:v1` を更新
-- `src/designs/` — カードごとのデザイン。`profile.tsx` が `card.svg`（名刺風プロフィール, #11。495×256、海中テーマ・観測窓・昇る泡・差し込む光・登場アニメーション。reduced-motion では静止画）。`stats.tsx` が `stats.svg`（統計, #12。495×195、オドメーター風に桁が回るカウントアップ、観測窓に全期間のコントリビューション数）。`streak.tsx` が `streak.svg`（ストリーク, #14。495×195、全期間の総コントリビューション・現在のストリークを描き込まれるリングと炎で・最長ストリーク、各期間つき）。`recent.tsx` が `recent.svg`（最近の活動, #43。495×256、名前・公開の説明・最後に push した日を新しい順に 3 件）。`sky.ts` は共通の海中テーマ（配色変数・漂う粒子と光の CSS・粒子の配置。名前は夜空テーマだった頃のまま）と数値/日付フォーマッタ
+- `src/designs/` — カードごとのデザイン。`profile.tsx` が `card.svg`（名刺風プロフィール, #11。495×256、海中テーマ・観測窓・昇る泡・差し込む光・登場アニメーション。reduced-motion では静止画）。`stats.tsx` が `stats.svg`（統計, #12。495×195、オドメーター風に桁が回るカウントアップ、観測窓に全期間のコントリビューション数）。`streak.tsx` が `streak.svg`（ストリーク, #14。495×195、全期間の総コントリビューション・現在のストリークを描き込まれるリングと炎で・最長ストリーク、各期間つき）。`recent.tsx` が `recent.svg`（最近の活動, #43。495×256、名前・公開の説明・最後に push した日を新しい順に 3 件）。`observation.tsx` が `observation.svg`（観測記録, #45。495×276、`streak` と `languages` の保存済みデータから、合計・継続・言語の割合を 1 枚にまとめる。表示項目の設定も 2 枚と共通で、言語は 6 件まで）。`sky.ts` は共通の海中テーマ（配色変数・漂う粒子と光の CSS・粒子の配置。名前は夜空テーマだった頃のまま）と数値/日付フォーマッタ
 - `src/data/` — `github.ts`（GraphQL 取得）、`compute.ts`（ストリーク・言語割合の純関数）、`store.ts`（`getCardData()` / `refreshCardData()` / `getOrFetchCardData()`）、`types.ts`（`CardData`）、`fixture.ts`（テスト・ローカル用データ）
 
 ## データ取得
@@ -191,7 +192,7 @@ README の画像 URL を、アプリの URL からリポジトリ内のバック
 ## 編集画面の使い方
 
 1. https://card-app.utakata.workers.dev/edit を開き、GitHub でログインする（許可ユーザーのみ）
-2. 上でカード（名刺 / 統計 / 言語 / ストリーク / 最近の活動 / カスタム）を選び、左のフォームで「名刺の文言」「見た目」「表示項目」を変える。右のプレビューは保存前の内容で描かれる（ダーク / ライト切り替えあり）
+2. 上でカード（名刺 / 統計 / 言語 / ストリーク / 最近の活動 / 観測記録 / カスタム）を選び、左のフォームで「名刺の文言」「見た目」「表示項目」を変える。右のプレビューは保存前の内容で描かれる（ダーク / ライト切り替えあり）
 3. カスタムカードは「カードを追加」で作り、タイトル・本文・リンク・slug（URL）を入れる。README 用の `<img>` タグをコピーできる。`/cards/<slug>.svg` で配信される。年賀状は `/nenga`、クリスマスカードは `/xmas` の専用画面でも作成・更新・削除できる
 4. 「保存」で KV に書き込む。エラーがある項目は赤く出て保存できない。「変更を破棄」「既定値に戻す」もある
 
