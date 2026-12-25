@@ -471,6 +471,42 @@ function unique(c: Checker, values: Array<string>, path: string, ci = false): vo
 }
 
 /**
+ * 組み込みカードを増やすと、保存済みのカスタムカードと名前が重なることがある。そのまま検証すると
+ * 設定全体が不正になるので、重なったカードだけ別の名前 (recent → recent-custom) にする。
+ * 保存済みの値を読むときだけ使う (新しく保存するときは、重なる名前を今までどおり拒否する)。
+ */
+export function renameReservedSlugs(stored: unknown): {
+  value: unknown;
+  renamed: Array<{ from: string; to: string }>;
+} {
+  const renamed: Array<{ from: string; to: string }> = [];
+  if (!isObj(stored) || !Array.isArray(stored.customCards)) {
+    return { value: stored, renamed };
+  }
+  const cards: Array<unknown> = stored.customCards;
+  const reserved: ReadonlyArray<string> = BUILTIN_CARDS;
+  const taken = new Set<unknown>([
+    ...reserved,
+    ...cards.map((card) => (isObj(card) ? card.slug : undefined)),
+  ]);
+  const customCards = cards.map((card) => {
+    if (!isObj(card) || typeof card.slug !== "string" || !reserved.includes(card.slug)) {
+      return card;
+    }
+    let to = `${card.slug}-custom`;
+    for (let n = 2; taken.has(to); n += 1) {
+      to = `${card.slug}-custom-${n}`;
+    }
+    taken.add(to);
+    renamed.push({ from: card.slug, to });
+    return { ...card, slug: to };
+  });
+  return renamed.length > 0
+    ? { value: { ...stored, customCards }, renamed }
+    : { value: stored, renamed };
+}
+
+/**
  * 未検証の値を CardConfig にする。欠けた項目は既定値で埋める (後から項目を足しても
  * 保存済みの設定が読めるように)。不正な値・未知のキーがあればエラーの一覧を返す。
  */
