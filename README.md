@@ -1,26 +1,26 @@
 <p align="center">
-  <img src="./assets/header.svg" width="100%" alt="UtakataKyosui" />
+  <img src="./assets/header.svg" width="100%" alt="" />
 </p>
 
-<div align="center">
+<p align="center">
+  <a href="https://portfolio.utakata.workers.dev/"><img src="https://card-app.utakata.workers.dev/cards/card.svg" width="495" alt="UtakataKyosui — Web Frontend Engineer" /></a>
+</p>
 
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=22&duration=3000&pause=1000&color=58A6FF&background=0D111700&center=true&vCenter=true&width=600&lines=Web+Frontend+Engineer;TypeScript+%7C+Rust+%7C+WebAssembly" alt="Web Frontend Engineer / TypeScript | Rust | WebAssembly" />
+<p align="center">
+  <strong>アイデアは、日常に転がっている。</strong><br/>
+  日常の面倒や不便をプログラムで解消し、そこで得た知見や成果を共有しています。
+</p>
 
-  <p>
-    <a href="https://portfolio.utakata.workers.dev/"><img src="https://img.shields.io/badge/Portfolio-0d1117?style=for-the-badge&logo=cloudflareworkers&logoColor=58a6ff" alt="Portfolio" /></a>
-    <a href="https://zenn.dev/ayaextech_fill"><img src="https://img.shields.io/badge/Zenn-0d1117?style=for-the-badge&logo=zenn&logoColor=3ea8ff" alt="Zenn" /></a>
-    <a href="https://misskey.systems/@UtakataKyosui"><img src="https://img.shields.io/badge/Misskey-0d1117?style=for-the-badge&logo=misskey&logoColor=a6e3a1" alt="Misskey Systems" /></a>
-    <a href="https://ofuse.me/o?uid=89996"><img src="https://img.shields.io/badge/OFUSE%E3%81%A7%E5%BF%9C%E6%8F%B4%E3%81%99%E3%82%8B-0d1117?style=for-the-badge&logoColor=f85149" alt="OFUSEで応援する" /></a>
-  </p>
+<p align="center">
+  <a href="https://portfolio.utakata.workers.dev/"><strong>Portfolio</strong></a> ・
+  <a href="https://zenn.dev/ayaextech_fill"><strong>Zenn</strong></a> ・
+  <a href="https://github.com/UtakataKyosui?tab=repositories"><strong>GitHub</strong></a>
+</p>
 
-  <a href="https://portfolio.utakata.workers.dev/"><img src="https://card-app.utakata.workers.dev/cards/card.svg" width="495" alt="UtakataKyosui business card" /></a>
-
-  <br/><br/>
-
+<p align="center">
   <img src="https://card-app.utakata.workers.dev/cards/xmas-2026.svg" width="360" alt="Merry Christmas" />
   <img src="https://card-app.utakata.workers.dev/cards/nenga-2027.svg" width="360" alt="Happy New Year 2027" />
-
-</div>
+</p>
 
 <p align="center"><img src="./assets/wave.svg" width="100%" alt="" /></p>
 
@@ -83,15 +83,11 @@ More of what I build is on my [portfolio](https://portfolio.utakata.workers.dev/
 </tr>
 </table>
 
-<p align="center"><img src="./assets/wave.svg" width="100%" alt="" /></p>
-
 ## 🚀 Tech Stack
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=ts,rust,wasm,js,react,nextjs,solidjs,tauri,cloudflare,firebase,unity&theme=dark" alt="TypeScript, Rust, WebAssembly, JavaScript, React, Next.js, Solid, Tauri, Cloudflare, Firebase, Unity" />
 </p>
-
-<p align="center"><img src="./assets/wave.svg" width="100%" alt="" /></p>
 
 ## 📊 GitHub Stats
 
@@ -119,6 +115,8 @@ More of what I build is on my [portfolio](https://portfolio.utakata.workers.dev/
 <p align="center"><img src="./assets/wave.svg" width="100%" alt="" /></p>
 
 <div align="center">
+  <a href="https://misskey.systems/@UtakataKyosui">Misskey</a> ・ <a href="https://ofuse.me/o?uid=89996">OFUSE で応援する</a>
+  <br/><br/>
   <strong>Let's code together with coffee ☕</strong>
   <br/><br/>
   <img src="https://komarev.com/ghpvc/?username=UtakataKyosui&color=58a6ff&style=flat-square&label=Profile+Views" alt="Profile views" />

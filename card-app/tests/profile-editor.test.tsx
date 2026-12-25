@@ -4,7 +4,7 @@ import { renderCardSvg } from "../src/cards";
 import type { CardConfig } from "../src/config/schema";
 import { LIMITS, defaultCardConfig, validateCardConfig } from "../src/config/schema";
 import { CARD_DATA_FIXTURE } from "../src/data/fixture";
-import { badgeMaxWidth, estimateEm, nameFontSize } from "../src/designs/profile";
+import { badgeMaxWidth, estimateEm, jobFontSize, nameFontSize } from "../src/designs/profile";
 import { jaMessage } from "../src/editor/fields";
 import { EDITOR_SECTIONS, sectionsFor } from "../src/editor/sections";
 import { newLink, profileSection, stackAddProblem } from "../src/editor/sections/ProfileSection";
@@ -142,12 +142,24 @@ describe("profile card with edited text (#23)", () => {
     expect(svg).toContain("font-size:17px");
   });
 
+  it("shrinks long job titles down to 14px and keeps 20px for the default", () => {
+    expect(jobFontSize("Web Frontend Engineer")).toBe(20);
+    expect(jobFontSize("Webフロントエンドエンジニア")).toBe(20);
+    expect(jobFontSize("W".repeat(LIMITS.title))).toBe(14);
+    const svg = renderCardSvg(
+      "card",
+      CARD_DATA_FIXTURE,
+      withProfile({ title: "W".repeat(LIMITS.title) }),
+    );
+    expect(svg).toContain("font-size:14px");
+  });
+
   it("caps badge widths only when the stack does not fit on one line", () => {
     expect(badgeMaxWidth(["TypeScript", "Rust", "WebAssembly"])).toBeNull();
     const cap = badgeMaxWidth(["TypeScript", "Rust", "WebAssembly", "React", "Cloudflare", "Hono"]);
     expect(cap).toBeGreaterThan(50);
     // 短いバッジ (Rust) は削らない
-    expect(cap).toBeGreaterThan(estimateEm("Rust") * 10.5 + 16);
+    expect(cap).toBeGreaterThan(estimateEm("Rust") * 12 + 16);
     const longCap = badgeMaxWidth(Array.from({ length: 6 }, (_, i) => `${i}${"W".repeat(23)}`));
     expect(longCap).not.toBeNull();
     expect((longCap ?? 0) * 6 + 4 * 5).toBeLessThanOrEqual(495 - 48 - 84 - 18 - 10);

@@ -118,7 +118,7 @@ export const CARD_TEMPLATES: ReadonlyArray<CardTemplate> = [
 
 /** デザインの表示名 (編集画面)。 */
 export const DESIGN_LABELS: Record<CustomDesign, { label: string; description: string }> = {
-  note: { label: "メモ", description: "夜空の星とメモ。いつでも使える既定のデザイン" },
+  note: { label: "メモ", description: "海中を漂う光とメモ。いつでも使える既定のデザイン" },
   nenga: { label: "お年賀", description: "朱色と金、朝日と梅。年賀状向けのデザイン" },
   xmas: {
     label: "クリスマス",

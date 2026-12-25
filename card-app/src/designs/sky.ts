@@ -1,6 +1,8 @@
-// カード共通の「夜空 (観測所)」テーマ部品。#11 の名刺 (profile.tsx) から切り出し、
-// stats / languages / streak でも同じ配色・星空・星雲を使う。
-// CSS 変数はカードのルート要素 (scope) に宣言し、ライトテーマでは昼の空の色に切り替える。
+// カード共通の「海中の観測基地」テーマ部品。もとは夜空 (観測所) のテーマで、#41 で配色を海に変えた。
+// 星 (.star) は海中を漂う粒子、星雲 (.nebula) は差し込む光として使う。クラス名・変数名 (--sky-* など) と
+// 設定のテーマ ID "night" は、保存済みの設定と各カードの CSS のために変えていない。
+// 配色の値とコントラスト比は docs/profile-design.md (リポジトリのルート) の「配色」と揃える。
+// CSS 変数はカードのルート要素 (scope) に宣言し、ライトテーマでは浅い海の色に切り替える。
 
 export type Star = {
   x: number;
@@ -56,10 +58,10 @@ export function starClass(s: Star): string {
 
 /** ダーク (既定) の配色。scope の宣言ブロック内に入れる。 */
 export const SKY_VARS_DARK =
-  "--sky-1:#0d1117;--sky-2:#121d33;--neb-1:rgba(88,166,255,.22);--neb-2:rgba(163,113,247,.16);--fg:#e6edf3;--muted:#9da7b3;--accent:#58a6ff;--star:#cfe3ff;--line:rgba(88,166,255,.28);--ring:rgba(88,166,255,.55);--chip:rgba(88,166,255,.12);";
+  "--sky-1:#0a1626;--sky-2:#0d2a47;--neb-1:rgba(108,182,255,.22);--neb-2:rgba(127,224,232,.14);--fg:#e6f1fa;--muted:#a9bccd;--accent:#6cb6ff;--star:#cfe8ff;--line:rgba(108,182,255,.28);--ring:rgba(108,182,255,.55);--chip:rgba(108,182,255,.12);";
 /** ライトテーマの配色。 */
 export const SKY_VARS_LIGHT =
-  "--sky-1:#f7f9fd;--sky-2:#e7eefb;--neb-1:rgba(9,105,218,.12);--neb-2:rgba(130,80,223,.10);--fg:#1f2328;--muted:#57606a;--accent:#0969da;--star:#6d8fc7;--line:rgba(9,105,218,.25);--ring:rgba(9,105,218,.45);--chip:rgba(9,105,218,.08)";
+  "--sky-1:#f3f9fd;--sky-2:#d9ebf6;--neb-1:rgba(11,92,173,.12);--neb-2:rgba(11,107,120,.10);--fg:#12283c;--muted:#48607a;--accent:#0b5cad;--star:#5f94bd;--line:rgba(11,92,173,.25);--ring:rgba(11,92,173,.45);--chip:rgba(11,92,173,.08)";
 
 /** 星雲・星空レイヤー (`.nebula` / `.sky` / `.star`) の CSS。 */
 export const SKY_LAYER_CSS = `.nebula{position:absolute;inset:-40%;z-index:-2;background:radial-gradient(40% 35% at 30% 40%,var(--neb-1),transparent 70%),radial-gradient(35% 30% at 75% 65%,var(--neb-2),transparent 70%);animation:biz-drift 18s ease-in-out infinite alternate}
