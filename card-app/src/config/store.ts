@@ -1,6 +1,6 @@
 import { kv } from "void/kv";
 import type { CardConfig } from "./schema";
-import { defaultCardConfig, validateCardConfig } from "./schema";
+import { defaultCardConfig, renameReservedSlugs, validateCardConfig } from "./schema";
 
 export const CARD_CONFIG_KEY = "config:v1";
 
@@ -17,7 +17,12 @@ export async function getCardConfig(): Promise<CardConfig> {
   if (stored === null || stored === undefined) {
     return defaultCardConfig();
   }
-  const result = validateCardConfig(stored);
+  const { value, renamed } = renameReservedSlugs(stored);
+  if (renamed.length > 0) {
+    // oxlint-disable-next-line no-console -- Workers のログに残す
+    console.warn("[card-config] custom cards renamed to avoid built-in names", renamed);
+  }
+  const result = validateCardConfig(value);
   if (!result.ok) {
     // oxlint-disable-next-line no-console -- Workers のログに残す
     console.error("[card-config] stored value is invalid; using defaults", result.errors);
