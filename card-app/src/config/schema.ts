@@ -16,7 +16,7 @@ export type HexColor = string;
 
 export type Appearance = {
   theme: (typeof THEMES)[number];
-  /** null ならテーマの既定 (ダーク #58a6ff / ライト #0969da)。 */
+  /** null ならテーマの既定 (ダーク #6cb6ff / ライト #0b5cad)。 */
   accent: HexColor | null;
   animation: boolean;
   /** 描画への反映は #23。 */
@@ -32,7 +32,7 @@ export type ProfileLink = {
   url: string | null;
 };
 
-/** カスタムカードのデザイン。"note" は既定の夜空メモ、"nenga" はお年賀、"xmas" はクリスマス。 */
+/** カスタムカードのデザイン。"note" は既定の海中メモ、"nenga" はお年賀、"xmas" はクリスマス。 */
 export const CUSTOM_DESIGNS = ["note", "nenga", "xmas"] as const;
 export type CustomDesign = (typeof CUSTOM_DESIGNS)[number];
 /** 縦長のはがき型のデザイン (リンクを出さず、専用の管理画面がある)。 */

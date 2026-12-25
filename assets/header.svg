@@ -1,51 +1,140 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-labelledby="t d">
-  <title id="t">UtakataKyosui</title>
-  <desc id="d">Blue bubbles rising on a dark background, with the name UtakataKyosui</desc>
+  <title id="t">海中の観測基地</title>
+  <desc id="d">光の差す海の底に、丸い観測窓のある小さな基地が建ち、泡が静かに昇っている</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0d1117"/>
-      <stop offset="1" stop-color="#0b2545"/>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop class="s1" offset="0"/>
+      <stop class="s2" offset="1"/>
+    </linearGradient>
+    <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1">
+      <stop class="r" offset="0" stop-opacity="0.26"/>
+      <stop class="r" offset="1" stop-opacity="0"/>
     </linearGradient>
     <radialGradient id="bubble" cx="35%" cy="30%" r="70%">
       <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
-      <stop offset="0.25" stop-color="#9fd3ff" stop-opacity="0.45"/>
-      <stop offset="0.8" stop-color="#58a6ff" stop-opacity="0.15"/>
-      <stop offset="1" stop-color="#58a6ff" stop-opacity="0.55"/>
+      <stop class="u" offset="0.3" stop-opacity="0.28"/>
+      <stop class="u" offset="0.8" stop-opacity="0.1"/>
+      <stop class="u" offset="1" stop-opacity="0.5"/>
     </radialGradient>
-    <linearGradient id="text" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#9fd3ff"/>
-      <stop offset="1" stop-color="#58a6ff"/>
-    </linearGradient>
+    <radialGradient id="lamp">
+      <stop class="g" offset="0" stop-opacity="0.55"/>
+      <stop class="g" offset="1" stop-opacity="0"/>
+    </radialGradient>
     <style>
-      .b { fill: url(#bubble); stroke: #9fd3ff; stroke-opacity: 0.35; stroke-width: 1; animation: rise linear infinite; }
-      @keyframes rise {
-        0% { transform: translateY(0); opacity: 0; }
-        15% { opacity: 1; }
-        85% { opacity: 1; }
-        100% { transform: translateY(-300px); opacity: 0; }
+      .s1 { stop-color: #14507f; }
+      .s2 { stop-color: #0a1626; }
+      .r, .u { stop-color: #6cb6ff; }
+      .g { stop-color: #7fe0e8; }
+      .far { fill: #0d2a47; }
+      .near { fill: #07101c; }
+      .hull { fill: #17395a; stroke: #6cb6ff; stroke-opacity: 0.55; stroke-width: 2; }
+      .rib { fill: none; stroke: #6cb6ff; stroke-opacity: 0.3; stroke-width: 2; }
+      .scope { fill: none; stroke: #6cb6ff; stroke-opacity: 0.7; stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+      .shine { fill: none; stroke: #ffffff; stroke-opacity: 0.85; stroke-width: 4; stroke-linecap: round; }
+      .pane { fill: #7fe0e8; stroke: #d6f4f7; stroke-opacity: 0.8; stroke-width: 3; }
+      .dust { fill: #cfe8ff; opacity: 0.55; }
+      .b { fill: url(#bubble); stroke: #9fd3ff; stroke-opacity: 0.45; animation: rise 16s linear infinite; }
+      .ray { fill: url(#ray); animation: sway 14s ease-in-out infinite alternate; }
+      .glow { fill: url(#lamp); }
+      @media (prefers-color-scheme: light) {
+        .s1 { stop-color: #f3f9fd; }
+        .s2 { stop-color: #a9d2ea; }
+        .r { stop-color: #ffffff; }
+        .u { stop-color: #0b5cad; }
+        .far { fill: #8fc0de; }
+        .near { fill: #3f7ea8; }
+        .hull { fill: #e3f1f9; stroke: #0b5cad; }
+        .rib, .scope { stroke: #0b5cad; }
+        .pane { fill: #2f9fb0; stroke: #ffffff; }
+        .dust { fill: #0b5cad; opacity: 0.35; }
+        .b { stroke: #0b5cad; }
       }
-      .name { font: 700 64px "Segoe UI", "Helvetica Neue", Arial, sans-serif; letter-spacing: 2px; }
-      .sub { font: 400 22px "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #c9d1d9; letter-spacing: 4px; }
-      @media (prefers-reduced-motion: reduce) { .b { animation: none; } }
+      /* 静止位置がそのまま完成形。動きを減らす設定では、泡も光もその場で止まる */
+      @keyframes rise {
+        0% { transform: translateY(var(--from)); opacity: 0; }
+        12%, 88% { opacity: 1; }
+        100% { transform: translateY(var(--to)); opacity: 0; }
+      }
+      @keyframes sway { from { opacity: 0.55; transform: translateX(-14px); } to { opacity: 1; transform: translateX(14px); } }
+      @media (prefers-reduced-motion: reduce) { .b, .ray { animation: none; } }
     </style>
   </defs>
-  <rect width="1200" height="260" fill="url(#bg)"/>
+  <rect width="1200" height="260" fill="url(#sea)"/>
   <g>
-    <circle class="b" cx="80" cy="300" r="18" style="animation-duration:9s;animation-delay:0s"/>
-    <circle class="b" cx="190" cy="290" r="9" style="animation-duration:7s;animation-delay:2s"/>
-    <circle class="b" cx="300" cy="310" r="26" style="animation-duration:12s;animation-delay:1s"/>
-    <circle class="b" cx="420" cy="295" r="12" style="animation-duration:8s;animation-delay:4s"/>
-    <circle class="b" cx="760" cy="305" r="22" style="animation-duration:11s;animation-delay:3s"/>
-    <circle class="b" cx="880" cy="290" r="8" style="animation-duration:6s;animation-delay:1.5s"/>
-    <circle class="b" cx="990" cy="300" r="16" style="animation-duration:9.5s;animation-delay:5s"/>
-    <circle class="b" cx="1110" cy="310" r="28" style="animation-duration:13s;animation-delay:0.5s"/>
-    <circle class="b" cx="1160" cy="290" r="10" style="animation-duration:7.5s;animation-delay:6s"/>
-    <circle class="b" cx="560" cy="300" r="7" style="animation-duration:6.5s;animation-delay:3.5s"/>
-    <circle class="b" cx="650" cy="295" r="14" style="animation-duration:10s;animation-delay:7s"/>
+    <path class="ray" d="M150 -10h70l-75 250h-140z" style="animation-delay:-0s"/>
+    <path class="ray" d="M330 -10h120l-90 250h-240z" style="animation-delay:-3s"/>
+    <path class="ray" d="M560 -10h60l-90 250h-120z" style="animation-delay:-6s"/>
+    <path class="ray" d="M760 -10h150l-95 250h-300z" style="animation-delay:-9s"/>
+    <path class="ray" d="M1010 -10h80l-80 250h-160z" style="animation-delay:-12s"/>
   </g>
-  <circle cx="140" cy="70" r="30" fill="url(#bubble)" stroke="#9fd3ff" stroke-opacity="0.3"/>
-  <circle cx="1060" cy="190" r="40" fill="url(#bubble)" stroke="#9fd3ff" stroke-opacity="0.3"/>
-  <circle cx="1000" cy="60" r="12" fill="url(#bubble)" stroke="#9fd3ff" stroke-opacity="0.3"/>
-  <text class="name" x="600" y="135" text-anchor="middle" fill="url(#text)">UtakataKyosui</text>
-  <text class="sub" x="600" y="180" text-anchor="middle">WEB FRONTEND ENGINEER</text>
+  <g>
+    <circle class="dust" cx="936" cy="157" r="1.5"/>
+    <circle class="dust" cx="935" cy="144" r="2"/>
+    <circle class="dust" cx="398" cy="61" r="2"/>
+    <circle class="dust" cx="984" cy="175" r="2"/>
+    <circle class="dust" cx="391" cy="38" r="1.5"/>
+    <circle class="dust" cx="631" cy="50" r="1"/>
+    <circle class="dust" cx="1113" cy="191" r="2"/>
+    <circle class="dust" cx="95" cy="166" r="1.5"/>
+    <circle class="dust" cx="937" cy="181" r="2"/>
+    <circle class="dust" cx="332" cy="173" r="1"/>
+    <circle class="dust" cx="1092" cy="30" r="1"/>
+    <circle class="dust" cx="83" cy="62" r="1"/>
+    <circle class="dust" cx="71" cy="132" r="1.5"/>
+    <circle class="dust" cx="912" cy="165" r="1"/>
+    <circle class="dust" cx="1073" cy="73" r="2"/>
+    <circle class="dust" cx="612" cy="141" r="1"/>
+    <circle class="dust" cx="184" cy="131" r="2"/>
+    <circle class="dust" cx="579" cy="118" r="2"/>
+    <circle class="dust" cx="180" cy="195" r="1.5"/>
+    <circle class="dust" cx="655" cy="72" r="2"/>
+    <circle class="dust" cx="601" cy="21" r="1"/>
+    <circle class="dust" cx="1163" cy="41" r="1.5"/>
+    <circle class="dust" cx="230" cy="88" r="1.5"/>
+    <circle class="dust" cx="146" cy="18" r="2"/>
+    <circle class="dust" cx="11" cy="68" r="1"/>
+    <circle class="dust" cx="117" cy="134" r="1.5"/>
+    <circle class="dust" cx="823" cy="121" r="1"/>
+    <circle class="dust" cx="1169" cy="175" r="1"/>
+    <circle class="dust" cx="562" cy="100" r="1"/>
+    <circle class="dust" cx="647" cy="99" r="1"/>
+    <circle class="dust" cx="849" cy="44" r="1"/>
+    <circle class="dust" cx="514" cy="194" r="1"/>
+    <circle class="dust" cx="32" cy="29" r="1.5"/>
+    <circle class="dust" cx="1007" cy="59" r="2"/>
+  </g>
+  <path class="far" d="M0 214C120 186 230 196 350 210S610 232 740 206S1010 176 1200 204V260H0z"/>
+  <circle class="glow" cx="884" cy="168" r="120"/>
+  <g>
+    <path class="hull" d="M700 224v-20a34 34 0 0 1 68 0v20z"/>
+    <path class="hull" d="M764 224v-18h60v18z"/>
+    <path class="hull" d="M812 226v-46a72 72 0 0 1 144 0v46z"/>
+    <path class="hull" d="M952 226v-20h42v20z"/>
+    <path class="hull" d="M988 226v-26a26 26 0 0 1 52 0v26z"/>
+    <path class="rib" d="M814 206h140"/>
+    <path class="scope" d="M918 118v-34h20"/>
+    <circle class="pane" cx="884" cy="164" r="31"/>
+    <circle class="rib" cx="884" cy="164" r="42"/>
+    <path class="shine" d="M864 158a22 22 0 0 1 14 -14"/>
+    <circle class="pane" cx="734" cy="202" r="10"/>
+    <circle class="pane" cx="1014" cy="201" r="9"/>
+  </g>
+  <g>
+    <circle class="b" cx="70" cy="150" r="13" style="--from:123px;--to:-163px;animation-duration:15.4s;animation-delay:-0.0s"/>
+    <circle class="b" cx="152" cy="60" r="24" style="--from:224px;--to:-84px;animation-duration:18.6s;animation-delay:-6.9s"/>
+    <circle class="b" cx="205" cy="188" r="8" style="--from:80px;--to:-196px;animation-duration:21.8s;animation-delay:-16.1s"/>
+    <circle class="b" cx="300" cy="112" r="16" style="--from:164px;--to:-128px;animation-duration:18.7s;animation-delay:-2.1s"/>
+    <circle class="b" cx="388" cy="52" r="9" style="--from:217px;--to:-61px;animation-duration:12.0s;animation-delay:-5.8s"/>
+    <circle class="b" cx="452" cy="158" r="28" style="--from:130px;--to:-186px;animation-duration:14.1s;animation-delay:-12.0s"/>
+    <circle class="b" cx="548" cy="84" r="12" style="--from:188px;--to:-96px;animation-duration:14.3s;animation-delay:-3.1s"/>
+    <circle class="b" cx="612" cy="176" r="9" style="--from:93px;--to:-185px;animation-duration:12.0s;animation-delay:-7.1s"/>
+    <circle class="b" cx="664" cy="44" r="18" style="--from:234px;--to:-62px;animation-duration:13.0s;animation-delay:-12.5s"/>
+    <circle class="b" cx="738" cy="128" r="10" style="--from:142px;--to:-138px;animation-duration:12.1s;animation-delay:-4.0s"/>
+    <circle class="b" cx="884" cy="46" r="9" style="--from:223px;--to:-55px;animation-duration:12.0s;animation-delay:-8.4s"/>
+    <circle class="b" cx="1010" cy="120" r="14" style="--from:154px;--to:-134px;animation-duration:18.5s;animation-delay:-1.3s"/>
+    <circle class="b" cx="1078" cy="64" r="22" style="--from:218px;--to:-86px;animation-duration:15.4s;animation-delay:-6.8s"/>
+    <circle class="b" cx="1130" cy="170" r="10" style="--from:100px;--to:-180px;animation-duration:13.1s;animation-delay:-10.6s"/>
+    <circle class="b" cx="1166" cy="100" r="7" style="--from:167px;--to:-107px;animation-duration:20.7s;animation-delay:-3.7s"/>
+  </g>
+  <path class="near" d="M0 236C150 218 260 232 400 240S700 222 860 224S1080 232 1200 222V260H0z"/>
 </svg>

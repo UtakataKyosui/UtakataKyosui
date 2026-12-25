@@ -25,11 +25,11 @@ export type ThemePreset = {
  */
 export const THEME_PRESETS: Record<Theme, ThemePreset> = {
   night: {
-    label: "夜空",
-    description: "既定。紺の夜空と青いアクセント",
+    label: "海中",
+    description: "既定。深い海の紺と青いアクセント",
     dark: SKY_VARS_DARK,
     light: SKY_VARS_LIGHT,
-    swatch: { dark: ["#0d1117", "#e6edf3", "#58a6ff"], light: ["#f7f9fd", "#1f2328", "#0969da"] },
+    swatch: { dark: ["#0a1626", "#e6f1fa", "#6cb6ff"], light: ["#f3f9fd", "#12283c", "#0b5cad"] },
   },
   dawn: {
     label: "夜明け",

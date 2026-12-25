@@ -1,5 +1,5 @@
-// 設定が未保存 (既定値) のとき、4 枚の出力が設定導入前と 1 バイトも変わらないことを固定する。
-// スナップショットは設定導入前のコードで生成した (#20)。
+// 設定が未保存 (既定値) のときの出力を固定する。設定を足しただけで既定の見た目が変わらないようにするため (#20)。
+// 見た目を意図して変えたときだけ、差分を確かめてから `pnpm test -u` で更新する。
 import { describe, expect, it } from "vite-plus/test";
 import { CARD_NAMES, renderCardSvg } from "../src/cards";
 import { defaultCardConfig, validateCardConfig } from "../src/config/schema";
