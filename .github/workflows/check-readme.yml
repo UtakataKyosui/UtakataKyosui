@@ -1,0 +1,38 @@
+name: Check-README
+
+# README の見出し・リンク・画像の指定を調べる。外部には接続しない (外部の障害で失敗させないため)。
+# 外部のリンクとカードの表示は `node scripts/check-readme.mjs --live` で手で調べる。
+on:
+  push:
+    branches: [main]
+    paths:
+      - "README.md"
+      - "assets/**"
+      - "profile-3d-contrib/**"
+      - "scripts/check-readme*.mjs"
+      - "card-app/src/config/schema.ts"
+      - ".github/workflows/check-readme.yml"
+  pull_request:
+    paths:
+      - "README.md"
+      - "assets/**"
+      - "profile-3d-contrib/**"
+      - "scripts/check-readme*.mjs"
+      - "card-app/src/config/schema.ts"
+      - ".github/workflows/check-readme.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: node --test scripts/check-readme.test.mjs
+      - run: node scripts/check-readme.mjs
