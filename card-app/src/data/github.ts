@@ -1,4 +1,5 @@
-import { computeLanguages, computeStreak, tokyoDate } from "./compute";
+import type { RepoCandidate } from "./compute";
+import { computeLanguages, computeStreak, selectRecentRepos, tokyoDate } from "./compute";
 import type { CardData, ContributionDay } from "./types";
 
 export const GITHUB_LOGIN = "UtakataKyosui";
@@ -78,6 +79,15 @@ const REPOS_QUERY = /* GraphQL */ `
           endCursor
         }
         nodes {
+          name
+          description
+          pushedAt
+          isArchived
+          isFork
+          isPrivate
+          owner {
+            login
+          }
           stargazerCount
           languages(first: 20, orderBy: { field: SIZE, direction: DESC }) {
             edges {
@@ -128,10 +138,14 @@ interface ReposRes {
   user: {
     repositories: {
       pageInfo: { hasNextPage: boolean; endCursor: string | null };
-      nodes: Array<{
-        stargazerCount: number;
-        languages: { edges: Array<{ size: number; node: { name: string; color: string | null } }> };
-      }>;
+      nodes: Array<
+        RepoCandidate & {
+          stargazerCount: number;
+          languages: {
+            edges: Array<{ size: number; node: { name: string; color: string | null } }>;
+          };
+        }
+      >;
     };
   };
 }
@@ -186,12 +200,14 @@ export async function fetchCardData(opts: FetchOptions): Promise<CardData> {
   // リポジトリ (所有・fork 以外・公開) をページング
   let stars = 0;
   const langs: Array<{ name: string; color: string | null; size: number }> = [];
+  const candidates: Array<RepoCandidate> = [];
   let after: string | null = null;
   for (let page = 0; page < 20; page++) {
     const data: ReposRes = await gql<ReposRes>(opts, REPOS_QUERY, { login, after });
     const repos = data.user.repositories;
     for (const r of repos.nodes) {
       stars += r.stargazerCount;
+      candidates.push(r);
       for (const e of r.languages.edges) {
         langs.push({ name: e.node.name, color: e.node.color, size: e.size });
       }
@@ -244,5 +260,6 @@ export async function fetchCardData(opts: FetchOptions): Promise<CardData> {
     },
     languages: computeLanguages(langs),
     streak: computeStreak(days, tokyoDate(now)),
+    recentRepos: selectRecentRepos(candidates, user.login),
   };
 }

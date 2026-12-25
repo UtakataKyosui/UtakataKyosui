@@ -10,6 +10,7 @@
 | `GET /cards/stats.svg`     | 統計                                                                       |
 | `GET /cards/languages.svg` | 言語                                                                       |
 | `GET /cards/streak.svg`    | ストリーク                                                                 |
+| `GET /cards/recent.svg`    | 最近 push した公開リポジトリ（3 件）                                       |
 | `GET /cards/<slug>.svg`    | 編集画面で作ったカスタムカード（#26。無ければ 404）                        |
 | `GET /api/cards`           | 配信中のカード名の一覧 `{ cards }`（公開・60 秒キャッシュ）                |
 | `GET /edit`                | 編集画面（所有者のみ。未ログインは `/auth/login` へ、許可外は 403）        |
@@ -30,7 +31,7 @@
 - `env.ts` — 環境変数スキーマ（`GITHUB_TOKEN`）
 - KV — `void/kv` を import すると Void が `KV` バインディングを推論し、デプロイ時に namespace を作る
 - `crons/refresh-card-data.ts` — 6 時間ごと（`0 */6 * * *`, UTC）に GitHub から取得して KV `data:v1` を更新
-- `src/designs/` — カードごとのデザイン。`profile.tsx` が `card.svg`（名刺風プロフィール, #11。495×256、海中テーマ・観測窓・昇る泡・差し込む光・登場アニメーション。reduced-motion では静止画）。`stats.tsx` が `stats.svg`（統計, #12。495×195、オドメーター風に桁が回るカウントアップ、観測窓に全期間のコントリビューション数）。`streak.tsx` が `streak.svg`（ストリーク, #14。495×195、全期間の総コントリビューション・現在のストリークを描き込まれるリングと炎で・最長ストリーク、各期間つき）。`sky.ts` は共通の海中テーマ（配色変数・漂う粒子と光の CSS・粒子の配置。名前は夜空テーマだった頃のまま）と数値/日付フォーマッタ
+- `src/designs/` — カードごとのデザイン。`profile.tsx` が `card.svg`（名刺風プロフィール, #11。495×256、海中テーマ・観測窓・昇る泡・差し込む光・登場アニメーション。reduced-motion では静止画）。`stats.tsx` が `stats.svg`（統計, #12。495×195、オドメーター風に桁が回るカウントアップ、観測窓に全期間のコントリビューション数）。`streak.tsx` が `streak.svg`（ストリーク, #14。495×195、全期間の総コントリビューション・現在のストリークを描き込まれるリングと炎で・最長ストリーク、各期間つき）。`recent.tsx` が `recent.svg`（最近の活動, #43。495×256、名前・公開の説明・最後に push した日を新しい順に 3 件）。`sky.ts` は共通の海中テーマ（配色変数・漂う粒子と光の CSS・粒子の配置。名前は夜空テーマだった頃のまま）と数値/日付フォーマッタ
 - `src/data/` — `github.ts`（GraphQL 取得）、`compute.ts`（ストリーク・言語割合の純関数）、`store.ts`（`getCardData()` / `refreshCardData()` / `getOrFetchCardData()`）、`types.ts`（`CardData`）、`fixture.ts`（テスト・ローカル用データ）
 
 ## データ取得
@@ -40,6 +41,7 @@
 - Commits: アカウント作成年から 1 年ずつ `contributionsCollection` を取り、`totalCommitContributions` を合計（`restrictedContributionsCount` は種類を問わない件数のため含めない）
 - アバター: cron で `avatarUrl` を `s=128` で取得し data URI として `user.avatarDataUri` に保存（camo 経由の `<img>` は外部画像を読まないため）。取得失敗・旧データでは `null`/未設定になり、カードはイニシャル表示。任意フィールドなので KV キーは `data:v1` のまま
 - PRs / Issues: 全期間の `totalCount`。Contributed to: `repositoriesContributedTo`（GitHub の仕様で直近 1 年）
+- 最近の活動（`recentRepos`）: 言語サイズと同じ問い合わせで取り、API の呼び出しは増やさない。本人が所有する公開リポジトリから fork・アーカイブ・プロフィール自身を除き、最後に push した順（同時刻は名前順）に 5 件まで保存する。説明は改行を詰めて 100 文字まで。未取得（項目が無い）と 0 件（空配列）を区別する。項目が無い古いデータが残っているときは、cron を待たずに 1 回だけ取り直す
 - ストリーク: 全期間の日別カレンダーから Asia/Tokyo 基準で計算。今日が 0 件でも昨日まで続いていれば現在ストリークは継続
 - 言語: 上位 8 件 + `Other`
 - 取得に失敗したら KV の前回値（`updatedAt` も含む）を残し、エラーをログに出す
@@ -146,7 +148,7 @@ Cookie は `Secure` 付きだが、ブラウザは `http://localhost` では受�
 
 `.github/workflows/backup-cards.yml` が週 1 回（日曜 19:17 UTC = 月曜 04:17 JST）と手動実行で、
 `GET /api/cards` の一覧（カスタムカードを含む）にあるカードを取得して `assets/cards/<name>.svg` に保存する。
-一覧が取れないときは組み込みの 4 枚だけを取る。名前は `^[a-z0-9-]{1,32}$` に合うものだけ使う。
+一覧が取れないときは組み込みのカードだけを取る。名前は `^[a-z0-9-]{1,32}$` に合うものだけ使う。
 一覧から消えたカードのバックアップは消さない（API の不調でバックアップを失わないため）。不要になったら手で消す。
 検証（HTTP 200・`Content-Type: image/svg+xml`・本文が `<svg` で始まる・サイズが妥当）に通らないカードは上書きせず、警告だけ出す。
 差分があるときだけ `github-actions` 名義で commit する。
@@ -189,8 +191,8 @@ README の画像 URL を、アプリの URL からリポジトリ内のバック
 ## 編集画面の使い方
 
 1. https://card-app.utakata.workers.dev/edit を開き、GitHub でログインする（許可ユーザーのみ）
-2. 上でカード（名刺 / 統計 / 言語 / ストリーク / カスタム）を選び、左のフォームで「名刺の文言」「見た目」「表示項目」を変える。右のプレビューは保存前の内容で描かれる（ダーク / ライト切り替えあり）
-3. カスタムカードは「カードを追加」で作り、タイトル・本文・リンク・slug（URL）を入れる。README 用の `<img>` タグをコピーできる。`/cards/<slug>.svg` で配信される。年賀状は `/nenga`、クリスマスカードは `/xmas` の専用画面でも作成・更新・削除できる
+2. 上でカード（名刺 / 統計 / 言語 / ストリーク / 最近の活動 / カスタム）を選び、左のフォームで「名刺の文言」「見た目」「表示項目」を変える。右のプレビューは保存前の内容で描かれる（ダーク / ライト切り替えあり）
+3. カスタムカードは「カードを追加」で作り、タイトル・本文・リンク・slug（URL）を入れる。README 用の `<img>` タグをコピーできる。`/cards/<slug>.svg` で配信される。後から増えた組み込みカードと slug が重なったときは、読み込み時に `<slug>-custom` へ変わる。年賀状は `/nenga`、クリスマスカードは `/xmas` の専用画面でも作成・更新・削除できる
 4. 「保存」で KV に書き込む。エラーがある項目は赤く出て保存できない。「変更を破棄」「既定値に戻す」もある
 
 ## 保存から README への反映

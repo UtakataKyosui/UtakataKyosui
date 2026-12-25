@@ -31,13 +31,19 @@ export async function refreshCardData(): Promise<CardData | null> {
 
 // 同一 isolate 内の同時リクエストで GitHub を多重に叩かないよう、取得中の Promise を共有する
 let inflight: Promise<CardData | null> | null = null;
+// 項目が足りない古いデータの取り直しは、失敗し続けても isolate ごとに 1 回だけにする
+let backfillTried = false;
 
-/** KV にあればそれを、空なら (初回デプロイ直後) 取得してから返す。 */
+/**
+ * KV にあればそれを、空なら (初回デプロイ直後) 取得してから返す。
+ * 後から増えた項目 (recentRepos, #43) が無い古いデータなら、次の cron を待たずに 1 回だけ取り直す。
+ */
 export async function getOrFetchCardData(): Promise<CardData | null> {
   const cached = await getCardData();
-  if (cached) {
+  if (cached && (cached.recentRepos !== undefined || (backfillTried && !inflight))) {
     return cached;
   }
+  backfillTried = true;
   inflight ??= refreshCardData().finally(() => {
     inflight = null;
   });

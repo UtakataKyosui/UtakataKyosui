@@ -49,6 +49,14 @@
 
 詳しい紹介は [Portfolio](https://portfolio.utakata.workers.dev/) に、ほかの公開リポジトリは [GitHub の一覧](https://github.com/UtakataKyosui?tab=repositories) にあります。
 
+## 現在の活動 / Current Signals
+
+<p align="center">
+  <img src="https://card-app.utakata.workers.dev/cards/recent.svg" width="495" alt="最近 push した公開リポジトリ 3 件の名前・説明・日付" />
+</p>
+
+最後に push した日の順に、公開リポジトリを自動で載せています。力を入れている順ではありません。続きは[更新順のリポジトリ一覧](https://github.com/UtakataKyosui?tab=repositories)で見られます。
+
 ## 🚀 Tech Stack
 
 <p align="center">

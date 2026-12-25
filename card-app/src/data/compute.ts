@@ -1,4 +1,4 @@
-import type { ContributionDay, LanguageShare, StreakResult } from "./types";
+import type { ContributionDay, LanguageShare, RecentRepo, StreakResult } from "./types";
 
 export const TIME_ZONE = "Asia/Tokyo";
 
@@ -95,4 +95,63 @@ export function computeLanguages(
     head.push({ name: "Other", color: null, size: restSize, percent: pct(restSize) });
   }
   return head;
+}
+
+/** 最近 push したリポジトリを選ぶための入力 (GraphQL の Repository の一部)。 */
+export interface RepoCandidate {
+  name: string;
+  description: string | null;
+  pushedAt: string | null;
+  isArchived: boolean;
+  isFork: boolean;
+  isPrivate: boolean;
+  owner: { login: string };
+}
+
+const DESCRIPTION_MAX = 100;
+
+/** 改行と連続した空白を 1 つの空白にし、100 文字を超えたら先頭 99 文字 + "…" にする。空なら null。 */
+export function cleanDescription(text: string | null): string | null {
+  // 制御文字は XML に入れられないので空白として扱う
+  // oxlint-disable-next-line no-control-regex -- 制御文字の置き換えが目的
+  const chars = Array.from((text ?? "").replaceAll(/[\s\u0000-\u001f\u007f]+/g, " ").trim());
+  if (chars.length === 0) {
+    return null;
+  }
+  return chars.length > DESCRIPTION_MAX
+    ? `${chars.slice(0, DESCRIPTION_MAX - 1).join("")}…`
+    : chars.join("");
+}
+
+/**
+ * 最近 push した順に最大 `max` 件を選ぶ (#43)。
+ * 本人が所有する公開リポジトリだけを対象にし、fork・アーカイブ・プロフィール自身 (ログイン名と同名) は除く。
+ * GraphQL の引数でも絞っているが、公開カードに載る値なので 1 件ずつ確かめる。
+ * 同じ時刻なら名前の順にして、データが同じなら結果も同じになるようにする。
+ */
+export function selectRecentRepos(
+  repos: ReadonlyArray<RepoCandidate>,
+  login: string,
+  max = 5,
+): Array<RecentRepo> {
+  const self = login.toLowerCase();
+  return repos
+    .flatMap((r) => {
+      const time = r.pushedAt === null ? Number.NaN : Date.parse(r.pushedAt);
+      const listed =
+        !r.isPrivate &&
+        !r.isFork &&
+        !r.isArchived &&
+        r.owner.login.toLowerCase() === self &&
+        r.name.toLowerCase() !== self &&
+        Number.isFinite(time);
+      return listed ? [{ time, name: r.name, description: r.description }] : [];
+    })
+    .sort((a, b) => b.time - a.time || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
+    .slice(0, max)
+    .map((r) => ({
+      name: r.name,
+      description: cleanDescription(r.description),
+      pushedAt: new Date(r.time).toISOString(),
+    }));
 }

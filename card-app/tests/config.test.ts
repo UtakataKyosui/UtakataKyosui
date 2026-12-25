@@ -152,6 +152,33 @@ describe("config store", () => {
     expect((await saveCardConfig(cfg)).ok).toBe(true);
     expect(await getCardConfig()).toEqual(cfg);
   });
+
+  it("keeps the rest of the config when a saved custom slug becomes a built-in name", async () => {
+    const card = { title: "t", body: "", links: [], appearance: {} };
+    const saved = {
+      ...defaultCardConfig(),
+      profile: { ...defaultCardConfig().profile, title: "Saved title" },
+      customCards: [
+        { ...card, slug: "recent" },
+        { ...card, slug: "recent-custom" },
+        { ...card, slug: "memo" },
+      ],
+    };
+    kvStore.set(CARD_CONFIG_KEY, saved);
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const config = await getCardConfig();
+    expect(warn).toHaveBeenCalledOnce();
+    warn.mockRestore();
+    expect(config.profile.title).toBe("Saved title");
+    expect(config.customCards.map((c) => c.slug)).toEqual([
+      "recent-custom-2",
+      "recent-custom",
+      "memo",
+    ]);
+    // 読み替えた設定はそのまま保存できる。重なる名前での新しい保存は今までどおり拒否する
+    expect((await saveCardConfig(config)).ok).toBe(true);
+    expect((await saveCardConfig(saved)).ok).toBe(false);
+  });
 });
 
 describe("rendering with config", () => {

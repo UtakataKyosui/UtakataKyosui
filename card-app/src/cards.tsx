@@ -3,6 +3,7 @@ import { renderNengaSvg } from "./designs/nenga";
 import { renderXmasSvg } from "./designs/xmas";
 import { renderLanguagesSvg } from "./designs/languages";
 import { renderProfileSvg } from "./designs/profile";
+import { renderRecentSvg } from "./designs/recent";
 import { renderSampleSvg } from "./designs/sample";
 import { renderStatsSvg } from "./designs/stats";
 import { renderStreakSvg } from "./designs/streak";
@@ -10,7 +11,7 @@ import type { CardConfig } from "./config/schema";
 import { DEFAULT_CARD_CONFIG } from "./config/schema";
 import type { CardData } from "./data/types";
 
-export const CARD_NAMES = ["card", "stats", "languages", "streak"] as const;
+export const CARD_NAMES = ["card", "stats", "languages", "streak", "recent"] as const;
 export type CardName = (typeof CARD_NAMES)[number];
 
 export const SVG_HEADERS = {
@@ -93,6 +94,9 @@ export function renderCardSvg(
   }
   if (name === "streak") {
     return renderStreakSvg(data, config);
+  }
+  if (name === "recent") {
+    return renderRecentSvg(data, config);
   }
   return renderSampleSvg(name);
 }
