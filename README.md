@@ -17,11 +17,6 @@
   <a href="https://github.com/UtakataKyosui?tab=repositories"><strong>GitHub</strong></a>
 </p>
 
-<p align="center">
-  <img src="https://card-app.utakata.workers.dev/cards/xmas-2026.svg" width="360" alt="Merry Christmas" />
-  <img src="https://card-app.utakata.workers.dev/cards/nenga-2027.svg" width="360" alt="Happy New Year 2027" />
-</p>
-
 <p align="center"><img src="./assets/wave.svg" width="100%" alt="" /></p>
 
 ## 代表作 / Featured Creations
@@ -94,16 +89,21 @@
 - **継続:** 貢献が 1 件以上ある日が続いた日数（日本時間）。今日がまだ 0 件でも、昨日まで続いていれば数えます。
 - **言語の割合:** 自分の公開リポジトリにあるコードの量（バイト）の割合です。コミット数で数える上の円グラフとは値が変わります。どちらも得意さを示すものではありません。
 
+<!-- 季節の展示ここから。切り替えと外し方は docs/profile-design.md の「季節の展示の切り替え」 -->
+## 季節の展示 / Seasonal Dock
+
 <p align="center">
-  <sub>Cards built with <a href="https://github.com/UtakataKyosui/Utakata-UI">Utakata-UI</a> · <a href="./card-app">source</a></sub>
+  <img src="https://card-app.utakata.workers.dev/cards/nenga-2027.svg" width="280" alt="年賀状 2027「謹賀新年」" /><br/>
+  <sub>年賀状 2027（2026 年 12 月 26 日〜2027 年 1 月 15 日）<br/>前の展示: <a href="https://card-app.utakata.workers.dev/cards/xmas-2026.svg">クリスマスカード 2026</a></sub>
 </p>
+<!-- 季節の展示ここまで -->
 
 <p align="center"><img src="./assets/wave.svg" width="100%" alt="" /></p>
 
-<div align="center">
-  <a href="https://misskey.systems/@UtakataKyosui">Misskey</a> ・ <a href="https://ofuse.me/o?uid=89996">OFUSE で応援する</a>
-  <br/><br/>
-  <strong>Let's code together with coffee ☕</strong>
-  <br/><br/>
-  <img src="https://komarev.com/ghpvc/?username=UtakataKyosui&color=58a6ff&style=flat-square&label=Profile+Views" alt="Profile views" />
-</div>
+<p align="center">
+  <a href="https://misskey.systems/@UtakataKyosui">Misskey</a> ・
+  <a href="https://ofuse.me/o?uid=89996">OFUSE で応援する</a> ・
+  <a href="./card-app">Utakata-UI で作ったカードのソース</a>
+</p>
+
+<p align="center">Let's code together with coffee ☕</p>
