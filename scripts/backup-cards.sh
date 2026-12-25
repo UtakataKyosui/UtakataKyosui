@@ -5,7 +5,7 @@
 #   例:   scripts/backup-cards.sh http://localhost:5173
 #
 # カードの一覧は公開の GET <BASE_URL>/api/cards（{"cards":[...]}）から取る（カスタムカード含む）。
-# 一覧が取れない・壊れているときは組み込みの 4 枚だけを対象にする。
+# 一覧が取れない・壊れているときは組み込みのカードだけを対象にする。
 # 名前は ^[a-z0-9-]{1,32}$ に合うものだけ使う（パス操作を防ぐ）。
 # 取得失敗・SVG でない応答のときは既存ファイルを上書きしない。
 # 一覧から消えたカードのバックアップは消さない: API の一時的な不調や設定ミスで
@@ -15,7 +15,7 @@ set -euo pipefail
 
 BASE_URL="${1:-}"
 OUT_DIR="${2:-assets/cards}"
-BUILTIN_CARDS=(card stats languages streak)
+BUILTIN_CARDS=(card stats languages streak recent)
 MIN_BYTES=200
 MAX_BYTES=$((2 * 1024 * 1024))
 

@@ -26,4 +26,17 @@ export const CARD_DATA_FIXTURE: CardData = {
     longestEnd: "2025-02-11",
     totalContributions: 3210,
   },
+  recentRepos: [
+    {
+      name: "Utakata-UI",
+      description: "Lism CSS × Base UI を使った UI フレームワーク",
+      pushedAt: "2026-12-19T16:30:00.000Z",
+    },
+    {
+      name: "voice-compass",
+      description: "ASMR風の音源を作成するためのソフトウェア",
+      pushedAt: "2026-12-18T03:00:00.000Z",
+    },
+    { name: "GearMesh", description: null, pushedAt: "2026-12-15T09:00:00.000Z" },
+  ],
 };

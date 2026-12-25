@@ -24,6 +24,19 @@ export interface CardData {
   /** 上位 8 言語 + "Other"。percent の合計はおよそ 100。 */
   languages: Array<LanguageShare>;
   streak: StreakResult;
+  /**
+   * 最近 push した公開リポジトリ (#43)。新しい順に最大 5 件。
+   * undefined はまだ取得していない (この項目が無かった頃の data:v1)、空配列は取得して 0 件だったことを表す。
+   */
+  recentRepos?: Array<RecentRepo>;
+}
+
+export interface RecentRepo {
+  name: string;
+  /** 公開の Description。改行と連続した空白は詰めてある。無ければ null */
+  description: string | null;
+  /** 最終 push の時刻 (ISO 8601)。表示は Asia/Tokyo の日付 */
+  pushedAt: string;
 }
 
 export interface LanguageShare {

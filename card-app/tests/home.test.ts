@@ -14,12 +14,13 @@ describe("home gallery", () => {
       "stats",
       "languages",
       "streak",
+      "recent",
       c.customCards[0].slug,
       "nenga-2027",
     ]);
     expect(items[0]).toMatchObject({ label: "名刺", width: 495 });
-    expect(items[5]).toMatchObject({ kind: "お年賀", width: 360 });
-    expect(galleryImgTag("https://x.dev", { ...items[5], label: 'a"<b' })).toBe(
+    expect(items[6]).toMatchObject({ kind: "お年賀", width: 360 });
+    expect(galleryImgTag("https://x.dev", { ...items[6], label: 'a"<b' })).toBe(
       '<img src="https://x.dev/cards/nenga-2027.svg" width="360" alt="a&#34;&#60;b" />',
     );
   });

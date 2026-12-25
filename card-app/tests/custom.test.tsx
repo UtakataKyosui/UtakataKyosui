@@ -161,7 +161,9 @@ describe("GET /api/cards", () => {
     const res = await listCards(async () => withCards([card({ slug: "a" }), card({ slug: "b" })]));
     expect(res.status).toBe(200);
     expect(res.headers.get("cache-control")).toBe("public, max-age=60, s-maxage=60");
-    expect(await res.json()).toEqual({ cards: ["card", "stats", "languages", "streak", "a", "b"] });
+    expect(await res.json()).toEqual({
+      cards: ["card", "stats", "languages", "streak", "recent", "a", "b"],
+    });
   });
 });
 

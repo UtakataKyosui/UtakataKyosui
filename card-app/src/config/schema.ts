@@ -2,7 +2,7 @@
 // 既定値は設定導入前のハードコードと同じ内容で、既定値のままなら出力は 1 バイトも変わらない。
 // 検証は依存を増やさない手書き。欠けた項目は既定値で埋め、未知のキーや不正な値は拒否する。
 
-export const BUILTIN_CARDS = ["card", "stats", "languages", "streak"] as const;
+export const BUILTIN_CARDS = ["card", "stats", "languages", "streak", "recent"] as const;
 export type BuiltinCard = (typeof BUILTIN_CARDS)[number];
 
 export const STAT_KEYS = ["stars", "commits", "prs", "issues", "contributedTo"] as const;

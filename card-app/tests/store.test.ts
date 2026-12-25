@@ -32,6 +32,23 @@ describe("card data store", () => {
     expect(fetchCardData).toHaveBeenCalledTimes(1);
     expect(store.get(CARD_DATA_KEY)).toEqual(CARD_DATA_FIXTURE);
   });
+  it("refreshes data saved before recentRepos existed, but only once per isolate", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.resetModules();
+    const fresh = await import("../src/data/store");
+    const { recentRepos: _, ...old } = CARD_DATA_FIXTURE;
+    store.set(CARD_DATA_KEY, old);
+    fetchCardData.mockRejectedValue(new Error("boom"));
+    expect(await fresh.getOrFetchCardData()).toEqual(old);
+    expect(await fresh.getOrFetchCardData()).toEqual(old);
+    expect(fetchCardData).toHaveBeenCalledTimes(1);
+
+    vi.resetModules();
+    const next = await import("../src/data/store");
+    fetchCardData.mockResolvedValue(CARD_DATA_FIXTURE);
+    expect(await next.getOrFetchCardData()).toEqual(CARD_DATA_FIXTURE);
+    expect(store.get(CARD_DATA_KEY)).toEqual(CARD_DATA_FIXTURE);
+  });
   it("keeps previous value on failure", async () => {
     store.set(CARD_DATA_KEY, CARD_DATA_FIXTURE);
     fetchCardData.mockRejectedValue(new Error("boom"));
