@@ -57,11 +57,27 @@
 
 最後に push した日の順に、公開リポジトリを自動で載せています。力を入れている順ではありません。続きは[更新順のリポジトリ一覧](https://github.com/UtakataKyosui?tab=repositories)で見られます。
 
-## 🚀 Tech Stack
+## 技術と知見 / Toolkit & Knowledge
 
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=ts,rust,wasm,js,react,nextjs,solidjs,tauri,cloudflare,firebase,unity&theme=dark" alt="TypeScript, Rust, WebAssembly, JavaScript, React, Next.js, Solid, Tauri, Cloudflare, Firebase, Unity" />
-</p>
+技術は流行だけで選ばず、自分で調べて、本当に使いたいと思ったものを選んでいます。
+
+- **Web UI: TypeScript / React / Solid**<br/>
+  部品と画面づくり。Utakata-UI と Portfolio は React、持ち物や予定を扱う [solid-project](https://github.com/UtakataKyosui/solid-project) は Solid で作っています。
+- **Systems & Tooling: Rust / Tauri / WebAssembly**<br/>
+  型を生成する GearMesh と、音の聞こえる方向を変える [voice-compass](https://github.com/UtakataKyosui/voice-compass) は Rust 製。voice-compass の画面は Tauri です。zenn-book-studio のオンライン版は、PDF を WebAssembly でブラウザ内に組版します。
+- **Infrastructure: Cloudflare Workers**<br/>
+  Portfolio、zenn-book-studio、この README のカードを配信しています。
+
+### 書いたもの
+
+- **[決定論的生成を土台に、非決定論的生成でビジネスロジックを書く](https://zenn.dev/ayaextech_fill/books/deterministic-codegen-with-llm)**（無料の本）<br/>
+  コード生成ツールと LLM に、それぞれ何を任せるかの分け方。
+- **[Rust→TypeScript型定義共有クレートを作った話](https://zenn.dev/ayaextech_fill/articles/new-rust-shared-type-to-typescript-gear-mesh)**<br/>
+  TypeScript で ID の取り違えを型で防ぐ方法と、GearMesh を作った理由。
+- **[Tauriの状態値は責務を持つ側に定義すべき](https://zenn.dev/ayaextech_fill/articles/tauri-reactivity-state-management)**<br/>
+  Rust 側と画面側のどちらに状態を置くかの決め方。
+
+ほかの記事は [Zenn](https://zenn.dev/ayaextech_fill) にあります。
 
 ## 📊 GitHub Stats
 
