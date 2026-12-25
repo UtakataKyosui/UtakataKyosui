@@ -24,64 +24,30 @@
 
 <p align="center"><img src="./assets/wave.svg" width="100%" alt="" /></p>
 
-## 🛠️ Projects
-
-<table>
-<tr>
-<td width="50%" valign="top">
+## 代表作 / Featured Creations
 
 ### [Utakata-UI](https://github.com/UtakataKyosui/Utakata-UI)
-A React UI framework (Lism CSS × Base UI) where people and AI agents build screens from the same component spec.
 
-[![npm](https://img.shields.io/npm/v/@utakata-ui/react?label=%40utakata-ui%2Freact&color=58a6ff&labelColor=0d1117)](https://www.npmjs.com/package/@utakata-ui/react)
-[Docs](https://utakata-ui-docs.vercel.app)
+人と AI が、同じ仕様を見ながら画面を組み立てられる React の UI フレームワークです。
 
-</td>
-<td width="50%" valign="top">
+- **課題:** AI に画面を書いてもらうと、部品の使い方がずれたり、ラベルを付け忘れたりする。
+- **解決:** 部品の仕様を、AI エージェントが Skill と MCP から読める形で公開する。名前やラベルの付け忘れには、型で気づける。
+- **できること:** キーボード操作とフォーカス管理が入った部品で、React の画面を作れる。上の名刺カードも Utakata-UI の部品でできている（[ソース](./card-app)）。
 
-### [zenn-book-studio](https://github.com/UtakataKyosui/zenn-book-studio)
-A web editor for writing Zenn articles and books, with a live preview of the print-ready PDF for tech doujinshi.
+**[Docs を読む](https://utakata-ui-docs.vercel.app)** ・ [![npm の @utakata-ui/react](https://img.shields.io/npm/v/@utakata-ui/react?label=%40utakata-ui%2Freact&color=0b5cad&labelColor=0a1626)](https://www.npmjs.com/package/@utakata-ui/react)
 
-[![npm](https://img.shields.io/npm/v/@utakatakyosui/zenn-book-studio?label=zenn-book-studio&color=58a6ff&labelColor=0d1117)](https://www.npmjs.com/package/@utakatakyosui/zenn-book-studio)
-[App](https://zenn-book-studio.utakata.workers.dev)
+### ほかの作品
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
+- **[zenn-book-studio](https://github.com/UtakataKyosui/zenn-book-studio)（執筆）**<br/>
+  1 つの Markdown から、Zenn の画面と技術同人誌の本文 PDF を確かめながら書けるエディタ。[オンライン版を開く](https://zenn-book-studio.utakata.workers.dev)
+- **[GearMesh](https://github.com/UtakataKyosui/GearMesh)（型安全）**<br/>
+  Rust と TypeScript に同じ型を二度書かずに済むクレート。Rust の型から、TypeScript の型と Zod スキーマを生成する。[crates.io](https://crates.io/crates/gear-mesh)
+- **[utakata-cc-mod](https://github.com/UtakataKyosui/utakata-cc-mod)（開発環境）**<br/>
+  Claude Code に、作業の分担・調査・検証の仕組みを足す Mod 集。必要なものだけ選んで入れられる。[使い方](https://utakatakyosui.github.io/utakata-cc-mod/)
+- **[entities-models](https://github.com/UtakataKyosui/entities-models)（生活のモデル）**<br/>
+  持ち物・服・定期タスク・支出の予定を扱う TypeScript のパッケージ集。生活アプリのたびに同じ型と処理を作り直さずに済む。[Docs](https://entities-models-docs.utakata.workers.dev/)
 
-### [GearMesh](https://github.com/UtakataKyosui/GearMesh)
-A Rust crate that generates TypeScript type definitions and validation from Rust types.
-
-[![crates.io](https://img.shields.io/crates/v/gear-mesh?label=gear-mesh&color=58a6ff&labelColor=0d1117)](https://crates.io/crates/gear-mesh)
-
-</td>
-<td width="50%" valign="top">
-
-### [utakata-cc-mod](https://github.com/UtakataKyosui/utakata-cc-mod)
-A collection of mods for Claude Code.
-
-[Site](https://utakatakyosui.github.io/utakata-cc-mod/)
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### [entities-models](https://github.com/UtakataKyosui/entities-models)
-Packages of models and logic for everyday things: clothes, belongings and household spending.
-
-[![npm](https://img.shields.io/npm/v/@utakatakyosui/huku?label=%40utakatakyosui%2Fhuku&color=58a6ff&labelColor=0d1117)](https://www.npmjs.com/package/@utakatakyosui/huku)
-[Docs](https://entities-models-docs.utakata.workers.dev/)
-
-</td>
-<td width="50%" valign="top">
-
-More of what I build is on my [portfolio](https://portfolio.utakata.workers.dev/), and I write about it on [Zenn](https://zenn.dev/ayaextech_fill).
-
-</td>
-</tr>
-</table>
+詳しい紹介は [Portfolio](https://portfolio.utakata.workers.dev/) に、ほかの公開リポジトリは [GitHub の一覧](https://github.com/UtakataKyosui?tab=repositories) にあります。
 
 ## 🚀 Tech Stack
 
